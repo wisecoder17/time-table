@@ -31,7 +31,10 @@ import { courseService } from "../services/api/courseService";
 import { venueService } from "../services/api/venueService";
 import { staffService } from "../services/api/staffService";
 import { studentService } from "../services/api/studentService";
-import { examSettingsService } from "../services/api/examSettingsService";
+import {
+  examSettingsService,
+  StoredExamSettings,
+} from "../services/api/examSettingsService";
 import {
   outputSettingsService,
   OutputSettings,
@@ -176,29 +179,39 @@ const SettingsPage: React.FC = () => {
   const [examPolicy, setExamPolicy] = useState("");
   const [maxExamL, setMaxExamL] = useState("");
   const [minExamL, setMinExamL] = useState("");
-  const [examLevel, setExamLevel] = useState("");
+  const [savedExam, setSavedExam] = useState("||");
 
-  // Functional Dirty Checks for other sections
-  const isExamDirty =
-    examPolicy !== "" || maxExamL !== "" || minExamL !== "" || examLevel !== "";
+  const isExamDirty = [examPolicy, maxExamL, minExamL].join("|") !== savedExam;
+
+  const showExamSettings = (stored: StoredExamSettings | null) => {
+    const values = [
+      stored?.schedulePolicy,
+      stored?.maxExaml,
+      stored?.minExaml,
+    ].map((value) => (value === null || value === undefined ? "" : `${value}`));
+    setExamPolicy(values[0]);
+    setMaxExamL(values[1]);
+    setMinExamL(values[2]);
+    setSavedExam(values.join("|"));
+  };
 
   const [outputSettings, setOutputSettings] = useState<Partial<OutputSettings>>(
     {
-      invigilator_ratio: 30,
-      invigilator_special_ratio: 15,
-      venue_alg: 1,
-      venue_alg_order: 1,
-      mix_exams: 1,
-      more_space: 0,
-      le_fullyinV: 1,
-      use_half_venue: 0,
-      select_staff_random: 1,
-      use_staff_ids: 0,
-      update_staff_duty: 1,
-      skip_week: 0,
-      gen_sitting_arr: 0,
-      save_file: 1,
-      save_to_db: 1,
+      invigilatorRatio: 30,
+      invigilatorSpecialRatio: 15,
+      venueAlg: 1,
+      venueAlgOrder: 1,
+      mixExams: 1,
+      moreSpace: 0,
+      leFullyInV: 1,
+      useHalfVenue: 0,
+      selectStaffRandom: 1,
+      useStaffIds: 0,
+      updateStaffDuty: 1,
+      skipWeek: 0,
+      genSittingArr: 0,
+      saveFile: 1,
+      saveToDb: 1,
     },
   );
   const [initialOutputSnapshot, setInitialOutputSnapshot] =
@@ -206,6 +219,28 @@ const SettingsPage: React.FC = () => {
 
   const isOutputDirty =
     JSON.stringify(outputSettings) !== JSON.stringify(initialOutputSnapshot);
+
+  const showOutputSettings = (stored: Partial<OutputSettings>) => {
+    const next = { ...outputSettings, ...stored };
+    setOutputSettings(next);
+    setInitialOutputSnapshot(next);
+  };
+
+  const saveOutputSettings = async () => {
+    try {
+      await outputSettingsService.save(outputSettings);
+    } catch (e) {
+      toast.error("Failed to commit output policy");
+      return;
+    }
+    try {
+      const stored = await outputSettingsService.get();
+      if (stored) showOutputSettings(stored);
+      toast.success("Output settings saved");
+    } catch (e) {
+      toast.error("Saved, but the settings could not be read back");
+    }
+  };
 
   const isOptimizationDirty = Object.values(optimize).some((v) => v.checked);
 
@@ -230,6 +265,7 @@ const SettingsPage: React.FC = () => {
             staffData,
             mappingData,
             outputData,
+            examData,
           ] = await Promise.all([
             generalSettingsService.get(),
             periodExclusionService.getActiveExclusions(),
@@ -238,7 +274,9 @@ const SettingsPage: React.FC = () => {
             staffService.getAll(),
             periodExclusionService.getMapping(),
             outputSettingsService.get(),
+            examSettingsService.getLatest(),
           ]);
+          showExamSettings(examData);
 
           if (gs) {
             setGeneralSettings(gs);
@@ -251,10 +289,7 @@ const SettingsPage: React.FC = () => {
           if (Array.isArray(coursesData)) setCourses(coursesData);
           if (Array.isArray(venuesData)) setVenues(venuesData);
           if (Array.isArray(staffData)) setStaff(staffData);
-          if (outputData) {
-            setOutputSettings(outputData);
-            setInitialOutputSnapshot(outputData);
-          }
+          if (outputData) showOutputSettings(outputData);
           if (mappingData) {
             setPeriodMapping(mappingData);
             const systemLocked = mappingData.periods
@@ -420,16 +455,23 @@ const SettingsPage: React.FC = () => {
 
   const saveExamSettings = async (e: FormEvent) => {
     e.preventDefault();
+    const fields = [examPolicy, maxExamL, minExamL];
+    if (!fields.every((value) => /^\d+$/.test(value.trim()))) {
+      toast.error("Enter a whole number in all three fields");
+      return;
+    }
+    const [schedulePolicy, maxExaml, minExaml] = fields.map(Number);
     try {
-      await examSettingsService.create({
-        schedule_policy: parseInt(examPolicy),
-        max_examl: parseInt(maxExamL),
-        min_examl: parseInt(minExamL),
-        exam_level_high_limit: examLevel,
-      });
-      toast.success("Academic examination boundaries established");
+      await examSettingsService.create({ schedulePolicy, maxExaml, minExaml });
     } catch (error) {
       toast.error("Critical failure during exam setting save");
+      return;
+    }
+    try {
+      showExamSettings(await examSettingsService.getLatest());
+      toast.success("Examination settings saved");
+    } catch (error) {
+      toast.error("Saved, but the settings could not be read back");
     }
   };
 
@@ -836,6 +878,21 @@ const SettingsPage: React.FC = () => {
                         onChange={(e) => setMaxExamL(e.target.value)}
                       />
                     </div>
+                    <div className="input-group">
+                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                        Minimum Exam Limit
+                      </label>
+                      <input
+                        type="number"
+                        className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
+                        value={minExamL}
+                        onChange={(e) => setMinExamL(e.target.value)}
+                      />
+                    </div>
+                    <p className="text-[10px] text-institutional-muted italic col-span-2">
+                      The exam level limit cannot be stored yet: the database has
+                      no column for it.
+                    </p>
                     <div className="flex items-center gap-3 col-span-2">
                       <button
                         type="submit"
@@ -872,11 +929,11 @@ const SettingsPage: React.FC = () => {
                         <input
                           type="number"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
-                          value={outputSettings.invigilator_ratio}
+                          value={outputSettings.invigilatorRatio}
                           onChange={(e) =>
                             setOutputSettings((prev) => ({
                               ...prev,
-                              invigilator_ratio: parseInt(e.target.value) || 0,
+                              invigilatorRatio: parseInt(e.target.value) || 0,
                             }))
                           }
                         />
@@ -888,11 +945,11 @@ const SettingsPage: React.FC = () => {
                         <input
                           type="number"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
-                          value={outputSettings.invigilator_special_ratio}
+                          value={outputSettings.invigilatorSpecialRatio}
                           onChange={(e) =>
                             setOutputSettings((prev) => ({
                               ...prev,
-                              invigilator_special_ratio:
+                              invigilatorSpecialRatio:
                                 parseInt(e.target.value) || 0,
                             }))
                           }
@@ -904,11 +961,11 @@ const SettingsPage: React.FC = () => {
                         </label>
                         <select
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
-                          value={outputSettings.venue_alg}
+                          value={outputSettings.venueAlg}
                           onChange={(e) =>
                             setOutputSettings((prev) => ({
                               ...prev,
-                              venue_alg: parseInt(e.target.value),
+                              venueAlg: parseInt(e.target.value),
                             }))
                           }
                         >
@@ -923,11 +980,11 @@ const SettingsPage: React.FC = () => {
                         </label>
                         <select
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
-                          value={outputSettings.venue_alg_order}
+                          value={outputSettings.venueAlgOrder}
                           onChange={(e) =>
                             setOutputSettings((prev) => ({
                               ...prev,
-                              venue_alg_order: parseInt(e.target.value),
+                              venueAlgOrder: parseInt(e.target.value),
                             }))
                           }
                         >
@@ -942,47 +999,47 @@ const SettingsPage: React.FC = () => {
                     <div className="space-y-3">
                       {[
                         {
-                          key: "mix_exams",
+                          key: "mixExams",
                           label: "Mix Exams in Venue",
                         },
                         {
-                          key: "more_space",
+                          key: "moreSpace",
                           label: "Use More Space for Large Exams",
                         },
                         {
-                          key: "le_fullyinV",
+                          key: "leFullyInV",
                           label: "Large Exams Fully in Venue",
                         },
                         {
-                          key: "use_half_venue",
+                          key: "useHalfVenue",
                           label: "Use Half Venue Space",
                         },
                         {
-                          key: "select_staff_random",
+                          key: "selectStaffRandom",
                           label: "Select Staff Randomly",
                         },
                         {
-                          key: "use_staff_ids",
+                          key: "useStaffIds",
                           label: "Use Staff IDs",
                         },
                         {
-                          key: "update_staff_duty",
+                          key: "updateStaffDuty",
                           label: "Update Staff Duty Count",
                         },
                         {
-                          key: "skip_week",
+                          key: "skipWeek",
                           label: "Skip Week in Timetable",
                         },
                         {
-                          key: "gen_sitting_arr",
+                          key: "genSittingArr",
                           label: "Generate Sitting Arrangements",
                         },
                         {
-                          key: "save_file",
+                          key: "saveFile",
                           label: "Save Timetable to File",
                         },
                         {
-                          key: "save_to_db",
+                          key: "saveToDb",
                           label: "Save Timetable to Database",
                         },
                       ].map((opt) => (
@@ -1014,17 +1071,7 @@ const SettingsPage: React.FC = () => {
 
                   <div className="flex items-center justify-between mt-6 pt-4 border-t border-brick/5">
                     <button
-                      onClick={async () => {
-                        try {
-                          await outputSettingsService.save(
-                            outputSettings as OutputSettings,
-                          );
-                          setInitialOutputSnapshot(outputSettings);
-                          toast.success("Output projections authorized");
-                        } catch (e) {
-                          toast.error("Failed to commit output policy");
-                        }
-                      }}
+                      onClick={saveOutputSettings}
                       disabled={!isOutputDirty}
                       className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded transition-all ${
                         !isOutputDirty

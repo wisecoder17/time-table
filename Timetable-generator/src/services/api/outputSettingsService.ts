@@ -1,33 +1,38 @@
 import { apiClient } from "./apiClient";
 
+/** Field names are the backend's (model/OutputSettings.java). */
 export interface OutputSettings {
   id?: number;
-  invigilator_ratio: number;
-  invigilator_special_ratio: number;
-  venue_alg: number;
-  venue_alg_order: number;
-  mix_exams: number;
-  more_space: number;
-  le_fullyinV: number;
-  use_half_venue: number;
-  select_staff_random: number;
-  use_staff_ids: number;
-  update_staff_duty: number;
-  skip_week: number;
-  gen_sitting_arr: number;
-  save_file: number;
-  save_to_db: number;
-  created_at?: string;
+  invigilatorRatio: number;
+  invigilatorSpecialRatio: number;
+  venueAlg: number;
+  venueAlgOrder: number;
+  mixExams: number;
+  moreSpace: number;
+  leFullyInV: number;
+  useHalfVenue: number;
+  selectStaffRandom: number;
+  useStaffIds: number;
+  updateStaffDuty: number;
+  skipWeek: number;
+  genSittingArr: number;
+  saveFile: number;
+  saveToDb: number;
+  createdAt?: string;
 }
 
 export const outputSettingsService = {
-  get: async (): Promise<OutputSettings> => {
-    const { data } = await apiClient.get("/output/get");
-    return data;
+  // Unset columns are left out so they do not overwrite the form's defaults.
+  get: async (): Promise<Partial<OutputSettings> | null> => {
+    const stored = await apiClient.get("/output/get");
+    if (!stored) return null;
+    return Object.fromEntries(
+      Object.entries(stored).filter(([, value]) => value !== null),
+    );
   },
 
-  save: async (payload: OutputSettings): Promise<OutputSettings> => {
-    const { data } = await apiClient.post("/output/save", payload);
-    return data;
+  // The backend answers with a plain message, so callers re-read after saving.
+  save: async (payload: Partial<OutputSettings>): Promise<void> => {
+    await apiClient.post("/output/save", payload);
   },
 };
