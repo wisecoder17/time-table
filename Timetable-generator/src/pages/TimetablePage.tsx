@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import {
   FiActivity,
   FiCheck,
-  FiDownload,
   FiInfo,
   FiLock,
   FiSettings,
@@ -147,15 +146,6 @@ const TimetablePage: React.FC = () => {
     }
   }, [selectedGsId, isAdmin]);
 
-  const generateCsv = async () => {
-    try {
-      const message = await courseService.exportCsv();
-      toast.info(`Institutional Export: ${message}`);
-    } catch (err) {
-      toast.error("CSV Export failure detected");
-    }
-  };
-
   const handleTimetableGeneration = async () => {
     if (!activeGS?.id) {
       toast.error(
@@ -173,8 +163,9 @@ const TimetablePage: React.FC = () => {
       );
 
       if (response.status === "QUEUED") {
-        toast.success(
-          "Algorithm Triggered Successfully! (Background Process Started)",
+        // The endpoint only acknowledges the request; nothing runs yet (audit C5).
+        toast.warn(
+          "Request received, but no timetable is produced: the generator is not connected yet.",
         );
       }
     } catch (error: any) {
@@ -215,12 +206,6 @@ const TimetablePage: React.FC = () => {
               {showConfigSelector ? "Close Lock" : "Triple-Lock Selector"}
             </button>
           )}
-          <button
-            onClick={generateCsv}
-            className="flex items-center gap-2 px-6 py-3 bg-white border border-brick/10 rounded-institutional text-[10px] font-black uppercase tracking-widest text-brick hover:bg-brick hover:text-white transition-all shadow-sm"
-          >
-            <FiDownload /> Export CSV
-          </button>
         </div>
       </div>
 

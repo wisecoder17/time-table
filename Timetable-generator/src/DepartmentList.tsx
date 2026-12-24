@@ -82,7 +82,7 @@ export default function DepartmentList({ onDepartList }: DepartmentListProps) {
 
   const handleSave = async (id: number) => {
     toast.info(
-      "Update logic trigger - synchronization pending backend endpoint verification",
+      "Editing is not available yet. Nothing was changed.",
     );
     setEditId(null);
   };
@@ -95,7 +95,7 @@ export default function DepartmentList({ onDepartList }: DepartmentListProps) {
     )
       return;
     toast.info(
-      "Delete logic trigger - synchronization pending backend endpoint verification",
+      "Deleting is not available yet. Nothing was changed.",
     );
   };
 

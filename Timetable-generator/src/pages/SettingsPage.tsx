@@ -242,8 +242,6 @@ const SettingsPage: React.FC = () => {
     }
   };
 
-  const isOptimizationDirty = Object.values(optimize).some((v) => v.checked);
-
   // Health & Heartbeat State
   const [healthData, setHealthData] = useState<Record<string, any>>({});
   const [checkingHealth, setCheckingHealth] = useState(false);
@@ -1119,16 +1117,17 @@ const SettingsPage: React.FC = () => {
                     ))}
                   </div>
                   <div className="flex items-center justify-between mt-6 pt-4 border-t border-brick/5">
+                    <p
+                      id="optimization-unavailable"
+                      className="text-[10px] text-institutional-muted italic"
+                    >
+                      These choices cannot be saved yet: the database has no
+                      place for them.
+                    </p>
                     <button
-                      onClick={() => {
-                        toast.success("Mathematical orchestration committed.");
-                      }}
-                      disabled={!isOptimizationDirty}
-                      className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded transition-all ${
-                        !isOptimizationDirty
-                          ? "bg-brick/20 cursor-not-allowed"
-                          : "bg-brick hover:scale-105"
-                      }`}
+                      disabled
+                      aria-describedby="optimization-unavailable"
+                      className="px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded bg-brick/20 cursor-not-allowed"
                     >
                       Commit Optimization Protocol
                     </button>

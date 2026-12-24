@@ -49,9 +49,4 @@ export const courseService = {
     await apiClient.delete(`/course/delete/${id}`);
   },
 
-  exportCsv: async (): Promise<string> => {
-    return await apiClient.get("/course/export", {
-      responseType: "text",
-    } as any);
-  },
 };

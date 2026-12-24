@@ -76,7 +76,7 @@ export default function CentreList({ onCentreList }: CentreListProps) {
   const handleSave = async (id: number) => {
     // Note: Update not explicitly implemented in collegeService yet, adding it here or update service
     toast.info(
-      "Update logic trigger - synchronization pending backend endpoint verification",
+      "Editing is not available yet. Nothing was changed.",
     );
     setEditId(null);
   };
@@ -85,7 +85,7 @@ export default function CentreList({ onCentreList }: CentreListProps) {
     if (!window.confirm("Purge academic centre from registry permanently?"))
       return;
     toast.info(
-      "Delete logic trigger - synchronization pending backend endpoint verification",
+      "Deleting is not available yet. Nothing was changed.",
     );
   };
 

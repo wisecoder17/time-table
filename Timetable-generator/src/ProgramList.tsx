@@ -113,7 +113,7 @@ export default function ProgramList({ onProgramList }: ProgramListProps) {
 
   const handleSave = async (id: number) => {
     toast.info(
-      "Update logic trigger - synchronization pending backend endpoint verification",
+      "Editing is not available yet. Nothing was changed.",
     );
     setEditId(null);
   };
@@ -122,7 +122,7 @@ export default function ProgramList({ onProgramList }: ProgramListProps) {
     if (!window.confirm("Purge academic programme from registry permanently?"))
       return;
     toast.info(
-      "Delete logic trigger - synchronization pending backend endpoint verification",
+      "Deleting is not available yet. Nothing was changed.",
     );
   };
 
