@@ -1,0 +1,14 @@
+{
+  "name": "api-parity",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "record": "node run.mjs record",
+    "replay": "node run.mjs replay"
+  },
+  "devDependencies": {
+    "mysql2": "3.27.0",
+    "vitest": "4.1.12"
+  }
+}
