@@ -5,6 +5,10 @@ import { Venue } from "../../types/institutional";
  * Institutional Venue Service
  * Synchronized with Backend VenueDto.
  */
+// The backend stores inUse as a number; a JSON boolean is rejected.
+const toFlag = (value: unknown) =>
+  value === undefined ? undefined : value ? 1 : 0;
+
 export const venueService = {
   getAll: async (): Promise<Venue[]> => {
     const response = await apiClient.get("/venue/get");
@@ -26,7 +30,7 @@ export const venueService = {
       actualCapacity: venueData.actualCapacity,
       type: venueData.type,
       preference: venueData.preference,
-      inUse: venueData.inUse,
+      inUse: toFlag(venueData.inUse),
       centre: venueData.centreId ? { id: venueData.centreId } : null,
     };
     await apiClient.post("/venue/post", payload);
@@ -40,7 +44,7 @@ export const venueService = {
       actualCapacity: venueData.actualCapacity,
       type: venueData.type,
       preference: venueData.preference,
-      inUse: venueData.inUse,
+      inUse: toFlag(venueData.inUse),
       centre: venueData.centreId ? { id: venueData.centreId } : undefined,
     };
     const response = await apiClient.put(`/venue/update/${id}`, payload);

@@ -19,19 +19,24 @@ export const staffService = {
   },
 
   create: async (staffData: Partial<Staff>): Promise<void> => {
+    // ShortName is required by the table and written as "Okubanji C.U.".
+    const initials = [staffData.firstname, staffData.middlename]
+      .map((name) => name?.trim())
+      .filter(Boolean)
+      .map((name) => `${name![0].toUpperCase()}.`)
+      .join("");
     const payload = {
       staffId: staffData.staffId,
       title: staffData.title,
       surname: staffData.surname,
       firstname: staffData.firstname,
       middlename: staffData.middlename,
+      shortName: `${staffData.surname?.trim()} ${initials}`.trim().slice(0, 30),
       statusId: staffData.statusId,
-      type: staffData.type,
-      specialization: staffData.specialization,
-      researchArea: staffData.researchArea,
-      department: staffData.departmentId
-        ? { id: staffData.departmentId }
-        : undefined,
+      // Sent because the columns are required and the backend would write NULL.
+      inUse: 1,
+      dutyCount: 0,
+      college: staffData.collegeId ? { id: staffData.collegeId } : null,
     };
     await apiClient.post("/staff/post", payload);
   },

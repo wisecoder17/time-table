@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import { venueService } from "./services/api/venueService";
 import { Venue } from "./types/institutional";
+import CollegeSelect from "./components/molecules/CollegeSelect";
 
 interface VenueListProps {
   onVenueList?: (val: string) => void;
@@ -46,7 +47,7 @@ export default function VenueList({ onVenueList }: VenueListProps) {
       [name]: ["capacity", "actualCapacity", "type", "preference"].includes(
         name,
       )
-        ? parseInt(value)
+        ? parseInt(value) || 0
         : name === "inUse"
           ? (e.target as HTMLInputElement).checked
           : value,
@@ -91,7 +92,12 @@ export default function VenueList({ onVenueList }: VenueListProps) {
   const handleVenueSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!formData.venueCode || !formData.name || !formData.capacity) {
+    if (
+      !formData.venueCode ||
+      !formData.name ||
+      !formData.capacity ||
+      !formData.centreId
+    ) {
       toast.warn("Verify all mandatory infrastructure asset fields");
       return;
     }
@@ -159,6 +165,12 @@ export default function VenueList({ onVenueList }: VenueListProps) {
 
         <form onSubmit={handleVenueSubmit} className="space-y-6">
           <div className="form-grid-institutional">
+            <CollegeSelect
+              value={formData.centreId}
+              onChange={(centreId) =>
+                setFormData((prev) => ({ ...prev, centreId }))
+              }
+            />
             {[
               {
                 label: "Venue Code",

@@ -44,6 +44,7 @@ export type Programme = Program;
 export interface Staff {
   id: number;
   departmentId: number;
+  collegeId?: number;
   staffId: string;
   title: string;
   surname: string;

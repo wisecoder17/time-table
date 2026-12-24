@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import { staffService } from "./services/api/staffService";
 import { Staff } from "./types/institutional";
+import CollegeSelect from "./components/molecules/CollegeSelect";
 
 interface StaffListProps {
   onStaffList?: (val: string) => void;
@@ -29,8 +30,6 @@ export default function StaffList({ onStaffList }: StaffListProps) {
     staffId: "",
     statusId: 1,
     type: 1,
-    specialization: "",
-    researchArea: "",
   });
 
   const [staffs, setStaffs] = useState<Staff[]>([]);
@@ -71,8 +70,7 @@ export default function StaffList({ onStaffList }: StaffListProps) {
       `${staff.title || ""} ${staff.firstname || ""} ${staff.surname || ""}`.toLowerCase();
     return (
       fullName.includes(searchStr) ||
-      staff.staffId?.toLowerCase().includes(searchStr) ||
-      staff.specialization?.toLowerCase().includes(searchStr)
+      staff.staffId?.toLowerCase().includes(searchStr)
     );
   });
 
@@ -85,9 +83,15 @@ export default function StaffList({ onStaffList }: StaffListProps) {
   const submitStaff = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!formData.surname || !formData.firstname || !formData.staffId) {
+    if (
+      !formData.surname ||
+      !formData.firstname ||
+      !formData.staffId ||
+      !formData.title ||
+      !formData.collegeId
+    ) {
       toast.warn(
-        "Verify all mandatory academic personnel fields (Surname, Firstname, Staff ID)",
+        "Enter title, surname, first name, staff ID and college",
       );
       return;
     }
@@ -105,8 +109,6 @@ export default function StaffList({ onStaffList }: StaffListProps) {
         staffId: "",
         statusId: 1,
         type: 1,
-        specialization: "",
-        researchArea: "",
       });
     } catch (error: any) {
       toast.error(error.message || "Critical failure during personnel sync");
@@ -157,14 +159,18 @@ export default function StaffList({ onStaffList }: StaffListProps) {
 
         <form onSubmit={submitStaff} className="space-y-6">
           <div className="form-grid-institutional">
+            <CollegeSelect
+              value={formData.collegeId}
+              onChange={(collegeId) =>
+                setFormData((prev) => ({ ...prev, collegeId }))
+              }
+            />
             {[
               { label: "Title", name: "title", placeholder: "e.g. Dr.(Mrs)" },
               { label: "Surname", name: "surname" },
               { label: "First Name", name: "firstname" },
               { label: "Middle Name", name: "middlename" },
               { label: "Staff ID", name: "staffId" },
-              { label: "Specialization", name: "specialization" },
-              { label: "Research Area", name: "researchArea" },
             ].map((field) => (
               <div key={field.name} className="space-y-2">
                 <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted">
@@ -180,6 +186,10 @@ export default function StaffList({ onStaffList }: StaffListProps) {
               </div>
             ))}
           </div>
+          <p className="text-[10px] text-institutional-muted italic">
+            Specialisation and research area cannot be stored yet: the database
+            has no columns for them.
+          </p>
           <div className="pt-4 border-t border-brick/5">
             <button
               type="submit"
@@ -210,7 +220,7 @@ export default function StaffList({ onStaffList }: StaffListProps) {
                 </div>
                 <input
                   type="text"
-                  placeholder="Search by Name, ID or Specialization..."
+                  placeholder="Search by Name or ID..."
                   className="w-full pl-10 pr-4 py-2.5 bg-surface border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 transition-all shadow-sm"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -230,7 +240,6 @@ export default function StaffList({ onStaffList }: StaffListProps) {
                 <th>Full Name</th>
                 <th className="text-center">Staff ID</th>
                 <th className="text-center">Status</th>
-                <th>Specialization</th>
                 <th className="text-right">Actions</th>
               </tr>
             </thead>
@@ -304,18 +313,6 @@ export default function StaffList({ onStaffList }: StaffListProps) {
                           className="w-20 mx-auto bg-page border border-brick/20 px-2 py-1 rounded text-xs text-center"
                         />
                       </td>
-                      <td className="px-4 py-2">
-                        <input
-                          value={editStaffData.specialization}
-                          onChange={(e) =>
-                            setEditStaffData((p) => ({
-                              ...p,
-                              specialization: e.target.value,
-                            }))
-                          }
-                          className="w-full bg-page border border-brick/20 px-2 py-1 rounded text-xs"
-                        />
-                      </td>
                       <td className="px-4 py-2 text-right space-x-2">
                         <button
                           onClick={() => handleSave(staff.id)}
@@ -349,11 +346,6 @@ export default function StaffList({ onStaffList }: StaffListProps) {
                       <td className="text-center">
                         <span className="status-pill status-pill-info">
                           {staff.statusId === 1 ? "Active" : "On Leave"}
-                        </span>
-                      </td>
-                      <td>
-                        <span className="text-[10px] font-black uppercase text-institutional-muted tracking-widest">
-                          {staff.specialization}
                         </span>
                       </td>
                       <td className="text-right space-x-1">
