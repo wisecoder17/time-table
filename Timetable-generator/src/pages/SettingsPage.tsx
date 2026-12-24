@@ -217,7 +217,9 @@ const SettingsPage: React.FC = () => {
   const [initialOutputSnapshot, setInitialOutputSnapshot] =
     useState<Partial<OutputSettings> | null>(null);
 
+  const [outputLoaded, setOutputLoaded] = useState(false);
   const isOutputDirty =
+    outputLoaded &&
     JSON.stringify(outputSettings) !== JSON.stringify(initialOutputSnapshot);
 
   const showOutputSettings = (stored: Partial<OutputSettings>) => {
@@ -262,8 +264,6 @@ const SettingsPage: React.FC = () => {
             venuesData,
             staffData,
             mappingData,
-            outputData,
-            examData,
           ] = await Promise.all([
             generalSettingsService.get(),
             periodExclusionService.getActiveExclusions(),
@@ -271,10 +271,7 @@ const SettingsPage: React.FC = () => {
             venueService.getAll(),
             staffService.getAll(),
             periodExclusionService.getMapping(),
-            outputSettingsService.get(),
-            examSettingsService.getLatest(),
           ]);
-          showExamSettings(examData);
 
           if (gs) {
             setGeneralSettings(gs);
@@ -287,7 +284,6 @@ const SettingsPage: React.FC = () => {
           if (Array.isArray(coursesData)) setCourses(coursesData);
           if (Array.isArray(venuesData)) setVenues(venuesData);
           if (Array.isArray(staffData)) setStaff(staffData);
-          if (outputData) showOutputSettings(outputData);
           if (mappingData) {
             setPeriodMapping(mappingData);
             const systemLocked = mappingData.periods
@@ -308,6 +304,18 @@ const SettingsPage: React.FC = () => {
         }
       };
       loadInitialData();
+      // Also read on their own: unsaved defaults must not replace stored values.
+      outputSettingsService
+        .get()
+        .then((stored) => {
+          if (stored) showOutputSettings(stored);
+          setOutputLoaded(true);
+        })
+        .catch(() => toast.error("Failed to load output settings"));
+      examSettingsService
+        .getLatest()
+        .then(showExamSettings)
+        .catch(() => toast.error("Failed to load examination settings"));
       setConstraintsLoaded(false);
       // Read on its own, so another failed request cannot leave the rules blank.
       constraintService

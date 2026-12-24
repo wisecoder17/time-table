@@ -65,3 +65,12 @@ it("cannot save optimization choices", async () => {
     screen.getByRole("button", { name: /commit optimization/i }),
   ).toBeDisabled();
 });
+
+it("cannot save output defaults when the stored settings were not read", async () => {
+  jest.spyOn(apiClient, "get").mockRejectedValue(new Error("down"));
+  render(<SettingsPage />);
+  fireEvent.click(screen.getByRole("button", { name: /output settings/i }));
+  expect(
+    await screen.findByRole("button", { name: /commit output/i }),
+  ).toBeDisabled();
+});
