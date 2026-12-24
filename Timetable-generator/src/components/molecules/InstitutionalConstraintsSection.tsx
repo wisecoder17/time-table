@@ -14,12 +14,11 @@ import PeriodSlotSelector from "./PeriodSlotSelector";
 import RegistryPicker from "./RegistryPicker";
 import ConfirmModal from "./ConfirmModal";
 import { Constraint, PeriodMappingResponse } from "../../types/institutional";
-
-interface ConstraintEntry {
-  courseCode: string;
-  periods?: number[];
-  venues?: string[];
-}
+import {
+  ConstraintEntry,
+  parseRules,
+  serializeRules,
+} from "../../utils/constraintFormat";
 
 export type ConstraintSnapshot = Constraint;
 
@@ -43,6 +42,8 @@ interface InstitutionalConstraintsSectionProps {
   periodMapping?: PeriodMappingResponse | null;
   excludedPeriods?: number[];
   readOnly?: boolean;
+  /** Saving stays off until the stored rules have been read. */
+  loaded?: boolean;
 }
 
 const CONSTRAINT_GROUPS: ConstraintGroup[] = [
@@ -145,6 +146,9 @@ const TAB_CONFIG: Array<{ id: TabType; label: string; icon: React.ReactNode }> =
     { id: "invigilator", label: "Invigilator", icon: <FiLock /> },
   ];
 
+// One shared object: a new {} on each render would re-run the loading effect forever.
+const NO_RULES: Record<string, string> = {};
+
 const InstitutionalConstraintsSection: React.FC<
   InstitutionalConstraintsSectionProps
 > = ({
@@ -153,11 +157,12 @@ const InstitutionalConstraintsSection: React.FC<
   availableVenues = [],
   availableStaff = [],
   maxPeriods = 10,
-  initialConstraints = {},
+  initialConstraints = NO_RULES,
   onLoadHistory,
   periodMapping = null,
   excludedPeriods = [],
   readOnly = false,
+  loaded = false,
 }) => {
   const [constraints, setConstraints] = useState<
     Record<string, ConstraintEntry[]>
@@ -193,47 +198,7 @@ const InstitutionalConstraintsSection: React.FC<
   const [isDirty, setIsDirty] = useState(false);
 
   useEffect(() => {
-    const parsed: Record<string, ConstraintEntry[]> = {};
-    CONSTRAINT_GROUPS.forEach((group) => {
-      parsed[group.key] = [];
-    });
-
-    Object.entries(initialConstraints).forEach(([key, value]) => {
-      if (value && parsed[key]) {
-        const entries = value
-          .split(";")
-          .map((entry): ConstraintEntry | null => {
-            entry = entry.trim();
-            const match = entry.match(/^([^(\s]+)(?:\((.*?)\))?$/);
-            if (match) {
-              const code = match[1];
-              const itemsStr =
-                match[2] || (key === "staffOmit" ? "SELECTED" : "");
-              const items = itemsStr
-                ? itemsStr
-                    .split(",")
-                    .map((item) => item.trim())
-                    .filter(Boolean)
-                : [];
-              const constraintGroup = CONSTRAINT_GROUPS.find(
-                (g) => g.key === key,
-              );
-              const type = constraintGroup?.type || "period";
-
-              const entryObj: ConstraintEntry = { courseCode: code };
-              if (type === "period") {
-                entryObj.periods = items.map((item) => parseInt(item, 10));
-              } else {
-                entryObj.venues = items;
-              }
-              return entryObj;
-            }
-            return null;
-          });
-        parsed[key] = entries.filter((e): e is ConstraintEntry => e !== null);
-      }
-    });
-    setConstraints(parsed);
+    setConstraints(parseRules(initialConstraints));
   }, [initialConstraints]);
 
   const updateConstraint = (
@@ -244,7 +209,13 @@ const InstitutionalConstraintsSection: React.FC<
     setConstraints((prev) => {
       const list = [...(prev[constraintKey] || [])];
       if (list[index]) {
-        list[index] = { ...list[index], ...updates };
+        // An edited entry is rewritten in the standard form.
+        list[index] = {
+          ...list[index],
+          ...updates,
+          raw: undefined,
+          unreadable: false,
+        };
       }
       return { ...prev, [constraintKey]: list };
     });
@@ -282,7 +253,7 @@ const InstitutionalConstraintsSection: React.FC<
         ],
       }));
       triggerDirtyState();
-      toast.success(`${course.code} added added to ${group.label}`);
+      toast.success(`${course.code} added to ${group.label}`);
       setAddingToGroup(null);
       return;
     }
@@ -316,6 +287,10 @@ const InstitutionalConstraintsSection: React.FC<
 
   const handlePeriodSelect = (periods: number[]) => {
     if (!activeSelector) return;
+    if (periods.length === 0) {
+      toast.warning("Select at least one period");
+      return;
+    }
     const conflictingPeriods = periods.filter((p) =>
       excludedPeriods.includes(p),
     );
@@ -346,6 +321,11 @@ const InstitutionalConstraintsSection: React.FC<
 
   const handleVenueSelect = (venues: string[]) => {
     if (!activeSelector) return;
+    const minimum = activeSelector.isCollective ? 2 : 1;
+    if (venues.length < minimum) {
+      toast.warning(`Select at least ${minimum}`);
+      return;
+    }
     if (pendingChip) {
       setPendingValues(venues);
       setConfirmModal({
@@ -437,28 +417,7 @@ const InstitutionalConstraintsSection: React.FC<
     if (!onSaveAll) return;
     setIsSaving(true);
     try {
-      const dbConstraints: any = {};
-      Object.entries(constraints).forEach(([key, entries]) => {
-        if (entries.length > 0) {
-          dbConstraints[key] = entries
-            .map((entry) => {
-              const group = CONSTRAINT_GROUPS.find((g) => g.key === key);
-              if (group?.type === "none") return entry.courseCode;
-
-              // In Section 8 mapping: keys are primary identifiers
-              const items =
-                group?.type === "period"
-                  ? (entry.periods || []).join(",")
-                  : (entry.venues || []).join(",");
-
-              if (group?.isCollective) return `(${items})`;
-              return `${entry.courseCode}(${items})`;
-            })
-            .join("; ");
-        } else {
-          dbConstraints[key] = "";
-        }
-      });
+      const dbConstraints: Record<string, string> = serializeRules(constraints);
       dbConstraints.name =
         snapshotName || `Snapshot ${new Date().toLocaleString()}`;
       await onSaveAll(dbConstraints);
@@ -466,7 +425,7 @@ const InstitutionalConstraintsSection: React.FC<
       setConfirmModal({ isOpen: false, action: "add" });
       toast.success("Snapshot Archived Successfully");
     } catch {
-      toast.error("Failed to save output design");
+      toast.error("Failed to save constraints");
     } finally {
       setIsSaving(false);
     }
@@ -541,49 +500,7 @@ const InstitutionalConstraintsSection: React.FC<
                       </div>
                       <button
                         onClick={() => {
-                          const initialValues: Record<string, string> =
-                            s as any;
-                          const parsed: Record<string, ConstraintEntry[]> = {};
-                          CONSTRAINT_GROUPS.forEach(
-                            (g) => (parsed[g.key] = []),
-                          );
-                          Object.entries(initialValues).forEach(([k, v]) => {
-                            if (v && parsed[k]) {
-                              parsed[k] = v
-                                .split(";")
-                                .map((entry): ConstraintEntry | null => {
-                                  const match = entry
-                                    .trim()
-                                    .match(/^([^(\s]+)(?:\((.*?)\))?$/);
-                                  if (match) {
-                                    const code = match[1];
-                                    const items = (match[2] || "")
-                                      .split(",")
-                                      .filter(Boolean);
-                                    const g = CONSTRAINT_GROUPS.find(
-                                      (gr) => gr.key === k,
-                                    );
-
-                                    const entryObj: ConstraintEntry = {
-                                      courseCode: code,
-                                    };
-                                    if (g?.type === "period") {
-                                      entryObj.periods = items.map((i) =>
-                                        parseInt(i, 10),
-                                      );
-                                    } else {
-                                      entryObj.venues = items;
-                                    }
-                                    return entryObj;
-                                  }
-                                  return null;
-                                })
-                                .filter(
-                                  (e): e is ConstraintEntry => e !== null,
-                                );
-                            }
-                          });
-                          setConstraints(parsed);
+                          setConstraints(parseRules(s));
                           setSnapshotName(s.name);
                           setIsDirty(false);
                           setShowHistory(false);
@@ -624,12 +541,18 @@ const InstitutionalConstraintsSection: React.FC<
               details: "Archive current constraints?",
             })
           }
-          disabled={!isDirty || isSaving}
+          disabled={!loaded || !isDirty || isSaving}
           className="px-6 py-3 bg-brick text-white rounded font-black text-[10px] uppercase tracking-widest disabled:opacity-30"
         >
           Archive Snapshot
         </button>
       </div>
+
+      {!loaded && (
+        <p role="status" className="text-xs font-bold text-status-error mb-4">
+          Stored rules are not loaded, so saving is off. Reload the page.
+        </p>
+      )}
 
       <div className="flex gap-2 border-b border-brick/10 mb-6">
         {TAB_CONFIG.map((tab) => (
@@ -661,22 +584,36 @@ const InstitutionalConstraintsSection: React.FC<
                 {constraints[group.key]?.map((entry, idx) => (
                   <div
                     key={idx}
-                    onClick={() =>
+                    onClick={() => {
+                      if (entry.unreadable) return;
+                      setPendingChip(null);
                       setActiveSelector({
                         type: group.type,
                         constraintKey: group.key,
                         category: group.category,
                         entryIndex: idx,
-                      })
+                        isCollective: group.isCollective,
+                      });
+                    }}
+                    title={
+                      entry.unreadable
+                        ? "Stored text this screen cannot read. It is kept as it is until you remove it."
+                        : undefined
                     }
                     className="flex items-center gap-2 px-3 py-2 bg-brick/10 border border-brick/30 rounded-full text-[10px] font-bold text-brick cursor-pointer"
                   >
                     <span>
-                      {group.isCollective ? "" : `${entry.courseCode}(`}
-                      {group.type === "period"
-                        ? (entry.periods || []).join(",")
-                        : (entry.venues || []).join(",")}
-                      {group.isCollective ? "" : ")"}
+                      {entry.unreadable
+                        ? `Unreadable: ${entry.raw}`
+                        : group.isCollective
+                          ? (entry.venues || []).join(",")
+                          : group.type === "none"
+                            ? entry.courseCode
+                            : `${entry.courseCode}(${
+                                group.type === "period"
+                                  ? (entry.periods || []).join(",")
+                                  : (entry.venues || []).join(",")
+                              })`}
                     </span>
                     <button
                       onClick={(e) => {

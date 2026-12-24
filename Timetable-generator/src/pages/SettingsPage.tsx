@@ -1,7 +1,12 @@
 import React, { useState, FormEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthStore } from "../services/state/authStore";
-import { GeneralSettings, PeriodMappingResponse } from "../types/institutional";
+import {
+  Constraint,
+  GeneralSettings,
+  PeriodMappingResponse,
+} from "../types/institutional";
+import { parseRules, serializeRules } from "../utils/constraintFormat";
 import { generalSettingsService } from "../services/api/generalSettingsService";
 import { constraintService } from "../services/api/constraintService";
 import { periodExclusionService } from "../services/api/periodExclusionService";
@@ -119,6 +124,7 @@ const SettingsPage: React.FC = () => {
   const [initialConstraints, setInitialConstraints] = useState<
     Record<string, string>
   >({});
+  const [constraintsLoaded, setConstraintsLoaded] = useState(false);
   const [periodMapping, setPeriodMapping] =
     useState<PeriodMappingResponse | null>(null);
   const [excludedPeriods, setExcludedPeriods] = useState<number[]>([]);
@@ -218,7 +224,6 @@ const SettingsPage: React.FC = () => {
         try {
           const [
             gs,
-            latestConstraints,
             exclusionsData,
             coursesData,
             venuesData,
@@ -227,7 +232,6 @@ const SettingsPage: React.FC = () => {
             outputData,
           ] = await Promise.all([
             generalSettingsService.get(),
-            constraintService.getLatest(),
             periodExclusionService.getActiveExclusions(),
             courseService.getAll(),
             venueService.getAll(),
@@ -266,31 +270,24 @@ const SettingsPage: React.FC = () => {
             setExcludedPeriods(exclusionsData.excludedPeriods || []);
           }
 
-          if (latestConstraints) {
-            // setConstraintId(latestConstraints.id || null); // REMOVED: Selection must be manual/reviewed
-            const formatted: Record<string, string> = {
-              periodIncE: latestConstraints.periodIncE || "",
-              periodExcE: latestConstraints.periodExcE || "",
-              venueIncE: latestConstraints.venueIncE || "",
-              venueExcE: latestConstraints.venueExcE || "",
-              periodIncV: latestConstraints.periodIncV || "",
-              periodExcV: latestConstraints.periodExcV || "",
-              examWAftE: latestConstraints.examWAftE || "",
-              examExcE: latestConstraints.examExcE || "",
-              examWCoinE: latestConstraints.examWCoinE || "",
-              frontLE: latestConstraints.frontLE || "",
-              staffOmit: latestConstraints.staffOmit || "",
-              staffPeriodExcl: latestConstraints.staffPeriodExcl || "",
-            };
-            setInitialConstraints(formatted);
-          }
         } catch (error) {
           console.error("Failed to load initial settings data", error);
         }
       };
       loadInitialData();
+      setConstraintsLoaded(false);
+      // Read on its own, so another failed request cannot leave the rules blank.
+      constraintService
+        .loadLatest()
+        .then(showConstraints)
+        .catch(() => toast.error("Failed to load stored constraints"));
     }
   }, [isAdmin, user?.username]);
+
+  const showConstraints = (latest: Constraint | null) => {
+    setInitialConstraints(serializeRules(parseRules(latest || {})));
+    setConstraintsLoaded(true);
+  };
 
   const handleGeneralSettingsSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -400,18 +397,14 @@ const SettingsPage: React.FC = () => {
 
   // New save function for refactored constraints section
   const saveConstraintsToDB = async (constraints: Record<string, string>) => {
+    await constraintService.saveAll(constraints);
     try {
-      // Use the service to handle the save with correct endpoint/actor mapping
-      const result = await constraintService.saveAll(constraints);
-      // Backend returns the new record on save, but if not we trigger a reload
-      const latest = await constraintService.getLatest();
-      if (latest) setConstraintId(latest.id || null);
-
-      toast.success("Institutional constraint snapshot saved successfully");
-      return Promise.resolve();
+      const latest = await constraintService.loadLatest();
+      setConstraintId(latest?.id || null);
+      showConstraints(latest);
     } catch (error) {
-      toast.error("Failed to persist constraint snapshot");
-      return Promise.reject(error);
+      setConstraintsLoaded(false);
+      toast.error("Saved, but the rules could not be read back");
     }
   };
 
@@ -805,6 +798,7 @@ const SettingsPage: React.FC = () => {
                   periodMapping={periodMapping}
                   excludedPeriods={excludedPeriods}
                   initialConstraints={initialConstraints}
+                  loaded={constraintsLoaded}
                 />
               )}
 

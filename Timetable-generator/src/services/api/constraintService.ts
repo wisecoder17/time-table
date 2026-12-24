@@ -21,6 +21,10 @@ export const constraintService = {
     return response;
   },
 
+  // Throws on failure, so a screen that saves rules can tell "none" from "not read".
+  loadLatest: async (): Promise<Constraint | null> =>
+    (await apiClient.get("/constraint/get/latest")) || null,
+
   getLatest: async (): Promise<Constraint | null> => {
     try {
       const response = await apiClient.get("/constraint/get/latest");
