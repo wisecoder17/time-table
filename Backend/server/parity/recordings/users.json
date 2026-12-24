@@ -566,6 +566,79 @@
    }
   }
  },
+ "POST /users/register | CR supplies the id of the admin account": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": "DR",
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_new",
+     "email": "new@example.test",
+     "roleId": 3,
+     "roleCode": "DR",
+     "collegeId": 1,
+     "departmentId": 1
+    }
+   },
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "username": [
+        "parity_ad",
+        "parity_new"
+       ],
+       "password": [
+        "<bcrypt 2a 10>",
+        "<bcrypt 2a 10>"
+       ],
+       "role_id": [
+        1,
+        3
+       ],
+       "college_id": [
+        null,
+        1
+       ],
+       "department_id": [
+        null,
+        1
+       ],
+       "email": [
+        "parity_ad@example.test",
+        "new@example.test"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
  "GET /users/all | valid as AD": {
   "responses": [
    {

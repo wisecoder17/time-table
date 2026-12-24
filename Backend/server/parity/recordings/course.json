@@ -271,6 +271,86 @@
   ],
   "rows": {}
  },
+ "POST /course/done | duplicate code in lower case": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course with code par101 already exists.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | duplicate code with trailing space": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course with code PAR101  already exists.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | duplicate code with leading space": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": " PAR101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | duplicate code with inner space": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "PAR 101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "GET /course/get | valid as AD": {
   "responses": [
    {

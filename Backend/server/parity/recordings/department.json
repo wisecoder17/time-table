@@ -295,6 +295,40 @@
   ],
   "rows": {}
  },
+ "POST /department/post | CR supplies the id of another college department": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department added successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "2",
+      "fields": {
+       "Name": [
+        "Control Studies",
+        "New Studies"
+       ],
+       "Code": [
+        "CST",
+        "NEW"
+       ],
+       "CollegeID": [
+        2,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
  "PUT /department/update/{id} | valid as AD": {
   "responses": [
    {
@@ -612,6 +646,37 @@
   "rows": {}
  },
  "PUT /department/update/{id} | move to other centre": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Parity Studies",
+     "centreId": 2
+    }
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CollegeID": [
+        1,
+        2
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /department/update/{id} | CR moves own department to another centre": {
   "responses": [
    {
     "status": 200,

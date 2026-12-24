@@ -367,6 +367,72 @@
    }
   }
  },
+ "POST /program/post | CR supplies the id of another college programme": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "2",
+      "fields": {
+       "Name": [
+        "BSc Control",
+        "New Programme"
+       ],
+       "code": [
+        "BCO",
+        "NPR"
+       ],
+       "NameCode": [
+        null,
+        "New Programme (NPR)"
+       ],
+       "TCompU": [
+        null,
+        90
+       ],
+       "TReqU": [
+        null,
+        120
+       ],
+       "MinEU": [
+        null,
+        9
+       ],
+       "EntryReq": [
+        null,
+        "None"
+       ],
+       "newCodeID": [
+        null,
+        2
+       ],
+       "DeptID": [
+        2,
+        1
+       ],
+       "CollegeID": [
+        2,
+        1
+       ],
+       "CoordID": [
+        null,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
  "PUT /program/update/{id} | valid as AD": {
   "responses": [
    {
@@ -884,6 +950,58 @@
        "EntryReq": [
         "None",
         null
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | CR moves own programme to another college": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 2,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ],
+       "DeptID": [
+        1,
+        2
        ]
       }
      }

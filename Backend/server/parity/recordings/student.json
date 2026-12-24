@@ -572,6 +572,22 @@
   ],
   "rows": {}
  },
+ "POST /student/post | CR reuses the matric number of another college student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Student with Matric No PAR-0002 already exists.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/student/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "PUT /student/update/{id} | valid as AD": {
   "responses": [
    {
@@ -1003,6 +1019,44 @@
    }
   ],
   "rows": {}
+ },
+ "PUT /student/update/{id} | CR moves own student to another college": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR-0001",
+     "matricNo": "PAR-0001",
+     "fullName": "Student Alpha",
+     "level": 100,
+     "departmentId": 2,
+     "collegeId": 2,
+     "programme": "BSc Parity"
+    }
+   }
+  ],
+  "rows": {
+   "student": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR-0001",
+      "fields": {
+       "cenID": [
+        1,
+        2
+       ],
+       "deptID": [
+        1,
+        2
+       ]
+      }
+     }
+    ]
+   }
+  }
  },
  "DELETE /student/delete/{id} | valid as AD": {
   "responses": [

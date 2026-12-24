@@ -329,6 +329,64 @@
   ],
   "rows": {}
  },
+ "POST /staff/post | CR supplies the id of another college staff": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff added successfully"
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "2",
+      "fields": {
+       "StaffID": [
+        "PS002",
+        "PS009"
+       ],
+       "Title": [
+        "Mr",
+        "Ms"
+       ],
+       "FirstName": [
+        "Other",
+        "Sam"
+       ],
+       "MiddleName": [
+        "Q",
+        "T"
+       ],
+       "Surname": [
+        "Tutor",
+        "Newhire"
+       ],
+       "ShortName": [
+        "O Tutor",
+        "S Newhire"
+       ],
+       "InUse": [
+        0,
+        1
+       ],
+       "CollegeID": [
+        2,
+        1
+       ],
+       "DutyCount": [
+        3,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
  "PUT /staff/update/{id} | valid as AD": {
   "responses": [
    {
@@ -668,6 +726,43 @@
    }
   ],
   "rows": {}
+ },
+ "PUT /staff/update/{id} | CR moves own staff to another college": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "staffId": "PS001",
+     "title": "Dr",
+     "surname": "Lecturer",
+     "firstname": "Sample",
+     "middlename": null,
+     "statusId": 1,
+     "inUse": true,
+     "dutyCount": 0,
+     "collegeId": 2
+    }
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CollegeID": [
+        1,
+        2
+       ]
+      }
+     }
+    ]
+   }
+  }
  },
  "GET /staff/get | valid as AD": {
   "responses": [

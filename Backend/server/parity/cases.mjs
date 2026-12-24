@@ -71,7 +71,13 @@ export const ROUTES = [
     ] },
   ]),
 
-  { route: 'POST /course/done', path: '/course/done', body: course, extra: [{ name: 'duplicate code', body: { ...course, code: 'PAR101' } }] },
+  { route: 'POST /course/done', path: '/course/done', body: course, extra: [
+    { name: 'duplicate code', body: { ...course, code: 'PAR101' } },
+    { name: 'duplicate code in lower case', body: { ...course, code: 'par101' } },
+    { name: 'duplicate code with trailing space', body: { ...course, code: 'PAR101 ' } },
+    { name: 'duplicate code with leading space', body: { ...course, code: ' PAR101' } },
+    { name: 'duplicate code with inner space', body: { ...course, code: 'PAR 101' } },
+  ] },
   { route: 'GET /course/get', path: '/course/get' },
   { route: 'PUT /course/update/{id}', path: '/course/update/PAR101', body: { title: 'Renamed Course' } },
   { route: 'DELETE /course/delete/{id}', path: '/course/delete/PAR101' },
@@ -79,18 +85,22 @@ export const ROUTES = [
   { route: 'POST /department/post', path: '/department/post', body: dept(1), other: { body: dept(2) }, extra: [
     { name: 'duplicate code', body: { ...dept(1), code: 'PST' } },
     { name: 'unknown centre', body: dept(99) },
+    { name: 'CR supplies the id of another college department', actor: ACTORS.CR, body: { ...dept(1), id: 2 } },
   ] },
   { route: 'PUT /department/update/{id}', path: '/department/update/1', body: { name: 'Renamed Studies' }, other: { path: '/department/update/2' }, extra: [
     { name: 'move to other centre', body: { centre: { id: 2 } } },
+    { name: 'CR moves own department to another centre', actor: ACTORS.CR, body: { centre: { id: 2 } } },
   ] },
   { route: 'GET /department/get', path: '/department/get' },
   { route: 'DELETE /department/delete/{id}', path: '/department/delete/1', other: { path: '/department/delete/2' } },
 
   { route: 'POST /program/post', path: '/program/post', body: program(), other: { body: program(2, 2) }, extra: [
     { name: 'department without centre', body: { name: 'Bare', department: { id: 1 } } },
+    { name: 'CR supplies the id of another college programme', actor: ACTORS.CR, body: { ...program(1, 1), id: 2 } },
   ] },
   { route: 'PUT /program/update/{id}', path: '/program/update/1', body: program(), other: { path: '/program/update/2', body: program(2, 2) }, extra: [
     { name: 'name only clears the rest', body: { name: 'Only Name', department: { id: 1, centre: { id: 1 } } } },
+    { name: 'CR moves own programme to another college', actor: ACTORS.CR, body: program(2, 2) },
   ] },
   { route: 'GET /program/get', path: '/program/get' },
   { route: 'DELETE /program/delete/{id}', path: '/program/delete/1', other: { path: '/program/delete/2' } },
@@ -121,10 +131,12 @@ export const ROUTES = [
   { route: 'POST /student/post', path: '/student/post', body: student(), other: { body: student(2, 2) }, extra: [
     { name: 'duplicate matric', body: { ...student(), matricNo: 'PAR-0001' } },
     { name: 'no departmentCode', body: { ...student(), departmentCode: undefined } },
+    { name: 'CR reuses the matric number of another college student', actor: ACTORS.CR, body: { ...student(), matricNo: 'PAR-0002' } },
   ] },
   { route: 'PUT /student/update/{id}', path: '/student/update/PAR-0001', body: { fullName: 'Renamed Student', level: 200 }, other: { path: '/student/update/PAR-0002' }, extra: [
     { name: 'matric with slash encoded', path: '/student/update/PAR%2F0003' },
     { name: 'matric with slash raw', path: '/student/update/PAR/0003' },
+    { name: 'CR moves own student to another college', actor: ACTORS.CR, body: { college: { id: 2 }, department: { id: 2 } } },
   ] },
   { route: 'DELETE /student/delete/{id}', path: '/student/delete/PAR-0001', other: { path: '/student/delete/PAR-0002' }, extra: [
     { name: 'matric with slash encoded', path: '/student/delete/PAR%2F0003' },
@@ -148,17 +160,23 @@ export const ROUTES = [
     { name: 'duplicate staffId', body: { ...staff(1), staffId: 'PS001' } },
     { name: 'no shortName', body: { ...staff(1), shortName: undefined } },
     { name: 'inUse as boolean', body: { ...staff(1), inUse: true } },
+    { name: 'CR supplies the id of another college staff', actor: ACTORS.CR, body: { ...staff(1), id: 2 } },
   ] },
-  { route: 'PUT /staff/update/{id}', path: '/staff/update/1', body: { surname: 'Renamed' }, other: { path: '/staff/update/2' } },
+  { route: 'PUT /staff/update/{id}', path: '/staff/update/1', body: { surname: 'Renamed' }, other: { path: '/staff/update/2' }, extra: [
+    { name: 'CR moves own staff to another college', actor: ACTORS.CR, body: { college: { id: 2 } } },
+  ] },
   { route: 'GET /staff/get', path: '/staff/get' },
   { route: 'DELETE /staff/delete/{id}', path: '/staff/delete/1', other: { path: '/staff/delete/2' } },
 
   { route: 'POST /venue/post', path: '/venue/post', body: venue(1), other: { body: venue(2) }, extra: [
     { name: 'duplicate code', body: { ...venue(1), venueCode: 'PH1' } },
     { name: 'inUse as boolean', body: { ...venue(1), inUse: true } },
+    { name: 'CR supplies the id of another college venue', actor: ACTORS.CR, body: { ...venue(1), id: 2 } },
+    { name: 'unknown field', body: { ...venue(1), notAField: 'x' } },
   ] },
   { route: 'PUT /venue/update/{id}', path: '/venue/update/1', body: { name: 'Renamed Hall', capacity: 110 }, other: { path: '/venue/update/2' }, extra: [
     { name: 'null capacity keeps old', body: { capacity: null } },
+    { name: 'CR moves own venue to another college', actor: ACTORS.CR, body: { centre: { id: 2 } } },
   ] },
   { route: 'GET /venue/get', path: '/venue/get' },
   { route: 'DELETE /venue/delete/{id}', path: '/venue/delete/1', other: { path: '/venue/delete/2' } },
@@ -236,6 +254,7 @@ export const ROUTES = [
     { name: 'no password', body: { ...newUser, password: undefined } },
     { name: 'no role', body: { ...newUser, role: undefined } },
     { name: 'CR creates an admin', actor: ACTORS.CR, body: { ...newUser, role: { id: 1 } } },
+    { name: 'CR supplies the id of the admin account', actor: ACTORS.CR, body: { ...newUser, id: 1 }, then: [login('parity_new'), login('parity_ad')] },
   ] },
   { route: 'GET /users/all', path: '/users/all' },
   { route: 'GET /users/{username}', path: '/users/parity_cr', extra: [{ name: 'unknown username', path: '/users/parity_nobody' }] },

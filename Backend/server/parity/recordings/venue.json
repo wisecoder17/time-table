@@ -307,6 +307,88 @@
   ],
   "rows": {}
  },
+ "POST /venue/post | CR supplies the id of another college venue": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue added successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "2",
+      "fields": {
+       "Name": [
+        "Hall Two",
+        "New Hall"
+       ],
+       "vCode": [
+        "PH2",
+        "PNEW"
+       ],
+       "Capacity": [
+        50,
+        60
+       ],
+       "actualcap": [
+        40,
+        50
+       ],
+       "Type": [
+        2,
+        1
+       ],
+       "cenID": [
+        2,
+        1
+       ],
+       "InUse": [
+        0,
+        1
+       ],
+       "Preference": [
+        2,
+        3
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "POST /venue/post | unknown field": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue added successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Hall",
+      "vCode": "PNEW",
+      "Capacity": 60,
+      "actualcap": 50,
+      "Type": 1,
+      "cenID": 1,
+      "InUse": 1,
+      "Preference": 3
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "PUT /venue/update/{id} | valid as AD": {
   "responses": [
    {
@@ -674,6 +756,42 @@
    }
   ],
   "rows": {}
+ },
+ "PUT /venue/update/{id} | CR moves own venue to another college": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 2,
+     "venueCode": "PH1",
+     "name": "Hall One",
+     "capacity": 100,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "cenID": [
+        1,
+        2
+       ]
+      }
+     }
+    ]
+   }
+  }
  },
  "GET /venue/get | valid as AD": {
   "responses": [
