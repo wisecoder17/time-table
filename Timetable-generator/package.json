@@ -36,6 +36,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:live": "react-scripts test --watchAll=false --testURL=http://localhost:3000 --testPathPattern=src/live",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

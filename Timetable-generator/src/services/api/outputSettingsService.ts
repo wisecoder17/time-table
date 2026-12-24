@@ -21,6 +21,24 @@ export interface OutputSettings {
   createdAt?: string;
 }
 
+export const OUTPUT_FIELDS = [
+  "invigilatorRatio",
+  "invigilatorSpecialRatio",
+  "venueAlg",
+  "venueAlgOrder",
+  "mixExams",
+  "moreSpace",
+  "leFullyInV",
+  "useHalfVenue",
+  "selectStaffRandom",
+  "useStaffIds",
+  "updateStaffDuty",
+  "skipWeek",
+  "genSittingArr",
+  "saveFile",
+  "saveToDb",
+] as const;
+
 export const outputSettingsService = {
   // Unset columns are left out so they do not overwrite the form's defaults.
   get: async (): Promise<Partial<OutputSettings> | null> => {

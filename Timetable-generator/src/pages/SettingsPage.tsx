@@ -38,6 +38,7 @@ import {
 import {
   outputSettingsService,
   OutputSettings,
+  OUTPUT_FIELDS,
 } from "../services/api/outputSettingsService";
 
 interface OptimizationParameter {
@@ -225,7 +226,9 @@ const SettingsPage: React.FC = () => {
   const showOutputSettings = (stored: Partial<OutputSettings>) => {
     const next = { ...outputSettings, ...stored };
     setOutputSettings(next);
-    setInitialOutputSnapshot(next);
+    // A row with unset columns is not what the form shows, so leave it saveable.
+    const complete = OUTPUT_FIELDS.every((field) => field in stored);
+    setInitialOutputSnapshot(complete ? next : null);
   };
 
   const saveOutputSettings = async () => {

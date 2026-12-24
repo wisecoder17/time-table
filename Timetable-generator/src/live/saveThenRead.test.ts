@@ -1,0 +1,87 @@
+/**
+ * Save-then-read against a running backend. It WRITES rows, so it is skipped
+ * unless LIVE_SAVE_TEST=1. Never point the backend at the live examtt3 database.
+ *
+ * 1. Copy the MySQL data directory and serve the copy on port 3307.
+ * 2. Start the backend with SPRING_DATASOURCE_URL set to 127.0.0.1:3307/examtt3.
+ * 3. LIVE_SAVE_TEST=1 npm run test:live
+ */
+import { constraintService } from "../services/api/constraintService";
+import { examSettingsService } from "../services/api/examSettingsService";
+import { outputSettingsService } from "../services/api/outputSettingsService";
+import { staffService } from "../services/api/staffService";
+import { venueService } from "../services/api/venueService";
+import { SEEDED_RULES } from "../utils/constraintFixtures";
+import { parseRules, serializeRules } from "../utils/constraintFormat";
+
+const live = process.env.LIVE_SAVE_TEST === "1" ? describe : describe.skip;
+const run = Date.now().toString().slice(-6);
+
+live("save then read against the backend", () => {
+  jest.setTimeout(60000);
+  // An administrator in the seed data.
+  beforeAll(() => localStorage.setItem("username", "admin1"));
+
+  it("keeps all 12 rule types", async () => {
+    await constraintService.saveAll({
+      ...serializeRules(parseRules(SEEDED_RULES)),
+      name: `live-${run}`,
+    });
+    expect(await constraintService.loadLatest()).toMatchObject(SEEDED_RULES);
+  });
+
+  it("keeps output settings", async () => {
+    const changed = {
+      ...(await outputSettingsService.get()),
+      invigilatorRatio: 41,
+      mixExams: 0,
+      saveToDb: 0,
+    };
+    await outputSettingsService.save(changed);
+    const { id, createdAt, ...after } = (await outputSettingsService.get())!;
+    const { id: oldId, createdAt: oldDate, ...expected } = changed;
+    expect(after).toEqual(expected);
+  });
+
+  it("keeps examination settings", async () => {
+    const values = { schedulePolicy: 2, maxExaml: 7, minExaml: 3 };
+    await examSettingsService.create(values);
+    expect(await examSettingsService.getLatest()).toMatchObject(values);
+  });
+
+  it("creates and edits a venue", async () => {
+    const venueCode = `L${run}`;
+    await venueService.create({
+      venueCode,
+      name: "Live check",
+      capacity: 50,
+      actualCapacity: 40,
+      type: 1,
+      preference: 1,
+      inUse: true,
+      centreId: 1,
+    });
+    const made = (await venueService.getAll()).find(
+      (v) => v.venueCode === venueCode,
+    )!;
+    expect(made).toMatchObject({ capacity: 50, centreId: 1, inUse: 1 });
+    await venueService.update(made.id, { ...made, inUse: false });
+    const after = (await venueService.getAll()).find((v) => v.id === made.id)!;
+    expect(after.inUse).toBe(0);
+  });
+
+  it("creates a staff member", async () => {
+    const staffId = `L/${run}`;
+    await staffService.create({
+      staffId,
+      title: "Dr.",
+      surname: "Check",
+      firstname: "Live",
+      middlename: "",
+      statusId: 1,
+      collegeId: 1,
+    });
+    const made = (await staffService.getAll()).find((s) => s.staffId === staffId);
+    expect(made).toMatchObject({ collegeId: 1, surname: "Check" });
+  });
+});
