@@ -147,6 +147,40 @@
    }
   }
  },
+ "POST /constraint/add | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "New rules",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /constraint/add | empty object": {
   "responses": [
    {

@@ -201,6 +201,22 @@
    }
   }
  },
+ "POST /staff/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /staff/post | empty object": {
   "responses": [
    {
@@ -535,6 +551,22 @@
     ]
    }
   }
+ },
+ "PUT /staff/update/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
  },
  "PUT /staff/update/{id} | unknown id": {
   "responses": [
@@ -1106,6 +1138,22 @@
     "changed": []
    }
   }
+ },
+ "DELETE /staff/delete/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/1"
+    }
+   }
+  ],
+  "rows": {}
  },
  "DELETE /staff/delete/{id} | unknown id": {
   "responses": [

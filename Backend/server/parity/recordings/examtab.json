@@ -127,6 +127,30 @@
    }
   }
  },
+ "POST /examtab/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Exam tab settings saved"
+   }
+  ],
+  "rows": {
+   "examtab": {
+    "added": [
+     {
+      "id": 2,
+      "schedule_policy": 2,
+      "max_examl": 4,
+      "min_examl": 1,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /examtab/post | empty object": {
   "responses": [
    {

@@ -49,6 +49,9 @@ const output = {
   genSittingArr: 1, saveFile: 0, saveToDb: 0,
 };
 
+const scoped = (label, changes) => ['AD', 'CR', 'DR', 'ST'].map((role) => ({ name: `${label} as ${role}`, actor: ACTORS[role], ...changes }));
+const outside = (changes) => ['CR', 'DR', 'ST'].map((role) => ({ name: `semester table present, outside own scope as ${role}`, actor: ACTORS[role], ...changes }));
+
 // `other` is the same request aimed at a college or department the CR, DR and ST do not belong to.
 export const ROUTES = [
   // centre and college are two paths to one controller
@@ -98,11 +101,21 @@ export const ROUTES = [
     { name: 'duplicate', body: { ...registration('PAR-0001', 'PAR101'), internalReferenceId: 1 } },
     { name: 'semester 3', body: { ...registration(), semester: 3 } },
     { name: 'semester table present', fixture: 'semtable', body: { ...registration(), internalReferenceId: 7 } },
+    { name: 'semester table present, no internal reference', fixture: 'semtable' },
+    { name: 'semester table present, duplicate', fixture: 'semtable', body: { ...registration('PAR-0001', 'PAR101'), internalReferenceId: 7 } },
     { name: 'not enrolled for semester', fixture: 'semtable', body: { ...registration(), internalReferenceId: 7, semester: 2 } },
   ] },
-  { route: 'PUT /registration/update/{id}', path: '/registration/update/1', body: { session: '2031/2032', semester: 2 } },
+  { route: 'PUT /registration/update/{id}', path: '/registration/update/1', body: { session: '2031/2032', semester: 2 }, extra: [
+    ...scoped('semester table present', { fixture: 'semtable', body: { session: '2030/2031', semester: 1 } }),
+    ...outside({ fixture: 'semtable', path: '/registration/update/2', body: { session: '2030/2031', semester: 1 } }),
+    { name: 'semester table present, not enrolled', fixture: 'semtable' },
+    { name: 'semester table present, invalid semester', fixture: 'semtable', body: { session: '2030/2031', semester: 3 } },
+    { name: 'semester table present, unknown id', fixture: 'semtable', path: '/registration/update/999999' },
+  ] },
   { route: 'GET /registration/get', path: '/registration/get' },
-  { route: 'DELETE /registration/delete/{id}', path: '/registration/delete/1' },
+  { route: 'DELETE /registration/delete/{id}', path: '/registration/delete/1', extra: [
+    ...outside({ fixture: 'semtable', path: '/registration/delete/2' }),
+  ] },
 
   { route: 'GET /student/get', path: '/student/get' },
   { route: 'POST /student/post', path: '/student/post', body: student(), other: { body: student(2, 2) }, extra: [
@@ -118,10 +131,18 @@ export const ROUTES = [
     { name: 'matric with slash raw', path: '/student/delete/PAR/0003' },
   ] },
 
-  { route: 'POST /sem/reg', path: '/sem/reg', body: semester(), other: { body: semester('PAR-0002') } },
-  { route: 'PUT /sem/update/{id}', path: '/sem/update/1', body: { session: '2031/2032', semester: 2, level: 200 } },
+  { route: 'POST /sem/reg', path: '/sem/reg', body: semester(), other: { body: semester('PAR-0002') }, extra: [
+    { name: 'semester table present, duplicate', fixture: 'semtable', body: { ...semester(), session: '2030/2031', semester: 1 } },
+  ] },
+  { route: 'PUT /sem/update/{id}', path: '/sem/update/1', body: { session: '2031/2032', semester: 2, level: 200 }, extra: [
+    ...outside({ fixture: 'semtable', path: '/sem/update/2' }),
+    { name: 'semester table present, unknown id', fixture: 'semtable', path: '/sem/update/999999' },
+  ] },
   { route: 'GET /sem/get', path: '/sem/get' },
-  { route: 'DELETE /sem/delete/{id}', path: '/sem/delete/1' },
+  { route: 'DELETE /sem/delete/{id}', path: '/sem/delete/1', extra: [
+    ...outside({ fixture: 'semtable', path: '/sem/delete/2' }),
+    { name: 'semester table present, unknown id', fixture: 'semtable', path: '/sem/delete/999999' },
+  ] },
 
   { route: 'POST /staff/post', path: '/staff/post', body: staff(1), other: { body: staff(2) }, extra: [
     { name: 'duplicate staffId', body: { ...staff(1), staffId: 'PS001' } },
@@ -251,6 +272,11 @@ export function cases() {
       add('empty database, no header', { actor: null, fixture: 'empty' });
       add('empty database as named admin', { actor: 'admin', fixture: 'empty' });
       add('username query overrides header', { actor: ACTORS.ST, path: `${entry.path}?username=${ACTORS.AD}` });
+    }
+    if (method !== 'GET') {
+      add('username query names the admin, header a student', {
+        actor: ACTORS.ST, path: `${entry.path}${entry.path.includes('?') ? '&' : '?'}username=${ACTORS.AD}`,
+      });
     }
     if (entry.route.includes('{id}')) {
       add('unknown id', { actor: ACTORS.AD, path: entry.path.replace(/\/[^/]+(\/activate)?$/, '/999999$1') });

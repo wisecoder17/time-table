@@ -239,6 +239,38 @@
    }
   }
  },
+ "POST /program/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /program/post | empty object": {
   "responses": [
    {
@@ -608,6 +640,54 @@
   "rows": {}
  },
  "PUT /program/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,
@@ -1248,6 +1328,24 @@
   "rows": {}
  },
  "DELETE /program/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,

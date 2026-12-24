@@ -1,4 +1,4 @@
-// Usage: npm run record | npm run replay [-- -t "name filter"]
+// Usage: npm run record | npm run replay [-- -t "name filter"]   (no filter when recording)
 //
 // PARITY_BASE_URL   API under test (default http://127.0.0.1:8080)
 // PARITY_DB_HOST    must be 127.0.0.1
@@ -18,6 +18,11 @@ if (!['record', 'replay'].includes(mode)) {
   process.exit(2);
 }
 if (mode === 'record') {
+  if (rest.length) {
+    // A filtered run would rewrite a group file with only the matching cases.
+    console.error('Record runs every case; filters are only allowed for replay.');
+    process.exit(2);
+  }
   if (!process.env.PARITY_JAVA_DB) {
     console.error('Recording overwrites the baseline. Set PARITY_JAVA_DB=1 if the API under test is the Java one.');
     process.exit(2);

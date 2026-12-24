@@ -593,6 +593,51 @@
    }
   }
  },
+ "POST /settings/general | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-16T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /settings/general | empty object": {
   "responses": [
    {

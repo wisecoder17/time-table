@@ -133,6 +133,33 @@
    }
   }
  },
+ "POST /centre/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Centre added successfully"
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [
+     {
+      "id": 4,
+      "Code": "NEW",
+      "name": "New College",
+      "type": 1,
+      "state": "Testshire",
+      "enCount": null,
+      "totalVCap": null,
+      "zoneCount": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /centre/post | empty object": {
   "responses": [
    {
@@ -358,6 +385,38 @@
   "rows": {}
  },
  "PUT /centre/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PC1",
+     "name": "Renamed College",
+     "type": 1,
+     "state": "Testshire"
+    }
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "name": [
+        "Parity College One",
+        "Renamed College"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /centre/update/{id} | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,
@@ -893,6 +952,24 @@
    }
   }
  },
+ "DELETE /centre/delete/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Centre deleted successfully"
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [],
+    "removed": [
+     "3"
+    ],
+    "changed": []
+   }
+  }
+ },
  "DELETE /centre/delete/{id} | unknown id": {
   "responses": [
    {
@@ -1065,6 +1142,33 @@
   "rows": {}
  },
  "POST /college/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Centre added successfully"
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [
+     {
+      "id": 4,
+      "Code": "NEW",
+      "name": "New College",
+      "type": 1,
+      "state": "Testshire",
+      "enCount": null,
+      "totalVCap": null,
+      "zoneCount": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /college/post | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,
@@ -1316,6 +1420,38 @@
   "rows": {}
  },
  "PUT /college/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PC1",
+     "name": "Renamed College",
+     "type": 1,
+     "state": "Testshire"
+    }
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "name": [
+        "Parity College One",
+        "Renamed College"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /college/update/{id} | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,
@@ -1834,6 +1970,24 @@
   "rows": {}
  },
  "DELETE /college/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Centre deleted successfully"
+   }
+  ],
+  "rows": {
+   "centre": {
+    "added": [],
+    "removed": [
+     "3"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /college/delete/{id} | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,

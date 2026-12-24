@@ -87,9 +87,16 @@ export function seed(fixture = 'base') {
   if (fixture === 'empty') return [['role', roles]];
   if (fixture === 'admin') return [...base, ['users', [user(6, 'admin', 1)]]];
   if (fixture === 'semtable') {
-    return [...base, ['student_semester_registration', [
-      { id: 1, student_id: 'PAR-0001', session: '2030/2031', semester: 1, level: 100, created_at: AT },
-    ]]];
+    // A second student's rows give the scoped roles something outside their scope.
+    return [...base,
+      ['registration', [
+        { regIDMC: 2, centreID: 2, ID: 2, session: '2030/2031', semester: 1, matricNo: 'PAR-0002', courseCode: 'PAR101', level: 200 },
+      ]],
+      ['student_semester_registration', [
+        { id: 1, student_id: 'PAR-0001', session: '2030/2031', semester: 1, level: 100, created_at: AT },
+        { id: 2, student_id: 'PAR-0002', session: '2030/2031', semester: 1, level: 200, created_at: AT },
+      ]],
+    ];
   }
   if (fixture === 'base') return base;
   throw new Error(`Unknown fixture ${fixture}`);

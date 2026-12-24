@@ -222,6 +222,22 @@
    }
   }
  },
+ "POST /users/register | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: ACCESS-DENIED: Only Admin or College Rep can manage users.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /users/register | empty object": {
   "responses": [
    {
@@ -1359,6 +1375,24 @@
   "rows": {}
  },
  "POST /users/login | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | username query names the admin, header a student": {
   "responses": [
    {
     "status": 200,

@@ -105,6 +105,19 @@
   ],
   "rows": {}
  },
+ "POST /algorithm/trigger | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Algorithm started successfully",
+     "status": "QUEUED"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /algorithm/trigger | unknown settings": {
   "responses": [
    {

@@ -159,6 +159,22 @@
   ],
   "rows": {}
  },
+ "POST /registration/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /registration/post | empty object": {
   "responses": [
    {
@@ -299,7 +315,7 @@
    "registration": {
     "added": [
      {
-      "regIDMC": 2,
+      "regIDMC": 3,
       "centreID": 1,
       "ID": 7,
       "session": "2030/2031",
@@ -313,6 +329,38 @@
     "changed": []
    }
   }
+ },
+ "POST /registration/post | semester table present, no internal reference": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Registration.internalReferenceId",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | semester table present, duplicate": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: BUSINESS-RULE-VIOLATION: Duplicate Course Registration detected.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
  },
  "POST /registration/post | not enrolled for semester": {
   "responses": [
@@ -442,6 +490,22 @@
   ],
   "rows": {}
  },
+ "PUT /registration/update/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "PUT /registration/update/{id} | unknown id": {
   "responses": [
    {
@@ -533,6 +597,166 @@
      "details": null,
      "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
      "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "studentId": "PAR-0001",
+     "courseId": "PAR101",
+     "session": "2030/2031",
+     "semester": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "studentId": "PAR-0001",
+     "courseId": "PAR101",
+     "session": "2030/2031",
+     "semester": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "studentId": "PAR-0001",
+     "courseId": "PAR101",
+     "session": "2030/2031",
+     "semester": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "studentId": "PAR-0001",
+     "courseId": "PAR101",
+     "session": "2030/2031",
+     "semester": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, not enrolled": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: BUSINESS-RULE-VIOLATION: Target session/semester lacks enrollment.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, invalid semester": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: BUSINESS-RULE-VIOLATION: Target session/semester lacks enrollment.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | semester table present, unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Registration record 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/999999"
     }
    }
   ],
@@ -824,6 +1048,24 @@
    }
   }
  },
+ "DELETE /registration/delete/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
  "DELETE /registration/delete/{id} | unknown id": {
   "responses": [
    {
@@ -851,6 +1093,54 @@
      "details": null,
      "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
      "path": "/registration/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | semester table present, outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | semester table present, outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | semester table present, outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/2"
     }
    }
   ],

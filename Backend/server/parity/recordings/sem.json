@@ -159,6 +159,22 @@
   ],
   "rows": {}
  },
+ "POST /sem/reg | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/reg"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /sem/reg | empty object": {
   "responses": [
    {
@@ -223,6 +239,22 @@
   ],
   "rows": {}
  },
+ "POST /sem/reg | semester table present, duplicate": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: BUSINESS-RULE-VIOLATION: Student is already enrolled for this session and semester.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/reg"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /sem/reg | semester table present as AD": {
   "responses": [
    {
@@ -235,7 +267,7 @@
    "student_semester_registration": {
     "added": [
      {
-      "id": 2,
+      "id": 3,
       "student_id": "PAR-0001",
       "session": "2031/2032",
       "semester": 2,
@@ -260,7 +292,7 @@
    "student_semester_registration": {
     "added": [
      {
-      "id": 2,
+      "id": 3,
       "student_id": "PAR-0001",
       "session": "2031/2032",
       "semester": 2,
@@ -285,7 +317,7 @@
    "student_semester_registration": {
     "added": [
      {
-      "id": 2,
+      "id": 3,
       "student_id": "PAR-0001",
       "session": "2031/2032",
       "semester": 2,
@@ -310,7 +342,7 @@
    "student_semester_registration": {
     "added": [
      {
-      "id": 2,
+      "id": 3,
       "student_id": "PAR-0001",
       "session": "2031/2032",
       "semester": 2,
@@ -435,6 +467,22 @@
   ],
   "rows": {}
  },
+ "PUT /sem/update/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id,ssr1_0.created_at,ssr1_0.level,ssr1_0.semester,ssr1_0.session,ssr1_0.student_id from student_semester_registration ssr1_0 where ssr1_0.id=?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "PUT /sem/update/{id} | unknown id": {
   "responses": [
    {
@@ -526,6 +574,70 @@
      "details": null,
      "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
      "path": "/sem/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /sem/update/{id} | semester table present, outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /sem/update/{id} | semester table present, outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /sem/update/{id} | semester table present, outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /sem/update/{id} | semester table present, unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Enrollment record 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/update/999999"
     }
    }
   ],
@@ -863,6 +975,13 @@
       "session": "2030/2031",
       "semester": 1,
       "level": 100
+     },
+     {
+      "id": 2,
+      "studentId": "PAR-0002",
+      "session": "2030/2031",
+      "semester": 1,
+      "level": 200
      }
     ]
    }
@@ -881,6 +1000,13 @@
       "session": "2030/2031",
       "semester": 1,
       "level": 100
+     },
+     {
+      "id": 2,
+      "studentId": "PAR-0002",
+      "session": "2030/2031",
+      "semester": 1,
+      "level": 200
      }
     ]
    }
@@ -899,6 +1025,13 @@
       "session": "2030/2031",
       "semester": 1,
       "level": 100
+     },
+     {
+      "id": 2,
+      "studentId": "PAR-0002",
+      "session": "2030/2031",
+      "semester": 1,
+      "level": 200
      }
     ]
    }
@@ -917,6 +1050,13 @@
       "session": "2030/2031",
       "semester": 1,
       "level": 100
+     },
+     {
+      "id": 2,
+      "studentId": "PAR-0002",
+      "session": "2030/2031",
+      "semester": 1,
+      "level": 200
      }
     ]
    }
@@ -1035,6 +1175,22 @@
   ],
   "rows": {}
  },
+ "DELETE /sem/delete/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id,ssr1_0.created_at,ssr1_0.level,ssr1_0.semester,ssr1_0.session,ssr1_0.student_id from student_semester_registration ssr1_0 where ssr1_0.id=?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "DELETE /sem/delete/{id} | unknown id": {
   "responses": [
    {
@@ -1062,6 +1218,70 @@
      "details": null,
      "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
      "path": "/sem/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /sem/delete/{id} | semester table present, outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /sem/delete/{id} | semester table present, outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /sem/delete/{id} | semester table present, outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /sem/delete/{id} | semester table present, unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Enrollment record 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/sem/delete/999999"
     }
    }
   ],

@@ -183,6 +183,22 @@
    }
   }
  },
+ "POST /department/post | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /department/post | empty object": {
   "responses": [
    {
@@ -483,6 +499,22 @@
     ]
    }
   }
+ },
+ "PUT /department/update/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
  },
  "PUT /department/update/{id} | unknown id": {
   "responses": [
@@ -1127,6 +1159,22 @@
     ]
    }
   }
+ },
+ "DELETE /department/delete/{id} | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/1"
+    }
+   }
+  ],
+  "rows": {}
  },
  "DELETE /department/delete/{id} | unknown id": {
   "responses": [

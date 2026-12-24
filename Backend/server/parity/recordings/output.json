@@ -151,6 +151,42 @@
    }
   }
  },
+ "POST /output/save | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Output settings saved"
+   }
+  ],
+  "rows": {
+   "output_tab": {
+    "added": [
+     {
+      "id": 3,
+      "invigilator_ratio": 40,
+      "invigilator_special_ratio": 20,
+      "venue_alg": 2,
+      "venue_alg_order": 2,
+      "mix_exams": 0,
+      "more_space": 1,
+      "le_fullyinV": 0,
+      "use_half_venue": 1,
+      "select_staff_random": 0,
+      "use_staff_ids": 1,
+      "update_staff_duty": 0,
+      "skip_week": 1,
+      "gen_sitting_arr": 1,
+      "save_file": 0,
+      "save_to_db": 0,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
  "POST /output/save | empty object": {
   "responses": [
    {

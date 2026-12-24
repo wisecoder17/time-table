@@ -5708,6 +5708,22 @@
    }
   }
  },
+ "POST /api/periods/exclusions | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
  "POST /api/periods/exclusions | empty object": {
   "responses": [
    {
@@ -6462,6 +6478,16 @@
     ]
    }
   }
+ },
+ "PUT /api/periods/exclusions/{id}/activate | username query names the admin, header a student": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Timetable generation is restricted to Administrators only."
+   }
+  ],
+  "rows": {}
  },
  "PUT /api/periods/exclusions/{id}/activate | unknown id": {
   "responses": [
