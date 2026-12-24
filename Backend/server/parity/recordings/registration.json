@@ -1,0 +1,859 @@
+{
+ "POST /registration/post | valid as AD": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | valid as CR": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | valid as DR": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | valid as ST": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Student Matric No is mandatory",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Registrationcontroller.add(com.example.springproject.model.Registration,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Registration` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | ids named id": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Student Matric No is mandatory",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | with internal reference": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | duplicate": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | semester 3": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Invalid Semester (Must be 1 or 2)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /registration/post | semester table present": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration successful"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [
+     {
+      "regIDMC": 2,
+      "centreID": 1,
+      "ID": 7,
+      "session": "2030/2031",
+      "semester": 1,
+      "matricNo": "PAR-0001",
+      "courseCode": "PAR201",
+      "level": 100
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /registration/post | not enrolled for semester": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: BUSINESS-RULE-VIOLATION: Enrollment-First Violation. Student PAR-0001 must enroll for 2030/2031 (Sem 2) before registering for courses.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session=? and ssr1_0.semester=? limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Registration record 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JDBC exception executing SQL [select ssr1_0.id from student_semester_registration ssr1_0 where ssr1_0.student_id=? and ssr1_0.session is null and ssr1_0.semester is null limit ?] [Table 'examtt3_parity.student_semester_registration' doesn't exist] [n/a]; SQL [n/a]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.RegistrationDto com.example.springproject.controller.Registrationcontroller.updateRegistration(java.lang.Long,com.example.springproject.model.Registration,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /registration/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Registration` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /registration/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "studentId": "PAR-0001",
+      "courseId": "PAR101",
+      "session": "2030/2031",
+      "semester": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /registration/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /registration/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /registration/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /registration/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Registration deleted successfully"
+   }
+  ],
+  "rows": {
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /registration/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Registration record 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /registration/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/registration/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

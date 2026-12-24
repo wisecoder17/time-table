@@ -1,0 +1,1142 @@
+{
+ "POST /staff/post | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff added successfully"
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [
+     {
+      "serial": 3,
+      "StaffID": "PS009",
+      "Title": "Ms",
+      "FirstName": "Sam",
+      "MiddleName": "T",
+      "Surname": "Newhire",
+      "ShortName": "S Newhire",
+      "StatusID": 1,
+      "InUse": 1,
+      "CollegeID": 1,
+      "DutyCount": 0
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /staff/post | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff added successfully"
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [
+     {
+      "serial": 3,
+      "StaffID": "PS009",
+      "Title": "Ms",
+      "FirstName": "Sam",
+      "MiddleName": "T",
+      "Surname": "Newhire",
+      "ShortName": "S Newhire",
+      "StatusID": 1,
+      "InUse": 1,
+      "CollegeID": 1,
+      "DutyCount": 0
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /staff/post | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff added successfully"
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [
+     {
+      "serial": 3,
+      "StaffID": "PS009",
+      "Title": "Ms",
+      "FirstName": "Sam",
+      "MiddleName": "T",
+      "Surname": "Newhire",
+      "ShortName": "S Newhire",
+      "StatusID": 1,
+      "InUse": 1,
+      "CollegeID": 1,
+      "DutyCount": 0
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /staff/post | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Staff MUST be assigned to a College (cenID)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Staffcontroller.add(com.example.springproject.model.Staff,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Staff` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | duplicate staffId": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Staff with ID PS001 already exists.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | no shortName": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Staff.shortName",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /staff/post | inUse as boolean": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `java.lang.Integer` from Boolean value (token `JsonToken.VALUE_TRUE`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "staffId": "PS001",
+     "title": "Dr",
+     "surname": "Renamed",
+     "firstname": "Sample",
+     "middlename": null,
+     "statusId": 1,
+     "inUse": true,
+     "dutyCount": 0,
+     "collegeId": 1
+    }
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Surname": [
+        "Lecturer",
+        "Renamed"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /staff/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "staffId": "PS001",
+     "title": "Dr",
+     "surname": "Renamed",
+     "firstname": "Sample",
+     "middlename": null,
+     "statusId": 1,
+     "inUse": true,
+     "dutyCount": 0,
+     "collegeId": 1
+    }
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Surname": [
+        "Lecturer",
+        "Renamed"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /staff/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "staffId": "PS001",
+     "title": "Dr",
+     "surname": "Renamed",
+     "firstname": "Sample",
+     "middlename": null,
+     "statusId": 1,
+     "inUse": true,
+     "dutyCount": 0,
+     "collegeId": 1
+    }
+   }
+  ],
+  "rows": {
+   "staffmc": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Surname": [
+        "Lecturer",
+        "Renamed"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /staff/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Staff serial 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "staffId": "PS001",
+     "title": "Dr",
+     "surname": "Lecturer",
+     "firstname": "Sample",
+     "middlename": null,
+     "statusId": 1,
+     "inUse": true,
+     "dutyCount": 0,
+     "collegeId": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.StaffDto com.example.springproject.controller.Staffcontroller.updateStaff(java.lang.Integer,com.example.springproject.model.Staff,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /staff/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Staff` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     },
+     {
+      "id": 2,
+      "staffId": "PS002",
+      "title": "Mr",
+      "surname": "Tutor",
+      "firstname": "Other",
+      "middlename": "Q",
+      "statusId": 1,
+      "inUse": false,
+      "dutyCount": 3,
+      "collegeId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     },
+     {
+      "id": 2,
+      "staffId": "PS002",
+      "title": "Mr",
+      "surname": "Tutor",
+      "firstname": "Other",
+      "middlename": "Q",
+      "statusId": 1,
+      "inUse": false,
+      "dutyCount": 3,
+      "collegeId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /staff/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "staffId": "PS001",
+      "title": "Dr",
+      "surname": "Lecturer",
+      "firstname": "Sample",
+      "middlename": null,
+      "statusId": 1,
+      "inUse": true,
+      "dutyCount": 0,
+      "collegeId": 1
+     },
+     {
+      "id": 2,
+      "staffId": "PS002",
+      "title": "Mr",
+      "surname": "Tutor",
+      "firstname": "Other",
+      "middlename": "Q",
+      "statusId": 1,
+      "inUse": false,
+      "dutyCount": 3,
+      "collegeId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "HODID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CoordID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "staffmc": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /staff/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "HODID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CoordID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "staffmc": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /staff/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Staff deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "HODID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CoordID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "staffmc": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /staff/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Staff serial 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /staff/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/staff/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

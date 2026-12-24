@@ -1,0 +1,1300 @@
+{
+ "POST /program/post | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /program/post | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /program/post | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /program/post | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /program/post | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Programme",
+      "code": "NPR",
+      "NameCode": "New Programme (NPR)",
+      "Duration": 4,
+      "TCompU": 90,
+      "TReqU": 120,
+      "MinEU": 9,
+      "EntryReq": "None",
+      "newCodeID": 2,
+      "DeptID": 1,
+      "CollegeID": 1,
+      "CoordID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /program/post | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Program MUST be assigned to a Department",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Programcontroller.add(com.example.springproject.model.Program,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Program` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /program/post | department without centre": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program added successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "Bare",
+      "code": null,
+      "NameCode": null,
+      "Duration": null,
+      "TCompU": null,
+      "TReqU": null,
+      "MinEU": null,
+      "EntryReq": null,
+      "newCodeID": null,
+      "DeptID": 1,
+      "CollegeID": null,
+      "CoordID": null
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "PUT /program/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": "NPR",
+     "name": "New Programme",
+     "duration": 4,
+     "totalCompulsoryUnits": 90,
+     "totalRequiredUnits": 120,
+     "minElectiveUnits": 9,
+     "entryRequirements": "None"
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "New Programme"
+       ],
+       "code": [
+        "BPA",
+        "NPR"
+       ],
+       "TCompU": [
+        100,
+        90
+       ],
+       "MinEU": [
+        12,
+        9
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /program/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Program not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Program.name",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.ProgramDto com.example.springproject.controller.Programcontroller.updateProgram(java.lang.Integer,com.example.springproject.model.Program,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Program` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /program/update/{id} | name only clears the rest": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "departmentId": 1,
+     "code": null,
+     "name": "Only Name",
+     "duration": null,
+     "totalCompulsoryUnits": null,
+     "totalRequiredUnits": null,
+     "minElectiveUnits": null,
+     "entryRequirements": null
+    }
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "BSc Parity",
+        "Only Name"
+       ],
+       "code": [
+        "BPA",
+        null
+       ],
+       "Duration": [
+        4,
+        null
+       ],
+       "TCompU": [
+        100,
+        null
+       ],
+       "TReqU": [
+        120,
+        null
+       ],
+       "MinEU": [
+        12,
+        null
+       ],
+       "EntryReq": [
+        "None",
+        null
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "GET /program/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /program/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "departmentId": 1,
+      "code": "BPA",
+      "name": "BSc Parity",
+      "duration": 4,
+      "totalCompulsoryUnits": 100,
+      "totalRequiredUnits": 120,
+      "minElectiveUnits": 12,
+      "entryRequirements": "None"
+     },
+     {
+      "id": 2,
+      "departmentId": 2,
+      "code": "BCO",
+      "name": "BSc Control",
+      "duration": 4,
+      "totalCompulsoryUnits": null,
+      "totalRequiredUnits": null,
+      "minElectiveUnits": null,
+      "entryRequirements": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Program deleted successfully"
+   }
+  ],
+  "rows": {
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /program/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Program not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /program/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/program/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

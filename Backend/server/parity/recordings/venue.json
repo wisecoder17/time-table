@@ -1,0 +1,1128 @@
+{
+ "POST /venue/post | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue added successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Hall",
+      "vCode": "PNEW",
+      "Capacity": 60,
+      "actualcap": 50,
+      "Type": 1,
+      "cenID": 1,
+      "InUse": 1,
+      "Preference": 3
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /venue/post | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue added successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Hall",
+      "vCode": "PNEW",
+      "Capacity": 60,
+      "actualcap": 50,
+      "Type": 1,
+      "cenID": 1,
+      "InUse": 1,
+      "Preference": 3
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /venue/post | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue added successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Hall",
+      "vCode": "PNEW",
+      "Capacity": 60,
+      "actualcap": 50,
+      "Type": 1,
+      "cenID": 1,
+      "InUse": 1,
+      "Preference": 3
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /venue/post | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Venue MUST be assigned to a College (cenID)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Venuecontroller.add(com.example.springproject.model.Venue,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Venue` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | duplicate code": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: could not execute statement [Duplicate entry 'PH1' for key 'uniq_venue_code'] [insert into venue (actualcap,Capacity,cenID,InUse,Name,Preference,Type,vCode) values (?,?,?,?,?,?,?,?)]; SQL [insert into venue (actualcap,Capacity,cenID,InUse,Name,Preference,Type,vCode) values (?,?,?,?,?,?,?,?)]; constraint [uniq_venue_code]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /venue/post | inUse as boolean": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `java.lang.Integer` from Boolean value (token `JsonToken.VALUE_TRUE`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 1,
+     "venueCode": "PH1",
+     "name": "Renamed Hall",
+     "capacity": 110,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Hall One",
+        "Renamed Hall"
+       ],
+       "Capacity": [
+        100,
+        110
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /venue/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 1,
+     "venueCode": "PH1",
+     "name": "Renamed Hall",
+     "capacity": 110,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Hall One",
+        "Renamed Hall"
+       ],
+       "Capacity": [
+        100,
+        110
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /venue/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 1,
+     "venueCode": "PH1",
+     "name": "Renamed Hall",
+     "capacity": 110,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Hall One",
+        "Renamed Hall"
+       ],
+       "Capacity": [
+        100,
+        110
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /venue/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Venue 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 1,
+     "venueCode": "PH1",
+     "name": "Hall One",
+     "capacity": 100,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.VenueDto com.example.springproject.controller.Venuecontroller.updateVenue(java.lang.Integer,com.example.springproject.model.Venue,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Venue` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /venue/update/{id} | null capacity keeps old": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "centreId": 1,
+     "venueCode": "PH1",
+     "name": "Hall One",
+     "capacity": 100,
+     "type": 1,
+     "preference": 1,
+     "actualCapacity": 80,
+     "inUse": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /venue/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "centreId": 1,
+      "venueCode": "PH1",
+      "name": "Hall One",
+      "capacity": 100,
+      "type": 1,
+      "preference": 1,
+      "actualCapacity": 80,
+      "inUse": 1
+     },
+     {
+      "id": 2,
+      "centreId": 2,
+      "venueCode": "PH2",
+      "name": "Hall Two",
+      "capacity": 50,
+      "type": 2,
+      "preference": 2,
+      "actualCapacity": 40,
+      "inUse": 0
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue deleted successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /venue/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue deleted successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /venue/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Venue deleted successfully"
+   }
+  ],
+  "rows": {
+   "venue": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /venue/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Venue 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /venue/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Integer'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/venue/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

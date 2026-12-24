@@ -1,0 +1,410 @@
+{
+ "POST /examtab/post | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Exam tab settings saved"
+   }
+  ],
+  "rows": {
+   "examtab": {
+    "added": [
+     {
+      "id": 2,
+      "schedule_policy": 2,
+      "max_examl": 4,
+      "min_examl": 1,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /examtab/post | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Exam tab settings saved"
+   }
+  ],
+  "rows": {
+   "examtab": {
+    "added": [
+     {
+      "id": 2,
+      "schedule_policy": 2,
+      "max_examl": 4,
+      "min_examl": 1,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /examtab/post | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Exam tab settings saved"
+   }
+  ],
+  "rows": {
+   "examtab": {
+    "added": [
+     {
+      "id": 2,
+      "schedule_policy": null,
+      "max_examl": null,
+      "min_examl": null,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /examtab/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Examtabcontroller.add(com.example.springproject.model.Examtab,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Examtab` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/examtab/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /examtab/post | save then read": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Exam tab settings saved"
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "schedulePolicy": 2,
+      "maxExaml": 4,
+      "minExaml": 1,
+      "createdAt": "<now 9999-99-99T99:99:99.f+99:99 0h>"
+     }
+    ]
+   }
+  ],
+  "rows": {
+   "examtab": {
+    "added": [
+     {
+      "id": 2,
+      "schedule_policy": 2,
+      "max_examl": 4,
+      "min_examl": 1,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "GET /examtab/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /examtab/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "schedulePolicy": 1,
+      "maxExaml": 3,
+      "minExaml": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ }
+}

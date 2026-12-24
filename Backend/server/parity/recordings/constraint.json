@@ -1,0 +1,846 @@
+{
+ "POST /constraint/add | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "New rules",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "New rules",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "Untitled Snapshot",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": null,
+      "period_exc_e": null,
+      "venue_inc_e": null,
+      "venue_exc_e": null,
+      "period_inc_v": null,
+      "period_exc_v": null,
+      "exam_w_aft_e": null,
+      "exam_w_coin_e": null,
+      "exam_exc_e": null,
+      "front_l_e": null,
+      "staff_omit": null,
+      "staff_period_excl": null
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Constraintcontroller.add(com.example.springproject.model.Constrainttable,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Constrainttable` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /constraint/add | id is ignored": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "New rules",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | blank name": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "Snapshot <java-date today>",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | save then latest": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Constraints saved successfully"
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3,
+     "name": "New rules",
+     "date": "<now 9999-99-99T99:99:99.f+99:99 0h>",
+     "periodIncE": "PAR101(1,2)",
+     "periodExcE": "PAR201(3)",
+     "venueIncE": "PAR101(PH1)",
+     "venueExcE": "PAR201(PH2)",
+     "periodIncV": "PH1(1)",
+     "periodExcV": "PH2(2)",
+     "examWAftE": "PAR101(PAR201)",
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": "PAR101(PAR201)",
+     "frontLE": "PAR101",
+     "staffOmit": "PS001",
+     "staffPeriodExcl": "PS002(1,2)"
+    }
+   }
+  ],
+  "rows": {
+   "constraint_table": {
+    "added": [
+     {
+      "id": 3,
+      "name": "New rules",
+      "record_date": "<now 9999-99-99 99:99:99 0h>",
+      "period_inc_e": "PAR101(1,2)",
+      "period_exc_e": "PAR201(3)",
+      "venue_inc_e": "PAR101(PH1)",
+      "venue_exc_e": "PAR201(PH2)",
+      "period_inc_v": "PH1(1)",
+      "period_exc_v": "PH2(2)",
+      "exam_w_aft_e": "PAR101(PAR201)",
+      "exam_w_coin_e": "PAR101(PAR201)",
+      "exam_exc_e": "PAR101(PAR201)",
+      "front_l_e": "PAR101",
+      "staff_omit": "PS001",
+      "staff_period_excl": "PS002(1,2)"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /constraint/add | field over column width": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: could not execute statement [Data truncation: Data too long for column 'period_inc_e' at row 1] [insert into constraint_table (exam_exc_e,exam_w_aft_e,exam_w_coin_e,front_l_e,name,period_exc_e,period_exc_v,period_inc_e,period_inc_v,record_date,staff_omit,staff_period_excl,venue_exc_e,venue_inc_e) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]; SQL [insert into constraint_table (exam_exc_e,exam_w_aft_e,exam_w_coin_e,front_l_e,name,period_exc_e,period_exc_v,period_inc_e,period_inc_v,record_date,staff_omit,staff_period_excl,venue_exc_e,venue_inc_e) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/add"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/get/latest | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "name": "Newer rules",
+     "date": "2020-02-01T09:00:00.000+00:00",
+     "periodIncE": null,
+     "periodExcE": null,
+     "venueIncE": null,
+     "venueExcE": null,
+     "periodIncV": null,
+     "periodExcV": null,
+     "examWAftE": null,
+     "examWCoinE": "PAR101(PAR201)",
+     "examExcE": null,
+     "frontLE": null,
+     "staffOmit": "PS001",
+     "staffPeriodExcl": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 2,
+      "name": "Newer rules",
+      "date": "2020-02-01T09:00:00.000+00:00",
+      "periodIncE": null,
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": "PAR101(PAR201)",
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": "PS001",
+      "staffPeriodExcl": null
+     },
+     {
+      "id": 1,
+      "name": "Older rules",
+      "date": "2020-01-01T09:00:00.000+00:00",
+      "periodIncE": "PAR101(1,2)",
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": null,
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": null,
+      "staffPeriodExcl": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 2,
+      "name": "Newer rules",
+      "date": "2020-02-01T09:00:00.000+00:00",
+      "periodIncE": null,
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": "PAR101(PAR201)",
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": "PS001",
+      "staffPeriodExcl": null
+     },
+     {
+      "id": 1,
+      "name": "Older rules",
+      "date": "2020-01-01T09:00:00.000+00:00",
+      "periodIncE": "PAR101(1,2)",
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": null,
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": null,
+      "staffPeriodExcl": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | empty database, no header": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | empty database as named admin": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/constraint/history"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /constraint/history | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 2,
+      "name": "Newer rules",
+      "date": "2020-02-01T09:00:00.000+00:00",
+      "periodIncE": null,
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": "PAR101(PAR201)",
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": "PS001",
+      "staffPeriodExcl": null
+     },
+     {
+      "id": 1,
+      "name": "Older rules",
+      "date": "2020-01-01T09:00:00.000+00:00",
+      "periodIncE": "PAR101(1,2)",
+      "periodExcE": null,
+      "venueIncE": null,
+      "venueExcE": null,
+      "periodIncV": null,
+      "periodExcV": null,
+      "examWAftE": null,
+      "examWCoinE": null,
+      "examExcE": null,
+      "frontLE": null,
+      "staffOmit": null,
+      "staffPeriodExcl": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ }
+}

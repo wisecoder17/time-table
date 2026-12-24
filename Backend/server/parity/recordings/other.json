@@ -1,0 +1,77 @@
+{
+ "unknown url": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: No static resource nope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/nope"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "wrong method": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Request method 'PATCH' is not supported",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/get"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "wrong content type": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Content-Type 'text/plain;charset=UTF-8' is not supported",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "preflight from the frontend": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": "",
+    "cors": {
+     "access-control-allow-headers": "content-type, x-actor-username",
+     "access-control-allow-methods": "POST",
+     "access-control-allow-origin": "http://localhost:3000",
+     "access-control-max-age": "1800"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "request from another origin": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": null,
+    "body": "Invalid CORS request",
+    "cors": {}
+   }
+  ],
+  "rows": {}
+ }
+}

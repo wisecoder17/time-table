@@ -1,0 +1,150 @@
+{
+ "POST /algorithm/trigger | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Algorithm started successfully",
+     "status": "QUEUED"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Algorithm started successfully",
+     "status": "QUEUED"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | unknown settings": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Algorithm started successfully",
+     "status": "QUEUED"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'generalSettingsId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/algorithm/trigger"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /algorithm/trigger | query username wins": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Algorithm started successfully",
+     "status": "QUEUED"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

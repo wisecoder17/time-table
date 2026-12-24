@@ -1,0 +1,1021 @@
+{
+ "POST /course/done | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course added successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [
+     {
+      "code": "NEW101",
+      "title": "New Course",
+      "unit": 3,
+      "semester": 1,
+      "enCount": 5
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /course/done | empty object": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Identifier of entity 'com.example.springproject.model.Course' must be manually assigned before calling 'persist()'",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Coursecontroller.add(com.example.springproject.model.Course,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Course` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /course/done | duplicate code": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course with code PAR101 already exists.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/done"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /course/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": "PAR101",
+      "code": "PAR101",
+      "title": "First Sample Course",
+      "unit": 3,
+      "semester": 1,
+      "enrollmentCount": 40
+     },
+     {
+      "id": "PAR201",
+      "code": "PAR201",
+      "title": "Second Sample Course",
+      "unit": 2,
+      "semester": 2,
+      "enrollmentCount": null
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "Renamed Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR101",
+      "fields": {
+       "title": [
+        "First Sample Course",
+        "Renamed Course"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /course/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course abc not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": "PAR101",
+     "code": "PAR101",
+     "title": "First Sample Course",
+     "unit": 3,
+     "semester": 1,
+     "enrollmentCount": 40
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.CourseDto com.example.springproject.controller.Coursecontroller.updateCourse(java.lang.String,com.example.springproject.model.Course,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/update/PAR101"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/update/PAR101"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /course/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Course` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/update/PAR101"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /course/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Course deleted successfully"
+   }
+  ],
+  "rows": {
+   "course": {
+    "added": [],
+    "removed": [
+     "PAR101"
+    ],
+    "changed": []
+   },
+   "registration": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   }
+  }
+ },
+ "DELETE /course/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /course/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Course abc not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/course/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

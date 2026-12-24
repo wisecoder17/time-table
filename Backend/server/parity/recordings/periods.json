@@ -1,0 +1,6492 @@
+{
+ "GET /api/periods/mapping | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": null,
+     "daysPerWeek": null,
+     "periodsPerDay": null,
+     "startDate": null,
+     "endDate": null,
+     "periods": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": null,
+     "daysPerWeek": null,
+     "periodsPerDay": null,
+     "startDate": null,
+     "endDate": null,
+     "periods": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | by id": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 63,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2031-01-06",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2031-01-07",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2031-01-08",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2031-01-09",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2031-01-10",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2031-01-11",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2031-01-12",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2031-01-13",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2031-01-14",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2031-01-15",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2031-01-16",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2031-01-17",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2031-01-18",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2031-01-19",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 42,
+       "displayIndex": 43,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 43,
+       "displayIndex": 44,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 44,
+       "displayIndex": 45,
+       "date": "2031-01-20",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 45,
+       "displayIndex": 46,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 46,
+       "displayIndex": 47,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 47,
+       "displayIndex": 48,
+       "date": "2031-01-21",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 48,
+       "displayIndex": 49,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 49,
+       "displayIndex": 50,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 50,
+       "displayIndex": 51,
+       "date": "2031-01-22",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 51,
+       "displayIndex": 52,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 52,
+       "displayIndex": 53,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 53,
+       "displayIndex": 54,
+       "date": "2031-01-23",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 54,
+       "displayIndex": 55,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 55,
+       "displayIndex": 56,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 56,
+       "displayIndex": 57,
+       "date": "2031-01-24",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 57,
+       "displayIndex": 58,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 58,
+       "displayIndex": 59,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 59,
+       "displayIndex": 60,
+       "date": "2031-01-25",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 60,
+       "displayIndex": 61,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 61,
+       "displayIndex": 62,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 62,
+       "displayIndex": 63,
+       "date": "2031-01-26",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 3,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/mapping | unknown id": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": null,
+     "daysPerWeek": null,
+     "periodsPerDay": null,
+     "startDate": null,
+     "endDate": null,
+     "periods": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | by id": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "generalSettingsId": 1,
+     "name": "Active set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "2020-03-04T06:06:07"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/active | unknown id": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [
+     {
+      "id": 3,
+      "general_settings_id": 1,
+      "name": "New set",
+      "excluded_periods": "0,1,2,3,4,5,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62",
+      "is_active": 1,
+      "created_by": "parity_ad",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "POST /api/periods/exclusions | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [
+     {
+      "id": 3,
+      "general_settings_id": 1,
+      "name": "New set",
+      "excluded_periods": "0,1,2,3,4,5,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62",
+      "is_active": 1,
+      "created_by": "admin",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "POST /api/periods/exclusions | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "Snapshot name is required",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public org.springframework.http.ResponseEntity<?> com.example.springproject.controller.PeriodExclusionController.saveExclusions(com.example.springproject.dto.PeriodExclusionRequest,java.lang.Long,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.dto.PeriodExclusionRequest` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | inactive": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [
+     {
+      "id": 3,
+      "general_settings_id": 1,
+      "name": "Quiet set",
+      "excluded_periods": "0,1,2,3,4,5,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62",
+      "is_active": 0,
+      "created_by": "parity_ad",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /api/periods/exclusions | duplicate periods": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "Duplicate period indices detected",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | negative period": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "Period index cannot be negative: -1",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | unknown settings": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "GeneralSettings not found"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /api/periods/exclusions | latest settings": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [
+     {
+      "id": 3,
+      "general_settings_id": 1,
+      "name": "New set",
+      "excluded_periods": "0,1,2,3,4,5,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62",
+      "is_active": 1,
+      "created_by": "parity_ad",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "POST /api/periods/exclusions | save then read": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3,
+     "generalSettingsId": 1,
+     "name": "New set",
+     "excludedPeriods": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62
+     ],
+     "isActive": true,
+     "createdBy": "parity_ad",
+     "createdAt": "<now 9999-99-99T99:99:99 1h>"
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 3,
+      "generalSettingsId": 1,
+      "name": "New set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "<now 9999-99-99T99:99:99 1h>"
+     },
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [
+     {
+      "id": 3,
+      "general_settings_id": 1,
+      "name": "New set",
+      "excluded_periods": "0,1,2,3,4,5,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62",
+      "is_active": 1,
+      "created_by": "parity_ad",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "GET /api/periods/exclusions/history | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /api/periods/exclusions/history | by id": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "generalSettingsId": 1,
+      "name": "Active set",
+      "excludedPeriods": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "isActive": true,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-03-04T06:06:07"
+     },
+     {
+      "id": 2,
+      "generalSettingsId": 1,
+      "name": "Spare set",
+      "excludedPeriods": [],
+      "isActive": false,
+      "createdBy": "parity_ad",
+      "createdAt": "2020-02-01T11:00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Snapshot activated"
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     },
+     {
+      "key": "2",
+      "fields": {
+       "is_active": [
+        0,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as CR": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Timetable generation is restricted to Administrators only."
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as DR": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Timetable generation is restricted to Administrators only."
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as ST": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Timetable generation is restricted to Administrators only."
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as none": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Access Denied: Invalid user or role."
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | valid as unknown": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Access Denied: Invalid user or role."
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "message": "Snapshot activated"
+    }
+   }
+  ],
+  "rows": {
+   "period_exclusion_snapshots": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "is_active": [
+        1,
+        0
+       ]
+      }
+     },
+     {
+      "key": "2",
+      "fields": {
+       "is_active": [
+        0,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /api/periods/exclusions/{id}/activate | unknown id": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "INTEGRITY-ERROR: Snapshot not found"
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /api/periods/exclusions/{id}/activate | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/api/periods/exclusions/abc/activate"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

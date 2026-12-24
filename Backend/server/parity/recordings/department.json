@@ -1,0 +1,1163 @@
+{
+ "POST /department/post | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department added successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Studies",
+      "Code": "NEW",
+      "HODID": null,
+      "CollegeID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /department/post | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department added successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Studies",
+      "Code": "NEW",
+      "HODID": null,
+      "CollegeID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /department/post | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department added successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [
+     {
+      "ID": 3,
+      "Name": "New Studies",
+      "Code": "NEW",
+      "HODID": null,
+      "CollegeID": 1
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /department/post | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Department MUST be assigned to a Centre",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.Departmentcontroller.add(com.example.springproject.model.Department,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Department` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | duplicate code": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: could not execute statement [Duplicate entry 'PST' for key 'uniq_dept_code'] [insert into department (CollegeID,Code,HODID,Name) values (?,?,?,?)]; SQL [insert into department (CollegeID,Code,HODID,Name) values (?,?,?,?)]; constraint [uniq_dept_code]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /department/post | unknown centre": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: could not execute statement [Cannot add or update a child row: a foreign key constraint fails (`examtt3_parity`.`department`, CONSTRAINT `fk_department_centre` FOREIGN KEY (`CollegeID`) REFERENCES `centre` (`id`) ON DELETE SET NULL ON UPDATE CASCADE)] [insert into department (CollegeID,Code,HODID,Name) values (?,?,?,?)]; SQL [insert into department (CollegeID,Code,HODID,Name) values (?,?,?,?)]; constraint [null]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/post"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Renamed Studies",
+     "centreId": 1
+    }
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Parity Studies",
+        "Renamed Studies"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /department/update/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Renamed Studies",
+     "centreId": 1
+    }
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Parity Studies",
+        "Renamed Studies"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /department/update/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Renamed Studies",
+     "centreId": 1
+    }
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "Name": [
+        "Parity Studies",
+        "Renamed Studies"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PUT /department/update/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Department 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'int'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/abc"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Parity Studies",
+     "centreId": 1
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.DepartmentDto com.example.springproject.controller.Departmentcontroller.updateDepartment(int,com.example.springproject.model.Department,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Department` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/update/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "PUT /department/update/{id} | move to other centre": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "code": "PST",
+     "name": "Parity Studies",
+     "centreId": 2
+    }
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "1",
+      "fields": {
+       "CollegeID": [
+        1,
+        2
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "GET /department/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     },
+     {
+      "id": 2,
+      "code": "CST",
+      "name": "Control Studies",
+      "centreId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     },
+     {
+      "id": 2,
+      "code": "CST",
+      "name": "Control Studies",
+      "centreId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /department/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "code": "PST",
+      "name": "Parity Studies",
+      "centreId": 1
+     },
+     {
+      "id": 2,
+      "code": "CST",
+      "name": "Control Studies",
+      "centreId": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "student": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR-0001",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "PAR/0003",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "users": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "3",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "4",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "5",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "DELETE /department/delete/{id} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "student": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR-0001",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "PAR/0003",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "users": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "3",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "4",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "5",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "DELETE /department/delete/{id} | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/1"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Venue operations are restricted to Admin and College Representatives only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/2"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Department deleted successfully"
+   }
+  ],
+  "rows": {
+   "department": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "program": {
+    "added": [],
+    "removed": [
+     "1"
+    ],
+    "changed": []
+   },
+   "student": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "PAR-0001",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "PAR/0003",
+      "fields": {
+       "deptID": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   },
+   "users": {
+    "added": [],
+    "removed": [],
+    "changed": [
+     {
+      "key": "3",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "4",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "key": "5",
+      "fields": {
+       "department_id": [
+        1,
+        null
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "DELETE /department/delete/{id} | unknown id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: INTEGRITY-ERROR: Department 999999 not found",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/999999"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "DELETE /department/delete/{id} | non-numeric id": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'int'; For input string: \"abc\"",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/department/delete/abc"
+    }
+   }
+  ],
+  "rows": {}
+ }
+}

@@ -1,0 +1,1387 @@
+{
+ "GET /settings/general | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "description": "Parity settings",
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": 1,
+     "session": "2030/2031",
+     "startDate": "2031-01-08",
+     "endDate": "2031-01-21",
+     "examCategory": 0,
+     "campusType": 0,
+     "examLevel": "100,200",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /settings/general/history | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "description": "Parity settings",
+      "daysPerWeek": 5,
+      "periodsPerDay": 3,
+      "semester": 1,
+      "session": "2030/2031",
+      "startDate": "2031-01-08",
+      "endDate": "2031-01-21",
+      "examCategory": 0,
+      "campusType": 0,
+      "examLevel": "100,200",
+      "examWeeks": 2
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-16T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-16T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | empty object": {
+  "responses": [
+   {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INVALID_ARGUMENT",
+     "message": "DIV-VIOLATION: Exam start and end dates are required.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.model.GeneralSettings com.example.springproject.controller.GeneralSettingsController.updateSettings(com.example.springproject.model.GeneralSettings,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.GeneralSettings` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/settings/general"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /settings/general | id is ignored": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-16T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | save then read": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-16T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03",
+     "endDate": "2032-03-16",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 42,
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "startDate": "2032-03-03",
+     "endDate": "2032-03-16",
+     "periods": [
+      {
+       "periodIndex": 0,
+       "displayIndex": 1,
+       "date": "2032-03-01",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 1,
+       "displayIndex": 2,
+       "date": "2032-03-01",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 2,
+       "displayIndex": 3,
+       "date": "2032-03-02",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 3,
+       "displayIndex": 4,
+       "date": "2032-03-02",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 4,
+       "displayIndex": 5,
+       "date": "2032-03-03",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 5,
+       "displayIndex": 6,
+       "date": "2032-03-03",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 6,
+       "displayIndex": 7,
+       "date": "2032-03-04",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 7,
+       "displayIndex": 8,
+       "date": "2032-03-04",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 8,
+       "displayIndex": 9,
+       "date": "2032-03-05",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 9,
+       "displayIndex": 10,
+       "date": "2032-03-05",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 10,
+       "displayIndex": 11,
+       "date": "2032-03-06",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 11,
+       "displayIndex": 12,
+       "date": "2032-03-06",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 12,
+       "displayIndex": 13,
+       "date": "2032-03-07",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 13,
+       "displayIndex": 14,
+       "date": "2032-03-07",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 1,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 14,
+       "displayIndex": 15,
+       "date": "2032-03-08",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 15,
+       "displayIndex": 16,
+       "date": "2032-03-08",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 16,
+       "displayIndex": 17,
+       "date": "2032-03-09",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 17,
+       "displayIndex": 18,
+       "date": "2032-03-09",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 18,
+       "displayIndex": 19,
+       "date": "2032-03-10",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 19,
+       "displayIndex": 20,
+       "date": "2032-03-10",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 20,
+       "displayIndex": 21,
+       "date": "2032-03-11",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 21,
+       "displayIndex": 22,
+       "date": "2032-03-11",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 22,
+       "displayIndex": 23,
+       "date": "2032-03-12",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 23,
+       "displayIndex": 24,
+       "date": "2032-03-12",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 24,
+       "displayIndex": 25,
+       "date": "2032-03-13",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 25,
+       "displayIndex": 26,
+       "date": "2032-03-13",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 26,
+       "displayIndex": 27,
+       "date": "2032-03-14",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 27,
+       "displayIndex": 28,
+       "date": "2032-03-14",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 2,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 28,
+       "displayIndex": 29,
+       "date": "2032-03-15",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 29,
+       "displayIndex": 30,
+       "date": "2032-03-15",
+       "dayOfWeek": "MONDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 30,
+       "displayIndex": 31,
+       "date": "2032-03-16",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 31,
+       "displayIndex": 32,
+       "date": "2032-03-16",
+       "dayOfWeek": "TUESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": false
+      },
+      {
+       "periodIndex": 32,
+       "displayIndex": 33,
+       "date": "2032-03-17",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 33,
+       "displayIndex": 34,
+       "date": "2032-03-17",
+       "dayOfWeek": "WEDNESDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 34,
+       "displayIndex": 35,
+       "date": "2032-03-18",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 35,
+       "displayIndex": 36,
+       "date": "2032-03-18",
+       "dayOfWeek": "THURSDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 36,
+       "displayIndex": 37,
+       "date": "2032-03-19",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 37,
+       "displayIndex": 38,
+       "date": "2032-03-19",
+       "dayOfWeek": "FRIDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 38,
+       "displayIndex": 39,
+       "date": "2032-03-20",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 39,
+       "displayIndex": 40,
+       "date": "2032-03-20",
+       "dayOfWeek": "SATURDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 40,
+       "displayIndex": 41,
+       "date": "2032-03-21",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 1,
+       "isSystemLocked": true
+      },
+      {
+       "periodIndex": 41,
+       "displayIndex": 42,
+       "date": "2032-03-21",
+       "dayOfWeek": "SUNDAY",
+       "weekNumber": 3,
+       "periodOfDay": 2,
+       "isSystemLocked": true
+      }
+     ]
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | date with offset": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03T22:30:00.000+00:00",
+     "endDate": "2032-03-15T23:30:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-03",
+     "endDate": "2032-03-16",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-16",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | date as epoch millis": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-02-29T00:00:00.000+00:00",
+     "endDate": "2032-03-13T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-02-29",
+     "endDate": "2032-03-13",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-02-29",
+      "end_date": "2032-03-13",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | end before start": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": "New settings",
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "semester": 2,
+     "session": "2031/2032",
+     "startDate": "2032-03-16T00:00:00.000+00:00",
+     "endDate": "2032-03-03T00:00:00.000+00:00",
+     "examCategory": 1,
+     "campusType": 1,
+     "examLevel": "300",
+     "examWeeks": 3
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "totalPeriods": 0,
+     "daysPerWeek": 6,
+     "periodsPerDay": 2,
+     "startDate": "2032-03-16",
+     "endDate": "2032-03-03",
+     "periods": []
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": "New settings",
+      "days_per_week": 6,
+      "periods_per_day": 2,
+      "semester": 2,
+      "session": "2031/2032",
+      "start_date": "2032-03-16",
+      "end_date": "2032-03-03",
+      "exam_category": 1,
+      "campus_type": 1,
+      "exam_level": "300",
+      "exam_weeks": 3,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /settings/general | defaults": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "description": null,
+     "daysPerWeek": 5,
+     "periodsPerDay": 3,
+     "semester": null,
+     "session": null,
+     "startDate": "2032-03-03T00:00:00.000+00:00",
+     "endDate": "2032-03-04T00:00:00.000+00:00",
+     "examCategory": null,
+     "campusType": null,
+     "examLevel": "100,200,300,400,500",
+     "examWeeks": 2
+    }
+   }
+  ],
+  "rows": {
+   "general_settings": {
+    "added": [
+     {
+      "id": 2,
+      "description": null,
+      "days_per_week": 5,
+      "periods_per_day": 3,
+      "semester": null,
+      "session": null,
+      "start_date": "2032-03-03",
+      "end_date": "2032-03-04",
+      "exam_category": null,
+      "campus_type": null,
+      "exam_level": "100,200,300,400,500",
+      "exam_weeks": 2,
+      "created_at": "<now 9999-99-99 99:99:99 1h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ }
+}

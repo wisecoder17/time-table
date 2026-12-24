@@ -1,0 +1,1032 @@
+{
+ "POST /output/save | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Output settings saved"
+   }
+  ],
+  "rows": {
+   "output_tab": {
+    "added": [
+     {
+      "id": 3,
+      "invigilator_ratio": 40,
+      "invigilator_special_ratio": 20,
+      "venue_alg": 2,
+      "venue_alg_order": 2,
+      "mix_exams": 0,
+      "more_space": 1,
+      "le_fullyinV": 0,
+      "use_half_venue": 1,
+      "select_staff_random": 0,
+      "use_staff_ids": 1,
+      "update_staff_duty": 0,
+      "skip_week": 1,
+      "gen_sitting_arr": 1,
+      "save_file": 0,
+      "save_to_db": 0,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /output/save | valid as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | valid as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | valid as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "Timetable generation is restricted to Administrators only.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | valid as none": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | valid as unknown": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Access Denied: Invalid user or role.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Output settings saved"
+   }
+  ],
+  "rows": {
+   "output_tab": {
+    "added": [
+     {
+      "id": 3,
+      "invigilator_ratio": 40,
+      "invigilator_special_ratio": 20,
+      "venue_alg": 2,
+      "venue_alg_order": 2,
+      "mix_exams": 0,
+      "more_space": 1,
+      "le_fullyinV": 0,
+      "use_half_venue": 1,
+      "select_staff_random": 0,
+      "use_staff_ids": 1,
+      "update_staff_duty": 0,
+      "skip_week": 1,
+      "gen_sitting_arr": 1,
+      "save_file": 0,
+      "save_to_db": 0,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /output/save | empty object": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Output settings saved"
+   }
+  ],
+  "rows": {
+   "output_tab": {
+    "added": [
+     {
+      "id": 3,
+      "invigilator_ratio": null,
+      "invigilator_special_ratio": null,
+      "venue_alg": null,
+      "venue_alg_order": null,
+      "mix_exams": null,
+      "more_space": null,
+      "le_fullyinV": null,
+      "use_half_venue": null,
+      "select_staff_random": null,
+      "use_staff_ids": null,
+      "update_staff_duty": null,
+      "skip_week": null,
+      "gen_sitting_arr": null,
+      "save_file": null,
+      "save_to_db": null,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /output/save | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public java.lang.String com.example.springproject.controller.OutputSettingsController.save(com.example.springproject.model.OutputSettings,java.lang.String,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.OutputSettings` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /output/save | save then read": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Output settings saved"
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 3,
+     "invigilatorRatio": 40,
+     "invigilatorSpecialRatio": 20,
+     "venueAlg": 2,
+     "venueAlgOrder": 2,
+     "mixExams": 0,
+     "moreSpace": 1,
+     "leFullyInV": 0,
+     "useHalfVenue": 1,
+     "selectStaffRandom": 0,
+     "useStaffIds": 1,
+     "updateStaffDuty": 0,
+     "skipWeek": 1,
+     "genSittingArr": 1,
+     "saveFile": 0,
+     "saveToDb": 0,
+     "createdAt": "<now 9999-99-99T99:99:99.f+99:99 0h>"
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     },
+     {
+      "id": 3,
+      "invigilatorRatio": 40,
+      "invigilatorSpecialRatio": 20,
+      "venueAlg": 2,
+      "venueAlgOrder": 2,
+      "mixExams": 0,
+      "moreSpace": 1,
+      "leFullyInV": 0,
+      "useHalfVenue": 1,
+      "selectStaffRandom": 0,
+      "useStaffIds": 1,
+      "updateStaffDuty": 0,
+      "skipWeek": 1,
+      "genSittingArr": 1,
+      "saveFile": 0,
+      "saveToDb": 0,
+      "createdAt": "<now 9999-99-99T99:99:99.f+99:99 0h>"
+     }
+    ]
+   }
+  ],
+  "rows": {
+   "output_tab": {
+    "added": [
+     {
+      "id": 3,
+      "invigilator_ratio": 40,
+      "invigilator_special_ratio": 20,
+      "venue_alg": 2,
+      "venue_alg_order": 2,
+      "mix_exams": 0,
+      "more_space": 1,
+      "le_fullyinV": 0,
+      "use_half_venue": 1,
+      "select_staff_random": 0,
+      "use_staff_ids": 1,
+      "update_staff_duty": 0,
+      "skip_week": 1,
+      "gen_sitting_arr": 1,
+      "save_file": 0,
+      "save_to_db": 0,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /output/save | booleans for numbers": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `java.lang.Integer` from Boolean value (token `JsonToken.VALUE_TRUE`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/output/save"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/get | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "invigilatorRatio": 25,
+     "invigilatorSpecialRatio": 10,
+     "venueAlg": 2,
+     "venueAlgOrder": 1,
+     "mixExams": 0,
+     "moreSpace": 0,
+     "leFullyInV": 1,
+     "useHalfVenue": 0,
+     "selectStaffRandom": 1,
+     "useStaffIds": 0,
+     "updateStaffDuty": 1,
+     "skipWeek": 0,
+     "genSittingArr": 0,
+     "saveFile": 1,
+     "saveToDb": 1,
+     "createdAt": "2020-02-01T10:00:00.000+00:00"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /output/history | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "invigilatorRatio": 30,
+      "invigilatorSpecialRatio": 15,
+      "venueAlg": 1,
+      "venueAlgOrder": 1,
+      "mixExams": 1,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-03-04T05:06:07.000+00:00"
+     },
+     {
+      "id": 2,
+      "invigilatorRatio": 25,
+      "invigilatorSpecialRatio": 10,
+      "venueAlg": 2,
+      "venueAlgOrder": 1,
+      "mixExams": 0,
+      "moreSpace": 0,
+      "leFullyInV": 1,
+      "useHalfVenue": 0,
+      "selectStaffRandom": 1,
+      "useStaffIds": 0,
+      "updateStaffDuty": 1,
+      "skipWeek": 0,
+      "genSittingArr": 0,
+      "saveFile": 1,
+      "saveToDb": 1,
+      "createdAt": "2020-02-01T10:00:00.000+00:00"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ }
+}

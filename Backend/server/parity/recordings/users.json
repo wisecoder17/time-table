@@ -1,0 +1,1495 @@
+{
+ "POST /users/register | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | valid as DR": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: ACCESS-DENIED: Only Admin or College Rep can manage users.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | valid as ST": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: ACCESS-DENIED: Only Admin or College Rep can manage users.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | valid as none": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | valid as unknown": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | outside own scope as CR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | outside own scope as DR": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | outside own scope as ST": {
+  "responses": [
+   {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "ACCESS_DENIED",
+     "message": "You do not have permission to access/modify data in this scope.",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 7,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 7,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | empty object": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Users.password",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public com.example.springproject.dto.UserDto com.example.springproject.controller.Usercontroller.register(com.example.springproject.model.Users,java.lang.String)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Users` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | register then login": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "email": "new@example.test",
+     "roleId": 3,
+     "roleCode": "DR",
+     "collegeId": 1,
+     "departmentId": 1
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | first user needs no rights": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_first",
+     "roleId": 1,
+     "roleCode": null,
+     "collegeId": null,
+     "departmentId": null,
+     "staffId": null,
+     "email": null
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 1,
+      "username": "parity_first",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 1,
+      "college_id": null,
+      "department_id": null,
+      "staff_id": null,
+      "email": null,
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | duplicate username": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: could not execute statement [Duplicate entry 'parity_ad' for key 'uniq_user_username'] [insert into users (college_id,created_at,department_id,email,password,role_id,staff_id,username) values (?,?,?,?,?,?,?,?)]; SQL [insert into users (college_id,created_at,department_id,email,password,role_id,staff_id,username) values (?,?,?,?,?,?,?,?)]; constraint [uniq_user_username]",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | caller supplied hash is stored": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   },
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "email": "new@example.test",
+     "roleId": 3,
+     "roleCode": "DR",
+     "collegeId": 1,
+     "departmentId": 1
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | made-up hash prefix": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 3,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   },
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "$2a$not-a-hash",
+      "role_id": 3,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "POST /users/register | no password": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Users.password",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | no role": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: not-null property references a null or transient value: com.example.springproject.model.Users.role",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/register"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/register | CR creates an admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 6,
+     "username": "parity_new",
+     "roleId": 1,
+     "roleCode": null,
+     "collegeId": 1,
+     "departmentId": 1,
+     "staffId": null,
+     "email": "new@example.test"
+    }
+   }
+  ],
+  "rows": {
+   "users": {
+    "added": [
+     {
+      "id": 6,
+      "username": "parity_new",
+      "password": "<bcrypt 2a 10>",
+      "role_id": 1,
+      "college_id": 1,
+      "department_id": 1,
+      "staff_id": null,
+      "email": "new@example.test",
+      "created_at": "<now 9999-99-99 99:99:99 0h>"
+     }
+    ],
+    "removed": [],
+    "changed": []
+   }
+  }
+ },
+ "GET /users/all | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     },
+     {
+      "id": 6,
+      "username": "admin",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "admin@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | empty database, no header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | empty database as named admin": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/all | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+     {
+      "id": 1,
+      "username": "parity_ad",
+      "roleId": 1,
+      "roleCode": "AD",
+      "collegeId": null,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_ad@example.test"
+     },
+     {
+      "id": 2,
+      "username": "parity_cr",
+      "roleId": 2,
+      "roleCode": "CR",
+      "collegeId": 1,
+      "departmentId": null,
+      "staffId": null,
+      "email": "parity_cr@example.test"
+     },
+     {
+      "id": 3,
+      "username": "parity_dr",
+      "roleId": 3,
+      "roleCode": "DR",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_dr@example.test"
+     },
+     {
+      "id": 4,
+      "username": "parity_st",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_st@example.test"
+     },
+     {
+      "id": 5,
+      "username": "parity_plain",
+      "roleId": 4,
+      "roleCode": "ST",
+      "collegeId": 1,
+      "departmentId": 1,
+      "staffId": null,
+      "email": "parity_plain@example.test"
+     }
+    ]
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | empty database, no header": {
+  "responses": [
+   {
+    "status": 404,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | empty database as named admin": {
+  "responses": [
+   {
+    "status": 404,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | username query overrides header": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 2,
+     "username": "parity_cr",
+     "roleId": 2,
+     "roleCode": "CR",
+     "collegeId": 1,
+     "departmentId": null,
+     "staffId": null,
+     "email": "parity_cr@example.test"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "GET /users/{username} | unknown username": {
+  "responses": [
+   {
+    "status": 404,
+    "contentType": null,
+    "body": ""
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as AD": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as CR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as DR": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as ST": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as none": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | valid as unknown": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | no header, a user named admin exists": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | empty object": {
+  "responses": [
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | no body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: Required request body is missing: public org.springframework.http.ResponseEntity<?> com.example.springproject.controller.Usercontroller.login(com.example.springproject.model.Users)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/login"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | malformed json": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Unexpected end-of-input within/between Object entries",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/login"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | array body": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+     "errorCode": "INTERNAL_ERROR",
+     "message": "DIV-DEBUG: JSON parse error: Cannot deserialize value of type `com.example.springproject.model.Users` from Array value (token `JsonToken.START_ARRAY`)",
+     "details": null,
+     "timestamp": "<now 9999-99-99T99:99:99.f 1h>",
+     "path": "/users/login"
+    }
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | wrong password": {
+  "responses": [
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | unknown user": {
+  "responses": [
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | stored plain text password": {
+  "responses": [
+   {
+    "status": 401,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Invalid username or password"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | no password": {
+  "responses": [
+   {
+    "status": 500,
+    "contentType": "text/plain;charset=UTF-8",
+    "body": "Error during login: rawPassword cannot be null"
+   }
+  ],
+  "rows": {}
+ },
+ "POST /users/login | username in other case": {
+  "responses": [
+   {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+     "id": 1,
+     "username": "parity_ad",
+     "email": "parity_ad@example.test",
+     "roleId": 1,
+     "roleCode": "AD",
+     "collegeId": null,
+     "departmentId": null
+    }
+   }
+  ],
+  "rows": {}
+ }
+}
