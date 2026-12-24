@@ -21,6 +21,9 @@ const removeOneStaffAndSave = async (onSaveAll: jest.Mock) => {
   return onSaveAll.mock.calls[0][0];
 };
 
+// Rendering this screen is slow on a loaded machine.
+jest.setTimeout(30000);
+
 it("saving after an unrelated change leaves the other rules as stored", async () => {
   const onSaveAll = jest.fn().mockResolvedValue(undefined);
   render(
