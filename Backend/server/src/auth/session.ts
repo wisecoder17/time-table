@@ -6,7 +6,9 @@ import { sql } from 'kysely';
 import type { Db } from '../db/index.js';
 
 const COOKIE = 'sid';
-const HOURS = 12;
+/** A sign-in ends after this long however busy, or sooner if nothing is asked of the server. */
+const HOURS = 8;
+const IDLE_MINUTES = 60;
 
 export interface Identity {
   userId?: number;
@@ -35,7 +37,14 @@ export const sessionIdentity: Authenticate = async (db, request) => {
   const session = await db
     .selectFrom('user_session').select('user_id')
     .where('token_hash', '=', hash(sent)).where('expires_at', '>', sql<string>`NOW()`)
+    .where('last_seen_at', '>', sql<string>`NOW() - INTERVAL ${sql.lit(IDLE_MINUTES)} MINUTE`)
     .executeTakeFirst();
+  if (session) {
+    // At most one write a minute for each sign-in.
+    await db.updateTable('user_session').set({ last_seen_at: sql<string>`NOW()` })
+      .where('token_hash', '=', hash(sent)).where('last_seen_at', '<', sql<string>`NOW() - INTERVAL 1 MINUTE`)
+      .execute();
+  }
   return session ? { userId: session.user_id, verified: true, csrfToken: hash(`csrf:${sent}`) } : null;
 };
 

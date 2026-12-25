@@ -306,6 +306,17 @@ describe('sessions', () => {
     expect(answer.status, answer.text).toBe(409);
   });
 
+  it('ends a sign-in left idle for an hour, or eight hours old', async () => {
+    await fresh('base', 'admin', 'rep');
+    const get = (as) => request('GET', '/course/get', { as });
+    await db.query('UPDATE user_session SET last_seen_at = NOW() - INTERVAL 59 MINUTE');
+    expect((await get('rep')).status).toBe(200);
+    await db.query('UPDATE user_session SET last_seen_at = NOW() - INTERVAL 61 MINUTE');
+    expect((await get('rep')).status).toBe(401);
+    const [[left]] = await db.query('SELECT MAX(TIMESTAMPDIFF(MINUTE, created_at, expires_at)) AS minutes FROM user_session');
+    expect(Number(left.minutes)).toBe(8 * 60);
+  });
+
   it('slows down password guessing', async () => {
     await load('base');
     const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });

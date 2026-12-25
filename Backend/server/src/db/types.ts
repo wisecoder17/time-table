@@ -1,10 +1,11 @@
 // Only the tables and columns the API reads. The schema is shared with the
 // timetable generator and is never created or altered from here.
 // Date and time columns arrive as strings (dateStrings).
+import type { Generated } from 'kysely';
 
 export interface Database {
   role: { id: number; code: string; name: string };
-  user_session: { token_hash: string; user_id: number; expires_at: string };
+  user_session: { token_hash: string; user_id: number; expires_at: string; last_seen_at: Generated<string> };
   user_role: { user_id: number; role_id: number };
   user_disabled: { user_id: number };
   users: {
