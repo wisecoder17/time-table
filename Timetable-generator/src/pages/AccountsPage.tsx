@@ -121,6 +121,12 @@ const Accounts: React.FC = () => {
     const newRole = roles.find((r) => r.id === fields.roleId)?.code;
     const elevated = (newRole === "AD" || newRole === "EO") && fields.roleId !== editing?.roleId;
     if (elevated && !window.confirm(`Give ${form.username.trim()} the ${ROLE_NAMES[newRole]} role?`)) return;
+    const losingOwnAdmin =
+      editing?.username === me?.username &&
+      roles.find((r) => r.id === editing?.roleId)?.code === "AD" &&
+      newRole !== "AD" &&
+      !editing?.extraRoles.includes("AD");
+    if (losingOwnAdmin && !window.confirm("Remove your own Administrator role? You will lose this screen.")) return;
     setBusy(true);
     try {
       if (editing) {
