@@ -43,3 +43,64 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+
+  # Compares the API with the recorded behaviour and checks access with real
+  # sign-ins, on a throwaway database.
+  behaviour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # The recordings were made in this zone.
+      TZ: Africa/Lagos
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3307"
+      DB_USER: root
+      DB_NAME: examtt3_parity
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            Backend/server/package-lock.json
+            Backend/server/parity/package-lock.json
+      - name: Install
+        run: |
+          npm ci --prefix Backend/server
+          npm ci --prefix Backend/server/parity
+      - name: Start the database
+        run: |
+          docker run -d --name db -p 127.0.0.1:3307:3306 \
+            -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -e TZ="$TZ" mariadb:10.4.32 \
+            --lower-case-table-names=1 \
+            --sql-mode=NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION \
+            --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+          for _ in $(seq 60); do
+            docker exec db mysqladmin ping -h127.0.0.1 --silent && exit 0
+            sleep 2
+          done
+          docker logs db
+          exit 1
+      - name: Start the APIs
+        working-directory: Backend/server
+        run: |
+          PORT=8081 nohup npm run start:parity > "$RUNNER_TEMP/api-parity.log" 2>&1 &
+          PORT=8082 nohup npm start > "$RUNNER_TEMP/api.log" 2>&1 &
+          for port in 8081 8082; do
+            timeout 60 bash -c "until (echo > /dev/tcp/127.0.0.1/$port) 2>/dev/null; do sleep 1; done"
+          done
+      - name: Recorded behaviour
+        working-directory: Backend/server/parity
+        run: npm run replay
+        env:
+          PARITY_TARGET: ts
+          PARITY_BASE_URL: http://127.0.0.1:8081
+      - name: Access rules
+        working-directory: Backend/server/parity
+        run: npm run access
+        env:
+          ACCESS_BASE_URL: http://127.0.0.1:8082
+      - name: API logs
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP"/api*.log
