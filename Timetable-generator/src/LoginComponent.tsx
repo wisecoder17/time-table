@@ -9,7 +9,6 @@ import React, {
 } from "react";
 import { authService } from "./services/api/authService";
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Button } from "./components/atoms/Button";
@@ -19,7 +18,7 @@ import bellsLogo from "./assets/images/bells-logo.png";
 import { User } from "./types/institutional";
 import { FiEye, FiEyeOff, FiCheck, FiAlertCircle } from "react-icons/fi";
 
-import { collegeService, College } from "./services/api/collegeService";
+import { College } from "./services/api/collegeService";
 
 const MOCK_COLLEGES = [
   {
@@ -535,12 +534,6 @@ export default function Login() {
   const [isLoadingSubmit, setIsLoadingSubmit] = useState(false);
   const navigate = useNavigate();
 
-  const { data: colleges = [] } = useQuery({
-    queryKey: ["colleges"],
-    queryFn: collegeService.getAll,
-    staleTime: 1000 * 60 * 30, // Colleges change infrequently, 30m cache
-  });
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoadingSubmit(true);
@@ -560,7 +553,7 @@ export default function Login() {
 
   return (
     <div className="flex h-screen bg-page overflow-hidden">
-      <BrandingPanel colleges={colleges} />
+      <BrandingPanel colleges={[]} />
       <AuthCard
         onSubmit={handleSubmit}
         username={username}

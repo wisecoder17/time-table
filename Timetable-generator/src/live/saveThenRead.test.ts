@@ -3,7 +3,8 @@
  * unless LIVE_SAVE_TEST=1. Never point the backend at the live examtt3 database.
  *
  * 1. Copy the MySQL data directory and serve the copy on port 3307.
- * 2. Start the backend with SPRING_DATASOURCE_URL set to 127.0.0.1:3307/examtt3.
+ * 2. Run Database/audit_event.sql and Database/access.sql on the copy, then start
+ *    Backend/server with DB_PORT=3307 and DB_NAME=examtt3 on port 8080.
  * 3. LIVE_SAVE_TEST=1 LIVE_USERNAME=... LIVE_PASSWORD=... npm run test:live
  */
 import { authService } from "../services/api/authService";

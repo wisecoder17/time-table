@@ -58,13 +58,13 @@ const DashboardPage: React.FC = () => {
     try {
       const [students, courses, venues] = await Promise.all([
         // Lecturers have no access to student records.
-        hasRole(user, "AD", "EO", "CR", "DR") ? studentService.getAll() : [],
+        hasRole(user, "AD", "EO", "CR", "DR") ? studentService.getAll() : null,
         courseService.getAll(),
         venueService.getAll(),
       ]);
 
       setCounts({
-        students: students.length.toLocaleString(),
+        students: students ? students.length.toLocaleString() : "—",
         courses: courses.length.toLocaleString(),
         venues: venues.length.toLocaleString(),
         status: "Active",
