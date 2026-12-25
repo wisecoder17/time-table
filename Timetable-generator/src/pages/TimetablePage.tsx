@@ -1,3 +1,4 @@
+import { hasRole } from "../utils/roles";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -27,7 +28,7 @@ import { useInstitutionalStore } from "../services/state/institutionalStore";
 const TimetablePage: React.FC = () => {
   const { user } = useAuthStore();
   // Fallback to roleId 1 for Admin if roleCode is missing or mismatched
-  const isAdmin = user?.roleCode === "AD" || user?.roleId === 1;
+  const isAdmin = hasRole(user, "AD", "EO");
 
   // Global Context Store
   const {

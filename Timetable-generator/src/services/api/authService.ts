@@ -13,35 +13,31 @@ export const authService = {
       password,
     });
 
-    // The backend login returns the User DTO directly
-    const user = response as User;
-
-    // Standardize field names for backward compatibility
-    if (!user.username && (user as any).userName) {
-      user.username = (user as any).userName;
-    }
-
-    if (!user.roleCode && user.roleId === 1) {
-      user.roleCode = "AD";
-    }
-
-    // Update the Zustand store immediately
+    // The session cookie is set; this asks who it belongs to.
+    const user = { ...(response as User), ...(await authService.me()) };
     useAuthStore.getState().setAuth(user);
 
-    // Also set legacy localStorage for compatibility and background fetch access
-    if (user.username) {
-      localStorage.setItem("username", user.username);
-    }
+    // The dashboard still reads these.
+    localStorage.setItem("username", user.username);
     localStorage.setItem("user_data", JSON.stringify(user));
-    if (password) localStorage.setItem("token", "active-session");
-
-    // Removed debug logs
 
     return user;
   },
 
-  logout: (): void => {
-    useAuthStore.getState().logout();
+  me: async (): Promise<User> => (await apiClient.get("/auth/me")) as User,
+
+  /** Reloads roles and the session token, or signs out if the session is gone. */
+  refresh: async (): Promise<void> => {
+    const user = await authService.me();
+    useAuthStore.getState().setAuth(user);
+  },
+
+  logout: async (): Promise<void> => {
+    try {
+      await apiClient.post("/auth/logout", {});
+    } finally {
+      useAuthStore.getState().logout();
+    }
   },
 
   getCurrentUser: async (username: string): Promise<User> => {

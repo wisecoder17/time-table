@@ -1,3 +1,4 @@
+import { hasRole } from "../../utils/roles";
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -26,15 +27,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
 
   // Role Check: Venues accessible by AD(1) and CR(2)
-  const canAccessVenues =
-    user?.roleCode === "AD" ||
-    user?.roleCode === "CR" ||
-    user?.roleId === 1 ||
-    user?.roleId === 2;
+  const canAccessVenues = hasRole(user, "AD", "EO", "CR");
 
   const primaryNavigation = [
     { label: "Overview", path: "/dashboard", icon: <FiPieChart /> },
-    { label: "Student Registry", path: "/students", icon: <FiUsers /> },
+    ...(hasRole(user, "AD", "EO", "CR", "DR")
+      ? [{ label: "Student Registry", path: "/students", icon: <FiUsers /> }]
+      : []),
     { label: "Academic Staff", path: "/staff", icon: <FiActivity /> },
     { label: "Curriculum Assets", path: "/courses", icon: <FiBookOpen /> },
     ...(canAccessVenues

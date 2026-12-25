@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./services/state/authStore";
+import { authService } from "./services/api/authService";
 import { ThemeProvider } from "./context/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "react-toastify";
@@ -42,6 +43,11 @@ function ProtectedRoute({ element }: { element: React.ReactNode }) {
  */
 export default function App() {
   const { isAuthenticated } = useAuthStore();
+
+  // Stored details can be stale: ask the API who this session belongs to.
+  React.useEffect(() => {
+    if (useAuthStore.getState().isAuthenticated) authService.refresh().catch(() => {});
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

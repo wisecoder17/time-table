@@ -1,3 +1,4 @@
+import { hasRole } from "../../utils/roles";
 import React, { useState, useEffect, useMemo } from "react";
 import { periodExclusionService } from "../../services/api";
 import { useAuthStore } from "../../services/state/authStore";
@@ -24,7 +25,8 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   settingsId,
 }) => {
   const { user } = useAuthStore();
-  const isAdmin = user?.roleCode === "AD" || user?.roleId === 1;
+  // Only the exam officer changes the exam cycle.
+  const isAdmin = hasRole(user, "EO");
   const { setExclusionId, topology } = useInstitutionalStore();
 
   // TODO: Enforce RBAC - implement full permission checks for CR, ST, DR here later

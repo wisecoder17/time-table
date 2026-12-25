@@ -1,3 +1,4 @@
+import { hasRole } from "../utils/roles";
 import React, { useState, useCallback, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
@@ -56,7 +57,8 @@ const DashboardPage: React.FC = () => {
   const fetchDashboardData = useCallback(async () => {
     try {
       const [students, courses, venues] = await Promise.all([
-        studentService.getAll(),
+        // Lecturers have no access to student records.
+        hasRole(user, "AD", "EO", "CR", "DR") ? studentService.getAll() : [],
         courseService.getAll(),
         venueService.getAll(),
       ]);
@@ -72,7 +74,7 @@ const DashboardPage: React.FC = () => {
       console.error("Dashboard full sync failure:", err);
       setCounts((prev) => ({ ...prev, status: "Offline", statusOk: false }));
     }
-  }, []);
+  }, [user]);
 
   React.useEffect(() => {
     // User state monitoring

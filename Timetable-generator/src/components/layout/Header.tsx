@@ -120,13 +120,17 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
                 >
                   <div className="p-4 border-b border-brick/10 bg-brick/5">
                     <p className="text-xs font-black uppercase tracking-widest text-brick">
-                      {user?.roleCode === "AD"
-                        ? "ADMINISTRATOR"
-                        : user?.roleCode === "CR"
-                          ? "COLLEGE REPR"
-                          : user?.roleCode === "DR"
-                            ? "DEPT REPR"
-                            : "STAFF/USER"}
+                      {(user?.roles ?? [user?.roleCode])
+                        .map(
+                          (code) =>
+                            ({
+                              AD: "ADMINISTRATOR",
+                              EO: "EXAM OFFICER",
+                              CR: "COLLEGE REPR",
+                              DR: "DEPT REPR",
+                            })[code ?? ""] ?? "STAFF/USER",
+                        )
+                        .join(" · ")}
                     </p>
                     <p className="text-[10px] text-institutional-muted mt-1 uppercase">
                       ID: {user?.username || "SYSTEM"}

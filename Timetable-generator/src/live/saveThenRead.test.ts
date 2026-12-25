@@ -4,8 +4,9 @@
  *
  * 1. Copy the MySQL data directory and serve the copy on port 3307.
  * 2. Start the backend with SPRING_DATASOURCE_URL set to 127.0.0.1:3307/examtt3.
- * 3. LIVE_SAVE_TEST=1 npm run test:live
+ * 3. LIVE_SAVE_TEST=1 LIVE_USERNAME=... LIVE_PASSWORD=... npm run test:live
  */
+import { authService } from "../services/api/authService";
 import { constraintService } from "../services/api/constraintService";
 import { examSettingsService } from "../services/api/examSettingsService";
 import { outputSettingsService } from "../services/api/outputSettingsService";
@@ -19,8 +20,10 @@ const run = Date.now().toString().slice(-6);
 
 live("save then read against the backend", () => {
   jest.setTimeout(60000);
-  // An administrator in the seed data.
-  beforeAll(() => localStorage.setItem("username", "admin1"));
+  // LIVE_USERNAME needs the administrator and exam officer roles.
+  beforeAll(async () => {
+    await authService.login(process.env.LIVE_USERNAME!, process.env.LIVE_PASSWORD!);
+  });
 
   it("keeps all 12 rule types", async () => {
     await constraintService.saveAll({

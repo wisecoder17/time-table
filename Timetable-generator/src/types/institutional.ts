@@ -126,7 +126,9 @@ export interface User {
   id: number;
   username: string;
   roleId: number;
-  roleCode: string; // 'AD', 'CR', 'DR', 'ST'
+  roleCode: string; // 'AD', 'CR', 'DR', 'ST', 'EO'
+  roles?: string[]; // every role held, including roleCode
+  csrfToken?: string; // sent back on anything that changes data
   collegeId?: number;
   departmentId?: number;
   department?: Department;

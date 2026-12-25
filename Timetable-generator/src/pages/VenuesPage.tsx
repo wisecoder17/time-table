@@ -1,3 +1,4 @@
+import { hasRole } from "../utils/roles";
 import React from "react";
 import VenueList from "../VenueList";
 import { useAuthStore } from "../services/state/authStore";
@@ -10,11 +11,7 @@ import { FiShield } from "react-icons/fi";
 const VenuesPage: React.FC = () => {
   const { user } = useAuthStore();
   // Allow Admin (AD/1) and College Rep (CR/2)
-  const canAccess =
-    user?.roleCode === "AD" ||
-    user?.roleCode === "CR" ||
-    user?.roleId === 1 ||
-    user?.roleId === 2;
+  const canAccess = hasRole(user, "AD", "EO", "CR");
 
   if (!canAccess) {
     return (

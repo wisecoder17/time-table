@@ -1,3 +1,4 @@
+import { hasRole } from "../utils/roles";
 import React, { useState, FormEvent, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuthStore } from "../services/state/authStore";
@@ -85,7 +86,7 @@ const OPTIMIZATION_OPTS = [
  */
 const SettingsPage: React.FC = () => {
   const { user } = useAuthStore();
-  const isAdmin = user?.roleCode === "AD" || user?.roleId === 1;
+  const isAdmin = hasRole(user, "AD", "EO");
 
   // Global Context Store & Persistent Orchestration
   const { topology, activeGS, setActiveGs, setConstraintId } =

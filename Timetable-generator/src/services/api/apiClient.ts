@@ -16,18 +16,20 @@ export const apiClient = {
     const headers = new Headers(options.headers);
     headers.set("Content-Type", "application/json");
 
-    // Inject Actor Username for DIV Scoping
-    const actorUsername = user?.username || localStorage.getItem("username");
-    if (actorUsername) {
-      headers.set("X-Actor-Username", actorUsername);
-    }
+    if (user?.csrfToken) headers.set("X-CSRF-Token", user.csrfToken);
 
     const config: RequestInit = {
       ...options,
       headers,
+      credentials: "include", // the session cookie
     };
 
     const response = await fetch(`${BASE_URL}${endpoint}`, config);
+
+    // The session has ended: clear the screen state so the sign-in page shows.
+    if (response.status === 401 && endpoint !== "/users/login" && user) {
+      useAuthStore.getState().logout();
+    }
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
