@@ -30,9 +30,21 @@ function recording(group) {
 function expected(testCase) {
   const recorded = recording(groupOf(testCase))?.[testCase.name];
   if (TARGET !== 'ts' || recorded === undefined) return recorded;
-  const recordedCase = (name) => recording(groupOf(testCase))[name];
-  return EXCEPTIONS.filter((entry) => entry.match(testCase))
-    .reduce((value, entry) => entry.expect(value, testCase, recordedCase), recorded);
+  return applyExceptions(testCase, recorded).value;
+}
+
+/** Entries apply in order, each seeing what the ones before it made of the answer. */
+function applyExceptions(testCase, recorded) {
+  const recordedCase = (name) => recording(testCase.group ?? groupOf(testCase))[name];
+  const applied = [];
+  let value = recorded;
+  for (const entry of EXCEPTIONS) {
+    if (!entry.match(testCase, value, recordedCase)) continue;
+    applied.push([entry.id, value]);
+    value = entry.expect(value, testCase, recordedCase);
+    applied.at(-1).push(value);
+  }
+  return { value, applied };
 }
 
 async function send({ method, path, actor, body, headers = {} }) {
@@ -55,12 +67,27 @@ async function send({ method, path, actor, body, headers = {} }) {
   return result;
 }
 
+const lastAuditId = async () => (await db.query('SELECT COALESCE(MAX(id), 0) AS id FROM audit_event'))[0][0].id;
+
+/** The audit log has no Java counterpart, so it is checked on its own. */
+async function checkAudit(testCase, response, rows, since) {
+  const [events] = await db.query('SELECT * FROM audit_event WHERE id > ?', [since]);
+  expect(JSON.stringify(events), 'a password or hash reached the audit log').not.toMatch(/password|\$2[aby]\$/i);
+  const outcomes = events.map((event) => event.outcome);
+  if (Object.keys(rows).length) expect(outcomes, 'a change needs exactly one event').toEqual(['allowed']);
+  else if (response.status === 403 && testCase.method !== 'OPTIONS' && !testCase.headers?.Origin) {
+    expect(outcomes, 'a refusal is recorded').toEqual(['denied']);
+  } else expect(outcomes, 'nothing was refused').not.toContain('denied');
+}
+
 async function run(testCase) {
   await reset(db, testCase.fixture);
+  const since = TARGET === 'ts' ? await lastAuditId() : 0;
   const before = await dump(db);
   const responses = [await send(testCase)];
   for (const step of testCase.then ?? []) responses.push(await send(step));
   const rows = diff(before, await dump(db));
+  if (TARGET === 'ts' && !testCase.then && testCase.method !== 'GET') await checkAudit(testCase, responses[0], rows, since);
   return normalise({ responses, rows });
 }
 
@@ -87,17 +114,15 @@ it('has a case for every route', () => {
   expect(new Set(all.map((testCase) => testCase.name)).size).toBe(all.length);
 });
 
-it('uses every exception, and each one changes something', () => {
-  for (const entry of EXCEPTIONS) {
-    const matched = all.filter((testCase) => entry.match(testCase));
-    expect(matched.length, `${entry.id} matches no case`).toBeGreaterThan(0);
-    for (const testCase of matched) {
-      const recorded = recording(groupOf(testCase))?.[testCase.name];
-      const recordedCase = (name) => recording(groupOf(testCase))[name];
-      expect(entry.expect(recorded, testCase, recordedCase), `${entry.id} changes nothing for ${testCase.name}`)
-        .not.toEqual(recorded);
+it('uses every exception, and each use changes something', () => {
+  const used = new Set();
+  for (const testCase of all) {
+    for (const [id, before, after] of applyExceptions(testCase, recording(groupOf(testCase))?.[testCase.name]).applied) {
+      used.add(id);
+      expect(after, `${id} changes nothing for ${testCase.name}`).not.toEqual(before);
     }
   }
+  expect(EXCEPTIONS.map((entry) => entry.id).filter((id) => !used.has(id))).toEqual([]);
 });
 
 const javaControllers = new URL('../../untitled2/src/main/java/com/example/springproject/controller/', import.meta.url);

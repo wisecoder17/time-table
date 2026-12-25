@@ -32,6 +32,7 @@ export async function connect(withDatabase = true) {
 
 /** Rebuild the scratch database from Database/schema3.sql. */
 export async function createDatabase() {
+  // The audit table is added after the schema and left out of every comparison.
   const source = readFileSync(new URL('../../../../Database/schema3.sql', import.meta.url), 'utf8');
   const schema = source
     .replace(/^\s*CREATE DATABASE[^;]*;/gim, '')
@@ -50,6 +51,7 @@ export async function createDatabase() {
       throw new Error(`Refusing: connected to ${where.name} on ${where.port}`);
     }
     await db.query(schema);
+    await db.query(readFileSync(new URL('../../../../Database/audit_event.sql', import.meta.url), 'utf8'));
   } finally {
     await db.end();
   }
@@ -71,7 +73,8 @@ async function tableNames(db) {
   const [rows] = await db.query(
     'SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() ORDER BY table_name',
   );
-  return rows.map((r) => r.name);
+  // Every write adds an audit row, which the previous API never did.
+  return rows.map((r) => r.name).filter((name) => name !== 'audit_event');
 }
 
 // State of each fixture straight after loading it. Rebuilding a table is slow,
