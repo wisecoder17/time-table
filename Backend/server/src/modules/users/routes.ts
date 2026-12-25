@@ -93,6 +93,14 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     return { message: 'Password reset' };
   });
 
+  /**
+   * First statement of a change that could leave nobody able to administer. A second
+   * such change waits here until the first is stored, and then sees what it did.
+   */
+  const oneAdministratorChangeAtATime = async (trx: Db) => {
+    await trx.selectFrom('role').select('id').where('code', '=', 'AD').forUpdate().execute();
+  };
+
   /** Call inside a change that could leave nobody able to administer. */
   const requireAnAdministrator = async (trx: Db, message: string) => {
     const admin = await trx.selectFrom('role').select('id').where('code', '=', 'AD').executeTakeFirstOrThrow();
@@ -130,6 +138,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     await requireAssignment([role.code, ...extra], values.college_id, values.department_id);
 
     await db.transaction().execute(async (trx) => {
+      await oneAdministratorChangeAtATime(trx);
       const read = () => trx.selectFrom('users').selectAll().where('id', '=', user.id).executeTakeFirst();
       const before = await read();
       await trx.updateTable('users').set(values).where('id', '=', user.id).execute();
@@ -148,6 +157,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     if (user.id === request.actor!.id) throw new ApiError(400, 'BAD_REQUEST', 'You cannot disable your own account.');
 
     await db.transaction().execute(async (trx) => {
+      await oneAdministratorChangeAtATime(trx);
       const before = await trx.selectFrom('user_disabled').select('user_id').where('user_id', '=', user.id).executeTakeFirst();
       if (disabled) {
         await trx.insertInto('user_disabled').ignore().values({ user_id: user.id }).execute();
@@ -297,6 +307,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     await requireAssignment(extra.map((role) => role.code), user.college_id, user.department_id);
 
     await db.transaction().execute(async (trx) => {
+      await oneAdministratorChangeAtATime(trx);
       const held = async () =>
         (await trx.selectFrom('user_role').innerJoin('role', 'role.id', 'user_role.role_id')
           .select('role.code').where('user_role.user_id', '=', user.id).execute()).map((row) => row.code);

@@ -317,6 +317,20 @@ describe('sessions', () => {
     expect(Number(left.minutes)).toBe(8 * 60);
   });
 
+  it('refuses the second of two administrators disabling each other', async () => {
+    const set = (as, username) => request('PUT', `/users/${username}/status`, { as, body: { disabled: true } });
+    // Repeated, because without a lock the two only clash some of the time.
+    for (let round = 0; round < 5; round += 1) {
+      await fresh('base', 'admin', 'rep');
+      await db.query("DELETE FROM users WHERE username IN ('parity_ad', 'adminOfficer')");
+      await db.query("INSERT INTO user_role SELECT id, 1 FROM users WHERE username = 'rep'");
+      const answers = await Promise.all([set('admin', 'rep'), set('rep', 'admin')]);
+      expect(answers.filter((a) => a.status === 200).length, answers.map((a) => a.text).join(' | ')).toBe(1);
+      const [[off]] = await db.query('SELECT COUNT(*) AS n FROM user_disabled');
+      expect(Number(off.n)).toBe(1);
+    }
+  });
+
   it('slows down password guessing', async () => {
     await load('base');
     const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });
