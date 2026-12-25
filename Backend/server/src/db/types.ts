@@ -29,7 +29,7 @@ export interface Database {
   };
   registration: { regIDMC: number; matricNo: string; courseCode: string; session: string | null; semester: number | null };
   student_semester_registration: {
-    id: number; student_id: string; session: string; semester: number; level: number | null;
+    id: number; student_id: string; session: string; semester: number; level: number | null; created_at: string | null;
   };
   constraint_table: {
     id: number; name: string | null; record_date: string | null;

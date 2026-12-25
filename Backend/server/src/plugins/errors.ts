@@ -1,5 +1,8 @@
 import type { FastifyError, FastifyInstance, FastifyRequest, HTTPMethods } from 'fastify';
+import { audit } from '../db/audit.js';
 import { nowLocal } from '../db/dates.js';
+import type { Db } from '../db/index.js';
+import { getActor } from './actor.js';
 
 export class ApiError extends Error {
   constructor(readonly status: number, readonly errorCode: string, message: string) {
@@ -28,16 +31,45 @@ const CLIENT_ERRORS: Record<number, [string, string]> = {
 
 const METHODS: HTTPMethods[] = ['GET', 'POST', 'PUT', 'DELETE'];
 
+/** What the database refused, in words safe to show. Anything else is a server fault. */
+const DATABASE_ERRORS: Record<number, [number, string, string]> = {
+  1048: [400, 'BAD_REQUEST', 'A required field is missing.'],
+  1364: [400, 'BAD_REQUEST', 'A required field is missing.'],
+  1264: [400, 'BAD_REQUEST', 'A value is too long or out of range.'],
+  1366: [400, 'BAD_REQUEST', 'A value is too long or out of range.'],
+  1406: [400, 'BAD_REQUEST', 'A value is too long or out of range.'],
+  1452: [400, 'BAD_REQUEST', 'A referenced record does not exist.'],
+  1062: [409, 'CONFLICT', 'A record with that value already exists.'],
+  1451: [409, 'CONFLICT', 'This record is still in use.'],
+};
+
+function answer(error: FastifyError | ApiError): [number, string, string] | null {
+  if (error instanceof ApiError) return [error.status, error.errorCode, error.message];
+  const database = DATABASE_ERRORS[(error as { errno?: number }).errno ?? 0];
+  if (database) return database;
+  const known = error.statusCode === undefined ? undefined : CLIENT_ERRORS[error.statusCode];
+  return known ? [error.statusCode!, ...known] : null;
+}
+
 /** Error replies never carry internal text; the detail goes to the server log. */
-export function registerErrors(app: FastifyInstance) {
-  app.setErrorHandler((error: FastifyError | ApiError, request, reply) => {
-    if (error instanceof ApiError) {
-      return reply.code(error.status).send(body(request, error.errorCode, error.message));
+export function registerErrors(app: FastifyInstance, db: Db) {
+  app.setErrorHandler(async (error: FastifyError | ApiError, request, reply) => {
+    const [status, errorCode, message] = answer(error) ?? [500, 'INTERNAL_ERROR', 'Something went wrong on the server.'];
+    if (status === 500) request.log.error(error);
+
+    const route = request.routeOptions.url;
+    if (request.method !== 'GET' && route && route !== '/users/login') {
+      // Best effort: the refusal must reach the caller even if it cannot be logged.
+      try {
+        await audit(db, request, await getActor(db, request), {
+          action: 'request', type: `${request.method} ${route}`, id: (request.params as { id?: string })?.id,
+          outcome: status === 403 ? 'denied' : 'failed', reason: message,
+        });
+      } catch (failure) {
+        request.log.error(failure);
+      }
     }
-    const known = error.statusCode === undefined ? undefined : CLIENT_ERRORS[error.statusCode];
-    if (known) return reply.code(error.statusCode!).send(body(request, ...known));
-    request.log.error(error);
-    return reply.code(500).send(body(request, 'INTERNAL_ERROR', 'Something went wrong on the server.'));
+    return reply.code(status).send(body(request, errorCode, message));
   });
 
   app.setNotFoundHandler((request, reply) => {

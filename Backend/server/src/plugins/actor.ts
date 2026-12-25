@@ -2,6 +2,7 @@ import type { FastifyRequest } from 'fastify';
 import type { Db } from '../db/index.js';
 
 export interface Actor {
+  id: number;
   username: string;
   role: string;
   collegeId: number | null;
@@ -18,11 +19,12 @@ export async function getActor(db: Db, request: FastifyRequest): Promise<Actor |
   const user = await db
     .selectFrom('users')
     .innerJoin('role', 'role.id', 'users.role_id')
-    .select(['users.username', 'role.code', 'users.college_id', 'users.department_id'])
+    .select(['users.id', 'users.username', 'role.code', 'users.college_id', 'users.department_id'])
     .where('users.username', '=', username)
     .executeTakeFirst();
   if (!user) return null;
   return {
+    id: user.id,
     username: user.username,
     role: user.code.toUpperCase(),
     collegeId: user.college_id,
