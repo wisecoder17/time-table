@@ -1,6 +1,10 @@
 import bcrypt from 'bcryptjs';
 import type { FastifyInstance } from 'fastify';
 import type { Db } from '../../db/index.js';
+import { insertRow, utcNow } from '../../db/write.js';
+import { requireScope, requireTarget } from '../../plugins/access.js';
+import { getActor } from '../../plugins/actor.js';
+import { linkedId, missing, object, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
 
 const BAD_LOGIN = 'Invalid username or password';
@@ -31,6 +35,44 @@ export function userRoutes(app: FastifyInstance, db: Db) {
   app.get<{ Params: { username: string } }>('/users/:username', async (request, reply) => {
     const user = await users().where('users.username', '=', request.params.username).executeTakeFirst();
     return user ? dto(user) : reply.code(404).send();
+  });
+
+  app.post('/users/register', async (request) => {
+    const body = object(request.body);
+    const username = text(body, 'username') ?? null;
+    const password = text(body, 'password') ?? null;
+    const roleId = linkedId(body, 'role') ?? null;
+    const collegeId = linkedId(body, 'college') ?? null;
+    const departmentId = linkedId(body, 'department') ?? null;
+    const staffId = linkedId(body, 'staff') ?? null;
+    const email = text(body, 'email') ?? null;
+
+    const actor = await getActor(db, request);
+    const role = roleId === null
+      ? undefined
+      : await db.selectFrom('role').select('code').where('id', '=', roleId).executeTakeFirst();
+    // The very first account needs no rights, so that a new installation can be set up.
+    if (await db.selectFrom('users').select('id').limit(1).executeTakeFirst()) {
+      await requireScope(db, actor, departmentId, collegeId);
+      if (actor!.role !== 'AD' && actor!.role !== 'CR') {
+        throw new ApiError(403, 'ACCESS_DENIED', 'ACCESS-DENIED: Only Admin or College Rep can manage users.');
+      }
+      await requireTarget(db, actor, departmentId, collegeId);
+      if (actor!.role !== 'AD' && role?.code.toUpperCase() === 'AD') {
+        throw new ApiError(403, 'ACCESS_DENIED', 'Only an administrator can create an administrator.');
+      }
+    }
+    if (username === null || password === null || roleId === null) throw missing();
+
+    // Existing accounts use the "$2a$" form of the hash, so new ones match.
+    const hashed = (await bcrypt.hash(password, 10)).replace(/^\$2b\$/, '$2a$');
+    const id = await insertRow(db, { request, actor, table: 'users', key: 'id' }, {
+      username, password: hashed, role_id: roleId, college_id: collegeId, department_id: departmentId,
+      staff_id: staffId, email, created_at: utcNow(),
+    });
+    return {
+      id, username, roleId, roleCode: null, collegeId, departmentId, staffId, email,
+    };
   });
 
   app.post('/users/login', async (request, reply) => {

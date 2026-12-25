@@ -1,9 +1,15 @@
 // The exam calendar and the excluded periods. Periods are numbered from 0,
 // starting on the Monday of the week that holds the start date.
 import type { FastifyInstance, FastifyReply } from 'fastify';
+import { audit } from '../../db/audit.js';
 import { localDateTime } from '../../db/dates.js';
 import type { Db } from '../../db/index.js';
 import type { Database } from '../../db/types.js';
+import { utcNow } from '../../db/write.js';
+import { requireAdmin } from '../../plugins/access.js';
+import { getActor } from '../../plugins/actor.js';
+import { flag, integer, object, pathId, text, unreadable } from '../../plugins/body.js';
+import { ApiError } from '../../plugins/errors.js';
 
 const DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 const DAY_MS = 86_400_000;
@@ -94,5 +100,70 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
       .where('general_settings_id', '=', settings.id).orderBy('created_at', 'desc')
       .execute();
     return rows.map(snapshotDto);
+  });
+
+  const invalid = (message: string) => new ApiError(400, 'INVALID_ARGUMENT', message);
+
+  app.post<Query>('/api/periods/exclusions', valid, async (request, reply) => {
+    const body = object(request.body);
+    const name = text(body, 'name') ?? null;
+    const sent = body.excludedPeriods ?? [];
+    if (!Array.isArray(sent)) throw unreadable();
+    const excluded = sent.map((value) => {
+      const period = integer({ value }, 'value');
+      if (period === null || period === undefined) throw unreadable();
+      return period;
+    });
+    const active = flag(body, 'setAsActive') === 1;
+    const settings = await settingsFor(request.query.settingsId);
+    if (!settings) return reply.code(400).type('text/plain;charset=UTF-8').send('GeneralSettings not found');
+    const actor = await getActor(db, request);
+    requireAdmin(actor);
+    if (!name || name.trim() === '') throw invalid('Snapshot name is required');
+    const negative = excluded.find((period) => period < 0);
+    if (negative !== undefined) throw invalid(`Period index cannot be negative: ${negative}`);
+    if (new Set(excluded).size !== excluded.length) throw invalid('Duplicate period indices detected');
+
+    // Periods outside the exam window are always excluded.
+    const locked = (periodMapping(settings).periods ?? []).filter((p) => p.isSystemLocked).map((p) => p.periodIndex);
+    const all = [...new Set([...excluded, ...locked])].sort((a, b) => a - b);
+
+    const id = await db.transaction().execute(async (trx) => {
+      if (active) {
+        await trx.updateTable('period_exclusion_snapshots').set({ is_active: 0 })
+          .where('general_settings_id', '=', settings.id).execute();
+      }
+      const result = await trx.insertInto('period_exclusion_snapshots').values({
+        general_settings_id: settings.id, name, excluded_periods: all.join(','), is_active: active ? 1 : 0,
+        created_by: actor.username, created_at: utcNow(),
+      } as never).executeTakeFirstOrThrow();
+      const newId = Number(result.insertId);
+      await audit(trx, request, actor, {
+        action: 'create', type: 'period_exclusion_snapshots', id: newId,
+        after: { name, excludedPeriods: all, isActive: active },
+      });
+      return newId;
+    });
+    return { id };
+  });
+
+  app.put<{ Params: { id: string } }>('/api/periods/exclusions/:id/activate', async (request) => {
+    const id = pathId(request.params.id);
+    const actor = await getActor(db, request);
+    requireAdmin(actor);
+    const snapshot = await db
+      .selectFrom('period_exclusion_snapshots').select(['general_settings_id', 'is_active'])
+      .where('id', '=', id).executeTakeFirst();
+    if (!snapshot) throw new ApiError(404, 'NOT_FOUND', 'INTEGRITY-ERROR: Snapshot not found');
+    await db.transaction().execute(async (trx) => {
+      await trx.updateTable('period_exclusion_snapshots').set({ is_active: 0 })
+        .where('general_settings_id', '=', snapshot.general_settings_id).execute();
+      await trx.updateTable('period_exclusion_snapshots').set({ is_active: 1 }).where('id', '=', id).execute();
+      await audit(trx, request, actor, {
+        action: 'activate', type: 'period_exclusion_snapshots', id,
+        before: { isActive: snapshot.is_active === 1 }, after: { isActive: true },
+      });
+    });
+    return { message: 'Snapshot activated' };
   });
 }

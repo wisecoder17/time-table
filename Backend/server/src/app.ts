@@ -1,30 +1,54 @@
+import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
 import type { Config } from './config.js';
 import type { Db } from './db/index.js';
+import { algorithmRoutes } from './modules/algorithm/routes.js';
+import { collegeRoutes } from './modules/colleges/routes.js';
+import { courseRoutes } from './modules/courses/routes.js';
+import { departmentRoutes } from './modules/departments/routes.js';
+import { programRoutes } from './modules/programs/routes.js';
+import { staffRoutes } from './modules/staff/routes.js';
+import { studentRoutes } from './modules/students/routes.js';
+import { venueRoutes } from './modules/venues/routes.js';
 import { constraintRoutes } from './modules/constraints/routes.js';
 import { periodRoutes } from './modules/periods/routes.js';
 import { registrationRoutes } from './modules/registrations/routes.js';
-import { registryRoutes } from './modules/registry/routes.js';
 import { settingsRoutes } from './modules/settings/routes.js';
 import { userRoutes } from './modules/users/routes.js';
 import { registerCors } from './plugins/cors.js';
+import { unreadable } from './plugins/body.js';
 import { registerErrors } from './plugins/errors.js';
 
 export function buildApp(db: Db, config: Pick<Config, 'frontendOrigin'>) {
-  const app = Fastify({ logger: { level: 'warn' } });
+  const app = Fastify({ logger: { level: 'warn' }, genReqId: () => randomUUID() });
+
+  // Only JSON is accepted. Deletes may send the JSON type with nothing after it.
+  app.removeContentTypeParser(['application/json', 'text/plain']);
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (_request, payload, done) => {
+    const text = String(payload);
+    if (text.trim() === '') return done(null, undefined);
+    try {
+      done(null, JSON.parse(text));
+    } catch {
+      done(unreadable(), undefined);
+    }
+  });
 
   registerCors(app, config.frontendOrigin);
-  registerErrors(app);
+  registerErrors(app, db);
 
-  // Clients and the recorded behaviour expect no charset on JSON.
+  // Clients expect exactly these two content types.
   app.addHook('onSend', async (_request, reply, payload) => {
     const type = reply.getHeader('content-type');
-    if (typeof type === 'string' && type.startsWith('application/json')) reply.header('content-type', 'application/json');
+    if (typeof type !== 'string') return payload;
+    if (type.startsWith('application/json')) reply.header('content-type', 'application/json');
+    else if (type.startsWith('text/plain')) reply.header('content-type', 'text/plain;charset=UTF-8');
     return payload;
   });
 
   for (const routes of [
-    userRoutes, registryRoutes, registrationRoutes, constraintRoutes, settingsRoutes, periodRoutes,
+    userRoutes, collegeRoutes, departmentRoutes, programRoutes, courseRoutes, studentRoutes, staffRoutes,
+    venueRoutes, registrationRoutes, constraintRoutes, settingsRoutes, periodRoutes, algorithmRoutes,
   ]) routes(app, db);
 
   return app;
