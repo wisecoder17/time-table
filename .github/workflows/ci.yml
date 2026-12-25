@@ -72,13 +72,13 @@ jobs:
         working-directory: Backend/server/parity
       - name: Start the database
         run: |
-          docker run -d --name db -p 127.0.0.1:3307:3306 \
+          docker run -d --name db -p 127.0.0.1:3307:3307 \
             -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -e TZ="$TZ" mariadb:10.4.32 \
-            --lower-case-table-names=1 \
+            --port=3307 --lower-case-table-names=1 \
             --sql-mode=NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION \
             --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
           for _ in $(seq 60); do
-            docker exec db mysqladmin ping -h127.0.0.1 --silent && exit 0
+            docker exec db mysqladmin ping -h127.0.0.1 -P3307 --silent && exit 0
             sleep 2
           done
           docker logs db
