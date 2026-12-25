@@ -24,6 +24,9 @@ export async function loadActor(db: Db, identity: Identity): Promise<Actor | nul
   let query = db
     .selectFrom('users')
     .innerJoin('role', 'role.id', 'users.role_id')
+    .leftJoin('user_disabled', 'user_disabled.user_id', 'users.id')
+    // A disabled account is nobody, whatever session it still holds.
+    .where('user_disabled.user_id', 'is', null)
     .select(['users.id', 'users.username', 'role.code', 'users.college_id', 'users.department_id', 'users.staff_id']);
   if (identity.userId !== undefined) query = query.where('users.id', '=', identity.userId);
   else query = query.where('users.username', '=', identity.username!);

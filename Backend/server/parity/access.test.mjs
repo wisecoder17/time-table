@@ -37,6 +37,8 @@ const BODIES = {
 const NEW_ROUTES = {
   'POST /auth/password': { path: '/auth/password', body: { currentPassword: PASSWORD, newPassword: 'another-pass-1' }, fixture: 'base' },
   'PUT /users/{username}/password': { path: '/users/parity_plain/password', body: { password: 'another-pass-1' }, fixture: 'base' },
+  'PUT /users/{username}': { path: '/users/parity_plain', body: { role: { id: 4 }, college: { id: 1 }, department: { id: 1 } }, fixture: 'base' },
+  'PUT /users/{username}/status': { path: '/users/parity_plain/status', body: { disabled: true }, fixture: 'base' },
 };
 
 let db;
@@ -48,6 +50,7 @@ async function load(fixture) {
   // These two point at users and roles, which the reset empties.
   await db.query('DELETE FROM user_session');
   await db.query('DELETE FROM user_role');
+  await db.query('DELETE FROM user_disabled');
   await reset(db, fixture);
   await db.query('TRUNCATE user_session');
   await db.query('DELETE FROM user_role');
@@ -226,10 +229,11 @@ describe('sessions', () => {
   it('will not put a student in a department of another college', async () => {
     await fresh('base', 'admin');
     const create = (department) => request('POST', '/student/post', {
-      as: 'admin', body: { matricNo: 'NEW-0009', fullName: 'New Student', level: 100, college: { id: 1 }, department: { id: department } },
+      as: 'admin', body: { matricNo: 'NEW-0009', fullName: 'New Student', programme: 'BSc Parity', level: 100, college: { id: 1 }, department: { id: department } },
     });
     expect((await create(2)).status).toBe(400);
-    expect((await create(1)).status).toBe(200);
+    const made = await create(1);
+    expect(made.status, made.text).toBe(200);
     const move = (body) => request('PUT', '/student/update/NEW-0009', { as: 'admin', body });
     expect((await move({ department: { id: 2 } })).status).toBe(400);
     // A record that already disagrees can still be renamed.
@@ -264,6 +268,42 @@ describe('sessions', () => {
     expect((await reset('rep')).status).toBe(200);
     expect((await request('GET', '/course/get', { as: 'rep' })).status).toBe(401);
     expect((await request('POST', '/users/login', { body: { username: 'rep', password: 'another-pass-1' } })).status).toBe(200);
+  });
+
+  it('lets an administrator move an account and change its main role', async () => {
+    await fresh('base', 'admin', 'lecturer');
+    const edit = (username, body) => request('PUT', `/users/${username}`, { as: 'admin', body });
+    expect((await edit('lecturer', { role: { id: 2 } })).status).toBe(400);
+    expect((await edit('lecturer', { role: { id: 3 }, college: { id: 2 }, department: { id: 1 } })).status).toBe(400);
+    expect((await edit('nobody', { role: { id: 4 } })).status).toBe(404);
+    expect((await edit('lecturer', { role: { id: 2 }, college: { id: 2 } })).status).toBe(200);
+    // The sign-in that was already open now has the new role.
+    const me = JSON.parse((await request('GET', '/auth/me', { as: 'lecturer' })).text);
+    expect(me.roles).toEqual(['CR']);
+    expect(me.collegeId).toBe(2);
+  });
+
+  it('shuts a disabled account out until it is enabled again', async () => {
+    await fresh('base', 'admin', 'rep');
+    const set = (username, disabled) => request('PUT', `/users/${username}/status`, { as: 'admin', body: { disabled } });
+    const login = () => request('POST', '/users/login', { body: { username: 'rep', password: PASSWORD } });
+    expect((await set('admin', true)).status).toBe(400);
+    expect((await set('rep', true)).status).toBe(200);
+    expect((await request('GET', '/course/get', { as: 'rep' })).status).toBe(401);
+    expect((await login()).status).toBe(401);
+    const list = JSON.parse((await request('GET', '/auth/accounts', { as: 'admin' })).text);
+    expect(list.accounts.find((a) => a.username === 'rep').disabled).toBe(true);
+    expect((await set('rep', false)).status).toBe(200);
+    expect((await login()).status).toBe(200);
+  });
+
+  it('does not count a disabled account as an administrator', async () => {
+    await fresh('base', 'admin');
+    await db.query("DELETE FROM users WHERE username IN ('parity_ad', 'adminOfficer')");
+    await db.query("INSERT INTO user_role SELECT id, 1 FROM users WHERE username = 'rep'");
+    await db.query("INSERT INTO user_disabled (user_id) SELECT id FROM users WHERE username = 'rep'");
+    const answer = await request('PUT', '/users/admin', { as: 'admin', body: { role: { id: 4 } } });
+    expect(answer.status, answer.text).toBe(409);
   });
 
   it('slows down password guessing', async () => {

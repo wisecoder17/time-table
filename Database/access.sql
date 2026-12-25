@@ -20,6 +20,14 @@ CREATE TABLE IF NOT EXISTS `user_role` (
   CONSTRAINT `fk_user_role_role` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Accounts that may no longer sign in. A separate table, so `users` is not altered.
+CREATE TABLE IF NOT EXISTS `user_disabled` (
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `disabled_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`),
+  CONSTRAINT `fk_user_disabled_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 INSERT INTO `role` (`name`, `code`)
 SELECT 'EXAM_OFFICER', 'EO' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `role` WHERE `code` = 'EO');
 

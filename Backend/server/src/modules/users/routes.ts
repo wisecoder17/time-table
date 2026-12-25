@@ -93,13 +93,84 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     return { message: 'Password reset' };
   });
 
+  /** Call inside a change that could leave nobody able to administer. */
+  const requireAnAdministrator = async (trx: Db, message: string) => {
+    const admin = await trx.selectFrom('role').select('id').where('code', '=', 'AD').executeTakeFirstOrThrow();
+    const active = trx.selectFrom('users')
+      .leftJoin('user_disabled', 'user_disabled.user_id', 'users.id')
+      .where('user_disabled.user_id', 'is', null)
+      .select('users.id');
+    const own = await active.where('users.role_id', '=', admin.id).limit(1).executeTakeFirst();
+    const added = await active.innerJoin('user_role', 'user_role.user_id', 'users.id')
+      .where('user_role.role_id', '=', admin.id).limit(1).executeTakeFirst();
+    if (!own && !added) throw new ApiError(409, 'CONFLICT', message);
+  };
+
+  const named = async (username: string) => {
+    const user = await users().where('users.username', '=', username).executeTakeFirst();
+    if (!user) throw new ApiError(404, 'NOT_FOUND', 'User not found.');
+    return user;
+  };
+
+  // Changes what an account is and where it belongs. Every field is sent; one left out is cleared.
+  app.put<{ Params: { username: string } }>('/users/:username', allow('users.manage'), async (request) => {
+    const body = object(request.body);
+    const roleId = linkedId(body, 'role') ?? null;
+    if (roleId === null) throw missing();
+    const values = {
+      role_id: roleId, college_id: linkedId(body, 'college') ?? null,
+      department_id: linkedId(body, 'department') ?? null, staff_id: linkedId(body, 'staff') ?? null,
+      email: text(body, 'email') ?? null,
+    };
+    const user = await named(request.params.username);
+    const role = await db.selectFrom('role').select('code').where('id', '=', roleId).executeTakeFirst();
+    if (!role) throw new ApiError(400, 'BAD_REQUEST', 'That role does not exist.');
+    const extra = (await db.selectFrom('user_role').innerJoin('role', 'role.id', 'user_role.role_id')
+      .select('role.code').where('user_role.user_id', '=', user.id).execute()).map((row) => row.code);
+    await requireAssignment([role.code, ...extra], values.college_id, values.department_id);
+
+    await db.transaction().execute(async (trx) => {
+      const read = () => trx.selectFrom('users').selectAll().where('id', '=', user.id).executeTakeFirst();
+      const before = await read();
+      await trx.updateTable('users').set(values).where('id', '=', user.id).execute();
+      // The main role is not also held as an added one.
+      await trx.deleteFrom('user_role').where('user_id', '=', user.id).where('role_id', '=', roleId).execute();
+      await requireAnAdministrator(trx, 'The last administrator cannot lose that role.');
+      await audit(trx, request, request.actor, { action: 'update', type: 'users', id: user.id, before, after: await read() });
+    });
+    return dto(await named(user.username));
+  });
+
+  app.put<{ Params: { username: string } }>('/users/:username/status', allow('users.manage'), async (request) => {
+    const disabled = object(request.body).disabled;
+    if (typeof disabled !== 'boolean') throw unreadable();
+    const user = await named(request.params.username);
+    if (user.id === request.actor!.id) throw new ApiError(400, 'BAD_REQUEST', 'You cannot disable your own account.');
+
+    await db.transaction().execute(async (trx) => {
+      const before = await trx.selectFrom('user_disabled').select('user_id').where('user_id', '=', user.id).executeTakeFirst();
+      if (disabled) {
+        await trx.insertInto('user_disabled').ignore().values({ user_id: user.id }).execute();
+        await endSessionsOf(trx, user.id);
+        await requireAnAdministrator(trx, 'The last administrator cannot be disabled.');
+      } else {
+        await trx.deleteFrom('user_disabled').where('user_id', '=', user.id).execute();
+      }
+      await audit(trx, request, request.actor, {
+        action: 'update', type: 'users', id: user.id, before: { disabled: Boolean(before) }, after: { disabled },
+      });
+    });
+    return { username: user.username, disabled };
+  });
+
   // Every account with the roles added to it, and the roles there are to give.
   app.get('/auth/accounts', allow('users.manage'), async () => {
     const roles = await db.selectFrom('role').select(['id', 'code', 'name']).orderBy('id').execute();
     const added = await db.selectFrom('user_role').innerJoin('role', 'role.id', 'user_role.role_id')
       .select(['user_role.user_id', 'role.code']).orderBy('role.id').execute();
+    const off = (await db.selectFrom('user_disabled').select('user_id').execute()).map((row) => row.user_id);
     const accounts = (await users().orderBy('users.username').execute()).map((user) => ({
-      ...dto(user), extraRoles: added.filter((row) => row.user_id === user.id).map((row) => row.code),
+      ...dto(user), disabled: off.includes(user.id), extraRoles: added.filter((row) => row.user_id === user.id).map((row) => row.code),
     }));
     return { roles, accounts };
   });
@@ -183,6 +254,10 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     if (typeof password !== 'string') throw new ApiError(400, 'BAD_REQUEST', 'A password is required.');
     if (!(await bcrypt.compare(password, user.password))) return refuse();
     throttle.succeeded(attempt);
+    // Said only once the password has proved who is asking.
+    if (await db.selectFrom('user_disabled').select('user_id').where('user_id', '=', user.id).executeTakeFirst()) {
+      return reply.code(401).type('text/plain;charset=UTF-8').send('This account is disabled.');
+    }
     await startSession(db, reply, user.id, secureCookies);
     return {
       id: user.id,
@@ -229,10 +304,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
       await trx.deleteFrom('user_role').where('user_id', '=', user.id).execute();
       for (const role of extra) await trx.insertInto('user_role').values({ user_id: user.id, role_id: role.id }).execute();
 
-      const admin = await trx.selectFrom('role').select('id').where('code', '=', 'AD').executeTakeFirstOrThrow();
-      const own = await trx.selectFrom('users').select('id').where('role_id', '=', admin.id).limit(1).executeTakeFirst();
-      const added = await trx.selectFrom('user_role').select('user_id').where('role_id', '=', admin.id).limit(1).executeTakeFirst();
-      if (!own && !added) throw new ApiError(409, 'CONFLICT', 'The last administrator cannot lose that role.');
+      await requireAnAdministrator(trx, 'The last administrator cannot lose that role.');
 
       await audit(trx, request, request.actor, {
         action: 'update', type: 'user_role', id: user.id, before: { roles: before }, after: { roles: await held() },

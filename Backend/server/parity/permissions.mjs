@@ -37,6 +37,7 @@ export const RIGHTS = Object.fromEntries([
   ['GET /users/{username}', ANYONE],
   ['POST /auth/password', ANYONE],
   ['PUT /users/{username}/password', ADMIN],
+  ['PUT /users/{username}', ADMIN], ['PUT /users/{username}/status', ADMIN],
   ['POST /users/login', null],
 ]);
 

@@ -66,7 +66,7 @@ export async function createDatabase() {
 }
 
 // Added for sign-in and extra roles; the previous API has neither.
-const SIGN_IN_TABLES = ['user_session', 'user_role'];
+const SIGN_IN_TABLES = ['user_session', 'user_role', 'user_disabled'];
 
 // Not part of schema3.sql. Built from the Java entity, only for the cases that ask for it.
 const SEMESTER_TABLE = `CREATE TABLE student_semester_registration (
