@@ -8,20 +8,12 @@ import {
   FiMapPin,
   FiActivity,
   FiArrowRight,
-  FiCheckCircle,
-  FiAlertCircle,
-  FiInfo,
 } from "react-icons/fi";
+import { useCurrentCycle } from "../hooks/useCurrentCycle";
 import { studentService } from "../services/api/studentService";
 import { courseService } from "../services/api/courseService";
 import { venueService } from "../services/api/venueService";
 import { StatCard } from "../components/molecules/StatCard";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../components/atoms/Card";
 
 /**
  * Institutional Main Dashboard
@@ -30,8 +22,7 @@ import {
 const DashboardPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [session] = useState("2024/2025");
-  const [semester] = useState("Alpha");
+  const { session, semester } = useCurrentCycle();
 
   // Authentication guard
   useEffect(() => {
@@ -92,19 +83,16 @@ const DashboardPage: React.FC = () => {
       label: "Enrolled Students",
       value: counts.students,
       icon: <FiUsers />,
-      trend: { value: 100, label: "Registry Population" },
     },
     {
       label: "Academic Courses",
       value: counts.courses,
       icon: <FiBookOpen />,
-      trend: { value: 100, label: "Curriculum Assets" },
     },
     {
-      label: "Venue Capacity",
+      label: "Venues",
       value: counts.venues,
       icon: <FiMapPin />,
-      trend: { value: 100, label: "Infrastructure Ready" },
     },
     {
       label: "Registry Status",
@@ -118,39 +106,6 @@ const DashboardPage: React.FC = () => {
           }
         />
       ),
-      trend: {
-        value: counts.statusOk ? 100 : -1,
-        label: counts.statusOk
-          ? "Systems Nominal"
-          : "Backend Connection Refused",
-      },
-    },
-  ];
-
-  const recentActivity = [
-    {
-      type: "success",
-      title: "Timetable Grid Refined",
-      msg: "Conflict resolution engine completed 2,000 cycles for CMP 400 level.",
-      time: "2m ago",
-    },
-    {
-      type: "info",
-      title: "New Venue Assets",
-      msg: "Auditorium Hall 2 added to the infrastructure infrastructure registry.",
-      time: "1h ago",
-    },
-    {
-      type: "warning",
-      title: "Constraint Conflict",
-      msg: "Overlap detected in MTH 101 proctoring schedule. Manual override required.",
-      time: "3h ago",
-    },
-    {
-      type: "success",
-      title: "Staff Enrollment",
-      msg: "15 new academic personnel records committed from the Faculty Ledger.",
-      time: "Yesterday",
     },
   ];
 
@@ -212,7 +167,6 @@ const DashboardPage: React.FC = () => {
                   title={stat.label}
                   value={stat.value}
                   icon={stat.icon}
-                  trend={stat.trend}
                 />
               </Link>
             ) : (
@@ -221,7 +175,6 @@ const DashboardPage: React.FC = () => {
                 title={stat.label}
                 value={stat.value}
                 icon={stat.icon}
-                trend={stat.trend}
               />
             ),
           )}
@@ -229,56 +182,8 @@ const DashboardPage: React.FC = () => {
 
         {/* Main Content Sections */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left: System Status & Activity - Using Atomic Card */}
-          <div className="lg:col-span-8">
-            <Card className="h-full relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-brick/5 rounded-full -mr-16 -mt-16 pointer-events-none" />
-              <CardHeader className="border-b border-brick/5 pb-4 mb-4">
-                <CardTitle className="text-sm font-black uppercase tracking-[0.3em] flex items-center gap-2 text-brick">
-                  <FiActivity /> System Activity Ledger
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {recentActivity.map((act, i) => (
-                  <div key={i} className="flex gap-5 group items-start">
-                    <div
-                      className={`mt-1 w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all ${
-                        act.type === "success"
-                          ? "bg-status-success/5 border-status-success/20 text-status-success"
-                          : act.type === "warning"
-                            ? "bg-status-warning/5 border-status-warning/20 text-status-warning"
-                            : "bg-status-info/5 border-status-info/20 text-status-info"
-                      }`}
-                    >
-                      {act.type === "success" ? (
-                        <FiCheckCircle size={14} />
-                      ) : act.type === "warning" ? (
-                        <FiAlertCircle size={14} />
-                      ) : (
-                        <FiInfo size={14} />
-                      )}
-                    </div>
-                    <div className="flex-1 pb-4 border-b border-brick/5 last:border-0 last:pb-0">
-                      <div className="flex justify-between items-start mb-1">
-                        <h4 className="text-sm font-bold text-institutional-primary">
-                          {act.title}
-                        </h4>
-                        <span className="text-[10px] font-bold text-institutional-muted uppercase">
-                          {act.time}
-                        </span>
-                      </div>
-                      <p className="text-xs text-institutional-secondary leading-relaxed opacity-80">
-                        {act.msg}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </div>
-
           {/* Right: Quick Actions & Navigation */}
-          <div className="lg:col-span-4 space-y-8">
+          <div className="lg:col-span-6 space-y-8">
             <div className="bg-brick p-8 rounded-institutional shadow-xl text-white relative overflow-hidden group hover:shadow-2xl transition-all hover:-translate-y-1">
               <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full -mb-24 -mr-24 group-hover:scale-110 transition-transform duration-700" />
               <div className="relative space-y-6">

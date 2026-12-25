@@ -11,6 +11,7 @@ import {
   FiSettings,
   FiTrello,
 } from "react-icons/fi";
+import { useCurrentCycle } from "../../hooks/useCurrentCycle";
 import { useAuthStore } from "../../services/state/authStore";
 
 interface SidebarProps {
@@ -25,6 +26,7 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { user } = useAuthStore();
   const location = useLocation();
+  const cycle = useCurrentCycle();
 
   // Role Check: Venues accessible by AD(1) and CR(2)
   const canAccessVenues = hasRole(user, "AD", "EO", "CR");
@@ -136,13 +138,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                   <p className="text-[9px] font-bold text-institutional-secondary">
                     Session:{" "}
                     <span className="text-institutional-primary">
-                      2024/2025
+                      {cycle.session}
                     </span>
                   </p>
                   <p className="text-[9px] font-bold text-institutional-secondary">
                     Semester:{" "}
                     <span className="text-institutional-primary text-[8px] uppercase tracking-tighter">
-                      1st (Alpha)
+                      {cycle.semester}
                     </span>
                   </p>
                 </div>
