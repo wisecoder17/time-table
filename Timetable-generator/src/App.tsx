@@ -4,6 +4,7 @@ import { useAuthStore } from "./services/state/authStore";
 import IdleWarning from "./components/common/IdleWarning";
 import StructurePage from "./pages/StructurePage";
 import RegistrationsPage from "./pages/RegistrationsPage";
+import RequestsPage from "./pages/RequestsPage";
 import { hasRole } from "./utils/roles";
 import { NoAccess, NotFound } from "./pages/NoAccessPage";
 import { authService } from "./services/api/authService";
@@ -148,6 +149,21 @@ export default function App() {
               element={
                 <MainLayout>
                   <VenuesPage />
+                </MainLayout>
+              }
+            />
+          }
+        />
+
+        <Route
+          path="/requests"
+          element={
+            <ProtectedRoute
+              element={
+                <MainLayout>
+                  <RoleGate roles={["AD", "EO", "CR", "DR", "ST"]}>
+                    <RequestsPage />
+                  </RoleGate>
                 </MainLayout>
               }
             />

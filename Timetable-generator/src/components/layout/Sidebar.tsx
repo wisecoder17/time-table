@@ -1,5 +1,6 @@
 import { hasRole } from "../../utils/roles";
-import React from "react";
+import { requestService, REQUESTS_CHANGED } from "../../services/api/requestService";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   FiPieChart,
@@ -9,6 +10,7 @@ import {
   FiMapPin,
   FiLayers,
   FiList,
+  FiInbox,
   FiCalendar,
   FiSettings,
   FiTrello,
@@ -30,6 +32,23 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const cycle = useCurrentCycle();
 
+  // How many are waiting, for those who decide. Read on moving between pages and
+  // after a decision, never on a timer: that would keep an idle sign-in alive.
+  const decides = hasRole(user, "AD", "EO");
+  const [waiting, setWaiting] = useState(0);
+  useEffect(() => {
+    if (!decides) return;
+    const count = () => {
+      requestService
+        .getAll()
+        .then((all) => setWaiting(all.filter((r) => r.status === "open").length))
+        .catch(() => {});
+    };
+    count();
+    window.addEventListener(REQUESTS_CHANGED, count);
+    return () => window.removeEventListener(REQUESTS_CHANGED, count);
+  }, [decides, location.pathname]);
+
   // Role Check: Venues accessible by AD(1) and CR(2)
   const canAccessVenues = hasRole(user, "AD", "EO", "CR");
 
@@ -48,6 +67,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       : []),
     ...(hasRole(user, "AD", "EO")
       ? [{ label: "Colleges & Departments", path: "/structure", icon: <FiLayers /> }]
+      : []),
+    ...(hasRole(user, "AD", "EO", "CR", "DR", "ST")
+      ? [{ label: decides && waiting ? `Requests (${waiting})` : "Requests", path: "/requests", icon: <FiInbox /> }]
       : []),
   ];
 

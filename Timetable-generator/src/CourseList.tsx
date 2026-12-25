@@ -1,4 +1,5 @@
 import { useAuthStore } from "./services/state/authStore";
+import SuggestForm from "./components/requests/SuggestForm";
 import { hasRole } from "./utils/roles";
 import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { toast } from "react-toastify";
@@ -26,6 +27,9 @@ export default function CourseList({ onCourseList }: CourseListProps) {
   const user = useAuthStore((state) => state.user);
   const canWrite = hasRole(user, "AD", "EO");
   const canDelete = hasRole(user, "AD", "EO");
+  // Someone who cannot edit can ask for the change instead.
+  const canSuggest = !canWrite && hasRole(user, "CR", "DR", "ST");
+  const [suggesting, setSuggesting] = useState<any>(null);
   const [formData, setFormData] = useState<Partial<Course>>({
     code: "",
     title: "",
@@ -234,7 +238,7 @@ export default function CourseList({ onCourseList }: CourseListProps) {
               <th className="text-center">Units</th>
               <th className="text-center">Cycle</th>
               <th className="text-center">Enrolled</th>
-              {(canWrite || canDelete) && <th className="text-right">Actions</th>}
+              {(canWrite || canDelete || canSuggest) && <th className="text-right">Actions</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-brick/5">
@@ -344,8 +348,18 @@ export default function CourseList({ onCourseList }: CourseListProps) {
                     <td className="text-center font-mono text-[10px] opacity-60">
                       {course.enrollmentCount}
                     </td>
-                    {(canWrite || canDelete) && (
+                    {(canWrite || canDelete || canSuggest) && (
                       <td className="text-right space-x-1">
+                        {canSuggest && (
+                          <button
+                            type="button"
+                            onClick={() => setSuggesting(course)}
+                            aria-label={`Suggest a change to ${course.code}`}
+                            className="px-2 py-1 text-[10px] font-black uppercase tracking-widest text-brick underline"
+                          >
+                            Suggest
+                          </button>
+                        )}
                         {canWrite && (
                           <button
                             onClick={() => handleEditClick(course)}
@@ -401,6 +415,7 @@ export default function CourseList({ onCourseList }: CourseListProps) {
           </div>
         )}
       </div>
+      {suggesting && <SuggestForm kind="course" record={suggesting} onClose={() => setSuggesting(null)} />}
     </div>
   );
 }
