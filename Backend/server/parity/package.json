@@ -9,6 +9,7 @@
     "access": "vitest run --config access.config.mjs"
   },
   "devDependencies": {
+    "@types/node": "24.19.5",
     "mysql2": "3.27.0",
     "vitest": "4.1.12"
   }
