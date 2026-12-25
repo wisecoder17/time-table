@@ -1,5 +1,6 @@
 import { useAuthStore } from "./services/state/authStore";
 import { hasRole } from "./utils/roles";
+import { useDataLock } from "./hooks/useDataLock";
 import React, { useEffect, useState, ChangeEvent } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiTrash2, FiSave, FiXCircle, FiSearch } from "react-icons/fi";
@@ -16,7 +17,9 @@ interface StudentListProps {
  */
 export default function StudentList({ onStudentList }: StudentListProps) {
   const user = useAuthStore((state) => state.user);
-  const canWrite = hasRole(user, "AD", "EO", "CR");
+  const { locked } = useDataLock();
+  // A rep loses editing while the data is locked.
+  const canWrite = hasRole(user, "AD", "EO") || (hasRole(user, "CR") && !locked);
   const canDelete = hasRole(user, "AD", "EO");
   const [students, setStudents] = useState<Student[]>([]);
   const [editId, setEditId] = useState<string | null>(null);

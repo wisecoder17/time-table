@@ -1,5 +1,6 @@
 import { useAuthStore } from "./services/state/authStore";
 import { hasRole } from "./utils/roles";
+import { useDataLock } from "./hooks/useDataLock";
 import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { toast } from "react-toastify";
 import {
@@ -25,7 +26,9 @@ interface StaffListProps {
 export default function StaffList({ onStaffList }: StaffListProps) {
   // Form State
   const user = useAuthStore((state) => state.user);
-  const canWrite = hasRole(user, "AD", "EO", "CR");
+  const { locked } = useDataLock();
+  // A rep loses editing while the data is locked.
+  const canWrite = hasRole(user, "AD", "EO") || (hasRole(user, "CR") && !locked);
   const canDelete = hasRole(user, "AD", "EO");
   const [formData, setFormData] = useState<Partial<Staff>>({
     title: "",
@@ -152,6 +155,11 @@ export default function StaffList({ onStaffList }: StaffListProps) {
 
   return (
     <div className="space-y-12 animate-fadeIn">
+      {locked && !canWrite && hasRole(user, "CR") && (
+        <p role="status" className="text-sm font-bold text-institutional-secondary">
+          The data is locked. Ask the exam officer to make changes.
+        </p>
+      )}
       {/* Registration Surface */}
       {canWrite && (
         <section className="bg-surface p-8 rounded-institutional border border-brick/10 shadow-sm relative overflow-hidden">

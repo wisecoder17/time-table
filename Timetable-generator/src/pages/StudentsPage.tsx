@@ -3,6 +3,7 @@ import StudentForm from "../Studentform";
 import StudentList from "../StudentList";
 import { useAuthStore } from "../services/state/authStore";
 import { hasRole } from "../utils/roles";
+import { useDataLock } from "../hooks/useDataLock";
 
 /**
  * Institutional Student Registry Page
@@ -12,6 +13,8 @@ const StudentsPage: React.FC = () => {
   // Bumped on each enrolment so the ledger below loads again.
   const [enrolled, setEnrolled] = useState(0);
   const user = useAuthStore((state) => state.user);
+  const { locked } = useDataLock();
+  const office = hasRole(user, "AD", "EO");
 
   return (
     <>
@@ -43,7 +46,12 @@ const StudentsPage: React.FC = () => {
       </div>
 
       <div className="space-y-12">
-        {hasRole(user, "AD", "EO", "CR") && (
+        {locked && !office && hasRole(user, "CR") && (
+          <p role="status" className="text-sm font-bold text-institutional-secondary">
+            The data is locked. Ask the exam officer to make changes.
+          </p>
+        )}
+        {(office || (hasRole(user, "CR") && !locked)) && (
           <section>
             <StudentForm onStudentform={() => setEnrolled((n) => n + 1)} />
           </section>
