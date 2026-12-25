@@ -533,19 +533,21 @@ const InstitutionalConstraintsSection: React.FC<
             onChange={(e) => setSnapshotName(e.target.value)}
           />
         </div>
-        <button
-          onClick={() =>
-            setConfirmModal({
-              isOpen: true,
-              action: "saveAll",
-              details: "Archive current constraints?",
-            })
-          }
-          disabled={!loaded || !isDirty || isSaving}
-          className="px-6 py-3 bg-brick text-white rounded font-black text-[10px] uppercase tracking-widest disabled:opacity-30"
-        >
-          Archive Snapshot
-        </button>
+        {onSaveAll && (
+          <button
+            onClick={() =>
+              setConfirmModal({
+                isOpen: true,
+                action: "saveAll",
+                details: "Archive current constraints?",
+              })
+            }
+            disabled={!loaded || !isDirty || isSaving}
+            className="px-6 py-3 bg-brick text-white rounded font-black text-[10px] uppercase tracking-widest disabled:opacity-30"
+          >
+            Archive Snapshot
+          </button>
+        )}
       </div>
 
       {!loaded && (

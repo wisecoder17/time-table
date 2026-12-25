@@ -110,6 +110,15 @@ const Accounts: React.FC = () => {
   };
 
   const toggle = async (account: Account, code: string) => {
+    const adding = !account.extraRoles.includes(code);
+    const own = account.username === me?.username;
+    // These two reach the whole university, so a stray click should not give them.
+    const question = adding && (code === "AD" || code === "EO")
+      ? `Give ${account.username} the ${ROLE_NAMES[code]} role?`
+      : !adding && own && code === "AD"
+        ? "Remove your own Administrator role? You will lose access to this screen."
+        : null;
+    if (question && !window.confirm(question)) return;
     const next = account.extraRoles.includes(code)
       ? account.extraRoles.filter((c) => c !== code)
       : [...account.extraRoles, code];

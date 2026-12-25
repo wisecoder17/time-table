@@ -87,6 +87,8 @@ const OPTIMIZATION_OPTS = [
 const SettingsPage: React.FC = () => {
   const { user } = useAuthStore();
   const isAdmin = hasRole(user, "AD", "EO");
+  // The API takes cycle settings from an exam officer only.
+  const canSave = hasRole(user, "EO");
 
   // Global Context Store & Persistent Orchestration
   const { topology, activeGS, setActiveGs, setConstraintId } =
@@ -534,7 +536,7 @@ const SettingsPage: React.FC = () => {
               exit={{ opacity: 0, x: -10 }}
               className="bg-surface p-6 rounded-institutional border border-brick/10 shadow-sm"
             >
-              {isAdmin && !hasRole(user, "EO") && activeTab !== "health" && (
+              {isAdmin && !canSave && activeTab !== "health" && (
                 <p className="mb-4 text-xs font-bold text-brick">
                   Only an exam officer can save changes here.
                 </p>
@@ -824,12 +826,14 @@ const SettingsPage: React.FC = () => {
                       </p>
                     </div>
                     <div className="flex items-center gap-3 col-span-2 mt-4">
-                      <button
-                        type="submit"
-                        className="px-10 py-3 bg-brick text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg shadow-brick/20 hover:scale-105 transition-all"
-                      >
-                        Commit General Parameters
-                      </button>
+                      {canSave && (
+                        <button
+                          type="submit"
+                          className="px-10 py-3 bg-brick text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg shadow-brick/20 hover:scale-105 transition-all"
+                        >
+                          Commit General Parameters
+                        </button>
+                      )}
                     </div>
                   </form>
                 </div>
@@ -837,7 +841,7 @@ const SettingsPage: React.FC = () => {
 
               {activeTab === "constraint" && isAdmin && (
                 <InstitutionalConstraintsSection
-                  onSaveAll={saveConstraintsToDB}
+                  onSaveAll={canSave ? saveConstraintsToDB : undefined}
                   onLoadHistory={fetchConstraintHistory}
                   availableCourses={courses.map((c) => ({
                     code: c.code,
@@ -910,17 +914,19 @@ const SettingsPage: React.FC = () => {
                       no column for it.
                     </p>
                     <div className="flex items-center gap-3 col-span-2">
-                      <button
-                        type="submit"
-                        disabled={!isExamDirty}
-                        className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg transition-all ${
-                          !isExamDirty
-                            ? "bg-brick/20 cursor-not-allowed"
-                            : "bg-brick shadow-brick/20 hover:scale-105"
-                        }`}
-                      >
-                        Authorize Parameters
-                      </button>
+                      {canSave && (
+                        <button
+                          type="submit"
+                          disabled={!isExamDirty}
+                          className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded shadow-lg transition-all ${
+                            !isExamDirty
+                              ? "bg-brick/20 cursor-not-allowed"
+                              : "bg-brick shadow-brick/20 hover:scale-105"
+                          }`}
+                        >
+                          Authorize Parameters
+                        </button>
+                      )}
                     </div>
                   </form>
                 </div>
@@ -1086,17 +1092,19 @@ const SettingsPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center justify-between mt-6 pt-4 border-t border-brick/5">
-                    <button
-                      onClick={saveOutputSettings}
-                      disabled={!isOutputDirty}
-                      className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded transition-all ${
-                        !isOutputDirty
-                          ? "bg-brick/20 cursor-not-allowed"
-                          : "bg-brick hover:scale-105"
-                      }`}
-                    >
-                      Commit Output Policy
-                    </button>
+                    {canSave && (
+                      <button
+                        onClick={saveOutputSettings}
+                        disabled={!isOutputDirty}
+                        className={`px-10 py-3 text-white text-[10px] font-black uppercase tracking-widest rounded transition-all ${
+                          !isOutputDirty
+                            ? "bg-brick/20 cursor-not-allowed"
+                            : "bg-brick hover:scale-105"
+                        }`}
+                      >
+                        Commit Output Policy
+                      </button>
+                    )}
                   </div>
                 </div>
               )}

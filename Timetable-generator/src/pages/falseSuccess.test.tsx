@@ -23,7 +23,7 @@ jest.mock("framer-motion", () => ({
 jest.setTimeout(30000);
 
 beforeEach(() => {
-  useAuthStore.setState({ user: { username: "a", roleCode: "AD" } } as any);
+  useAuthStore.setState({ user: { username: "a", roleCode: "AD", roles: ["AD", "EO"] } } as any);
   jest.spyOn(apiClient, "get").mockResolvedValue(null);
 });
 afterEach(() => jest.restoreAllMocks());

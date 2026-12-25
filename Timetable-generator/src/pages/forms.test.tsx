@@ -27,7 +27,7 @@ let answers: Record<string, unknown>;
 let post: jest.SpyInstance;
 
 beforeEach(() => {
-  useAuthStore.setState({ user: { username: "a", roleCode: "AD" } } as any);
+  useAuthStore.setState({ user: { username: "a", roleCode: "AD", roles: ["AD", "EO"] } } as any);
   answers = {
     "/college/get": [{ id: 2, name: "College of Science" }],
     "/venue/get": [],

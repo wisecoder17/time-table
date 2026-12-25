@@ -29,8 +29,14 @@ it("offers added roles only, never the account's main role", async () => {
   const put = jest.spyOn(apiClient, "put").mockResolvedValue(null);
   render(<AccountsPage />);
 
+  const confirm = jest.spyOn(window, "confirm").mockReturnValue(false);
+
   const officer = await screen.findByLabelText("rep one: Exam officer");
   expect(screen.queryByLabelText("rep one: College rep")).toBeNull();
+  fireEvent.click(officer);
+  expect(put).not.toHaveBeenCalled();
+
+  confirm.mockReturnValue(true);
   fireEvent.click(officer);
 
   await waitFor(() =>

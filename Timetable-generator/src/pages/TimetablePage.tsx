@@ -29,6 +29,7 @@ const TimetablePage: React.FC = () => {
   const { user } = useAuthStore();
   // Fallback to roleId 1 for Admin if roleCode is missing or mismatched
   const isAdmin = hasRole(user, "AD", "EO");
+  const canGenerate = hasRole(user, "EO");
 
   // Global Context Store
   const {
@@ -459,11 +460,10 @@ const TimetablePage: React.FC = () => {
                 {!Object.values(checklist).every(Boolean) && !isLoading && (
                   <div className="text-center p-4 bg-brick/5 rounded border border-brick/10">
                     <p className="text-xs text-brick font-bold mb-1">
-                      Pre-Flight Use Only
+                      Not ready yet
                     </p>
                     <p className="text-[9px] text-institutional-muted">
-                      Complete all configurations in the Settings module
-                      designed for Admin access.
+                      Every item in the checklist needs a saved value. Choose one with the Triple-Lock Selector, or save it under System Calibration.
                     </p>
                   </div>
                 )}
@@ -472,13 +472,19 @@ const TimetablePage: React.FC = () => {
 
             {/* Submit Button Section */}
             <section className="bg-surface p-6 rounded-institutional border border-brick/5 shadow-sm mt-8">
-              <button
-                onClick={handleTimetableGeneration}
-                disabled={!Object.values(checklist).every(Boolean) || isLoading}
-                className="w-full px-6 py-4 bg-gradient-to-br from-gold to-gold-deep text-brick-deep rounded-institutional text-[11px] font-black uppercase tracking-[0.2em] shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-              >
-                Initiate Timetable Generation
-              </button>
+              {canGenerate ? (
+                <button
+                  onClick={handleTimetableGeneration}
+                  disabled={!Object.values(checklist).every(Boolean) || isLoading}
+                  className="w-full px-6 py-4 bg-gradient-to-br from-gold to-gold-deep text-brick-deep rounded-institutional text-[11px] font-black uppercase tracking-[0.2em] shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                >
+                  Initiate Timetable Generation
+                </button>
+              ) : (
+                <p className="text-center text-xs font-bold text-brick">
+                  Only an exam officer can start generation.
+                </p>
+              )}
               <div className="mt-4 flex justify-between items-center text-[8px] font-black uppercase tracking-[0.2em] text-institutional-muted italic">
                 <span>Bells University Registry Engine v4.0</span>
                 <span className="flex items-center gap-1">
