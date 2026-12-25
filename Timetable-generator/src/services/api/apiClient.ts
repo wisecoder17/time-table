@@ -2,6 +2,20 @@ import { useAuthStore } from "../state/authStore";
 
 const BASE_URL = "http://localhost:8080";
 
+/** When the server last heard from this browser; it signs out a quiet one. */
+export const LAST_REQUEST = "lastRequestAt";
+
+/** What the server said: most refusals are JSON, sign-in ones are plain text. */
+const refusal = async (response: Response): Promise<{ message?: string }> => {
+  const body = await response.text().catch(() => "");
+  if (response.headers.get("content-type")?.startsWith("text/plain")) return { message: body };
+  try {
+    return JSON.parse(body);
+  } catch {
+    return {};
+  }
+};
+
 /**
  * Institutional API Client
  * Automatically handles headers and actor scoping for the backend.
@@ -30,14 +44,15 @@ export const apiClient = {
     if (response.status === 401 && endpoint !== "/users/login" && user) {
       useAuthStore.getState().logout();
     }
+    if (response.status !== 401) localStorage.setItem(LAST_REQUEST, String(Date.now()));
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
+      const errorData = await refusal(response);
       console.error(
         `[API ERROR] ${options.method || "GET"} ${endpoint} -> ${response.status}:`,
         errorData,
       );
-      throw new Error(errorData.message || `API Error: ${response.status}`);
+      throw new Error(errorData.message || "Something went wrong. Please try again.");
     }
 
     // Handle Blob/Raw responses if requested (e.g. for exports)

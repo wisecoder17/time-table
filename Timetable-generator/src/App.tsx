@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./services/state/authStore";
+import IdleWarning from "./components/common/IdleWarning";
 import StructurePage from "./pages/StructurePage";
 import { hasRole } from "./utils/roles";
 import { NoAccess, NotFound } from "./pages/NoAccessPage";
@@ -62,6 +63,7 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IdleWarning />
       <ToastContainer
         position="top-right"
         autoClose={3000}
