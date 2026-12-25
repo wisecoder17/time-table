@@ -176,12 +176,16 @@ export default function StudentList({ onStudentList }: StudentListProps) {
                   <td className="px-3 py-2 text-right space-x-2">
                     <button
                       onClick={() => handleSave(student.id)}
+                      aria-label="Save changes"
+                      title="Save changes"
                       className="p-1.5 text-status-success hover:bg-status-success/10 rounded transition-colors"
                     >
                       <FiSave size={14} />
                     </button>
                     <button
                       onClick={() => setEditId(null)}
+                      aria-label="Cancel editing"
+                      title="Cancel editing"
                       className="p-1.5 text-institutional-muted hover:bg-page rounded transition-colors"
                     >
                       <FiXCircle size={14} />
@@ -213,7 +217,9 @@ export default function StudentList({ onStudentList }: StudentListProps) {
                       {canWrite && (
                         <button
                           onClick={() => handleEditClick(student)}
-                          className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                          aria-label={`Edit ${student.fullName}`}
+                          title={`Edit ${student.fullName}`}
+                          className="p-2 text-brick hover:bg-brick/10 rounded-full transition-all duration-300"
                         >
                           <FiEdit2 size={14} />
                         </button>
@@ -221,7 +227,9 @@ export default function StudentList({ onStudentList }: StudentListProps) {
                       {canDelete && (
                         <button
                           onClick={() => handleDelete(student.id)}
-                          className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                          aria-label={`Delete ${student.fullName}`}
+                          title={`Delete ${student.fullName}`}
+                          className="p-2 text-status-error hover:bg-status-error/10 rounded-full transition-all duration-300"
                         >
                           <FiTrash2 size={14} />
                         </button>

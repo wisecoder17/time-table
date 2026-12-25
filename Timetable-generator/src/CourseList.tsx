@@ -308,12 +308,16 @@ export default function CourseList({ onCourseList }: CourseListProps) {
                     <td className="px-4 py-2 text-right space-x-2">
                       <button
                         onClick={() => handleSave(course.id)}
+                        aria-label="Save changes"
+                        title="Save changes"
                         className="p-1.5 text-status-success hover:bg-status-success/10 rounded transition-colors"
                       >
                         <FiSave size={14} />
                       </button>
                       <button
                         onClick={() => setEditId(null)}
+                        aria-label="Cancel editing"
+                        title="Cancel editing"
                         className="p-1.5 text-institutional-muted hover:bg-page rounded transition-colors"
                       >
                         <FiXCircle size={14} />
@@ -345,7 +349,9 @@ export default function CourseList({ onCourseList }: CourseListProps) {
                         {canWrite && (
                           <button
                             onClick={() => handleEditClick(course)}
-                            className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                            aria-label={`Edit ${course.code}`}
+                            title={`Edit ${course.code}`}
+                            className="p-2 text-brick hover:bg-brick/10 rounded-full transition-all duration-300"
                           >
                             <FiEdit2 size={14} />
                           </button>
@@ -353,7 +359,9 @@ export default function CourseList({ onCourseList }: CourseListProps) {
                         {canDelete && (
                           <button
                             onClick={() => handleDelete(course.id)}
-                            className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                            aria-label={`Delete ${course.code}`}
+                            title={`Delete ${course.code}`}
+                            className="p-2 text-status-error hover:bg-status-error/10 rounded-full transition-all duration-300"
                           >
                             <FiTrash2 size={14} />
                           </button>
