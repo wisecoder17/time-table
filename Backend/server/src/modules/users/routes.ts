@@ -7,6 +7,7 @@ import { audit } from '../../db/audit.js';
 import { utcNow } from '../../db/write.js';
 import { linkedId, missing, object, text, unreadable } from '../../plugins/body.js';
 import { ApiError, denied } from '../../plugins/errors.js';
+import { collegeOfDepartment } from '../../plugins/access.js';
 import { allow } from '../../plugins/permissions.js';
 import { check } from '../../plugins/rules.js';
 
@@ -32,6 +33,28 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     departmentId: user.department_id,
     staffId: user.staff_id,
     email: user.email,
+  });
+
+  /** A rep's reach comes from the college or department, so the account must carry one that fits. */
+  const requireAssignment = async (codes: string[], collegeId: number | null, departmentId: number | null) => {
+    if (codes.includes('CR') && collegeId === null) {
+      throw new ApiError(400, 'INVALID_ARGUMENT', 'A college representative needs a college.');
+    }
+    if (!codes.includes('DR')) return;
+    if (departmentId === null || collegeId === null || (await collegeOfDepartment(db, departmentId)) !== collegeId) {
+      throw new ApiError(400, 'INVALID_ARGUMENT', 'A department representative needs a department in their college.');
+    }
+  };
+
+  // Every account with the roles added to it, and the roles there are to give.
+  app.get('/auth/accounts', allow('users.manage'), async () => {
+    const roles = await db.selectFrom('role').select(['id', 'code', 'name']).orderBy('id').execute();
+    const added = await db.selectFrom('user_role').innerJoin('role', 'role.id', 'user_role.role_id')
+      .select(['user_role.user_id', 'role.code']).orderBy('role.id').execute();
+    const accounts = (await users().orderBy('users.username').execute()).map((user) => ({
+      ...dto(user), extraRoles: added.filter((row) => row.user_id === user.id).map((row) => row.code),
+    }));
+    return { roles, accounts };
   });
 
   app.get('/users/all', allow('users.read'), async (request) => {
@@ -68,6 +91,8 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     const { actor } = request;
     if (username === null || password === null || roleId === null) throw missing();
     check('account', { username, password });
+    const role = await db.selectFrom('role').select('code').where('id', '=', roleId).executeTakeFirst();
+    await requireAssignment(role ? [role.code] : [], collegeId, departmentId);
 
     // Existing accounts use the "$2a$" form of the hash, so new ones match.
     const hashed = (await bcrypt.hash(password, 10)).replace(/^\$2b\$/, '$2a$');
@@ -148,6 +173,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
       return role;
     });
     const extra = wanted.filter((role) => role.id !== user.role_id);
+    await requireAssignment(extra.map((role) => role.code), user.college_id, user.department_id);
 
     await db.transaction().execute(async (trx) => {
       const held = async () =>

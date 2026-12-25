@@ -3,7 +3,7 @@
 // Date and time columns arrive as strings (dateStrings).
 
 export interface Database {
-  role: { id: number; code: string };
+  role: { id: number; code: string; name: string };
   user_session: { token_hash: string; user_id: number; expires_at: string };
   user_role: { user_id: number; role_id: number };
   users: {

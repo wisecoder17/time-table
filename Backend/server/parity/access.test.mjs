@@ -190,6 +190,33 @@ describe('sessions', () => {
     expect(list.filter((user) => user.collegeId !== 1)).toEqual([]);
   });
 
+  it('lists accounts and their added roles for an administrator only', async () => {
+    await fresh('base', 'admin', 'officer', 'rep', 'deptRep', 'lecturer');
+    for (const name of ['officer', 'rep', 'deptRep', 'lecturer']) {
+      expect((await request('GET', '/auth/accounts', { as: name })).status, name).toBe(403);
+    }
+    expect((await request('GET', '/auth/accounts')).status).toBe(401);
+    const answer = await request('GET', '/auth/accounts', { as: 'admin' });
+    expect(answer.status).toBe(200);
+    const { roles, accounts } = JSON.parse(answer.text);
+    expect(roles.map((role) => role.code)).toEqual(expect.arrayContaining(['AD', 'EO', 'CR', 'DR', 'ST']));
+    expect(accounts.find((a) => a.username === 'repOfficer').extraRoles).toEqual(['EO']);
+    expect(answer.text).not.toMatch(/password|\$2[aby]\$/);
+  });
+
+  it('will not make a rep without the college or department to act for', async () => {
+    await fresh('base', 'admin');
+    const create = (extra) => request('POST', '/users/register', {
+      as: 'admin', body: { username: 'new_rep', password: PASSWORD, ...extra },
+    });
+    expect((await create({ role: { id: 2 } })).status).toBe(400);
+    expect((await create({ role: { id: 3 }, college: { id: 1 } })).status).toBe(400);
+    expect((await create({ role: { id: 3 }, college: { id: 2 }, department: { id: 1 } })).status).toBe(400);
+    const grant = await request('PUT', '/users/officer/roles', { as: 'admin', body: { roles: ['CR'] } });
+    expect(grant.status, grant.text).toBe(400);
+    expect((await create({ role: { id: 2 }, college: { id: 1 } })).status).toBe(200);
+  });
+
   it('slows down password guessing', async () => {
     await load('base');
     const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });
