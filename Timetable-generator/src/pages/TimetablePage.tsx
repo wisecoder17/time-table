@@ -243,13 +243,14 @@ const TimetablePage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Box 1: General Settings */}
               <div className="space-y-4">
-                <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
+                <label htmlFor="run-academic-engine-context" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
                   <span className="w-5 h-5 bg-gold/20 text-gold-deep rounded-full flex items-center justify-center text-[8px]">
                     1
                   </span>
                   Academic Engine Context
                 </label>
                 <select
+                  id="run-academic-engine-context"
                   className="w-full bg-surface border border-brick/10 p-4 rounded-institutional font-bold text-sm focus:border-gold outline-none transition-all"
                   value={activeGS?.id || ""}
                   onChange={(e) => {
@@ -273,13 +274,14 @@ const TimetablePage: React.FC = () => {
 
               {/* Box 2: Constraints */}
               <div className="space-y-4">
-                <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
+                <label htmlFor="run-constraint-logic-ledger" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
                   <span className="w-5 h-5 bg-gold/20 text-gold-deep rounded-full flex items-center justify-center text-[8px]">
                     2
                   </span>
                   Constraint Logic Ledger
                 </label>
                 <select
+                  id="run-constraint-logic-ledger"
                   className="w-full bg-surface border border-brick/10 p-4 rounded-institutional font-bold text-sm focus:border-gold outline-none transition-all"
                   value={selectedConstraintId || ""}
                   onChange={(e) =>
@@ -302,13 +304,14 @@ const TimetablePage: React.FC = () => {
 
               {/* Box 3: Temporal Exclusions */}
               <div className="space-y-4">
-                <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
+                <label htmlFor="run-exclusion-matrix-snapshot" className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-institutional-primary">
                   <span className="w-5 h-5 bg-gold/20 text-gold-deep rounded-full flex items-center justify-center text-[8px]">
                     3
                   </span>
                   Exclusion Matrix Snapshot
                 </label>
                 <select
+                  id="run-exclusion-matrix-snapshot"
                   className="w-full bg-surface border border-brick/10 p-4 rounded-institutional font-bold text-sm focus:border-gold outline-none transition-all"
                   value={selectedExclusionId || ""}
                   onChange={(e) =>

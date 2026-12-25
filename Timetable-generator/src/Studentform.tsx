@@ -105,10 +105,11 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="input-group">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-matriculation-number" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               Matriculation Number
             </label>
             <input
+              id="student-matriculation-number"
               type="text"
               className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all"
               value={formData.matricNo}
@@ -121,10 +122,11 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
           </div>
 
           <div className="input-group lg:col-span-2">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-full-name-surname-firstname-middle" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               Full Name (Surname, Firstname Middle)
             </label>
             <input
+              id="student-full-name-surname-firstname-middle"
               type="text"
               className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all"
               value={formData.fullName}
@@ -137,11 +139,12 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
           </div>
 
           <div className="input-group">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-college-centre" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               College/Centre
             </label>
             <div className="relative">
               <select
+                id="student-college-centre"
                 className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all appearance-none"
                 value={formData.collegeId || ""}
                 onChange={(e) =>
@@ -168,10 +171,11 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
           </div>
 
           <div className="input-group">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-academic-level" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               Academic Level
             </label>
             <select
+              id="student-academic-level"
               className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all appearance-none"
               value={formData.level}
               onChange={(e) =>
@@ -188,11 +192,12 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
           </div>
 
           <div className="input-group">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-departmental-identifier" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               Departmental Identifier
             </label>
             <div className="relative">
               <select
+                id="student-departmental-identifier"
                 className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all appearance-none"
                 value={formData.departmentId || ""}
                 onChange={(e) => handleDeptChange(parseInt(e.target.value))}
@@ -212,11 +217,12 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
           </div>
 
           <div className="input-group lg:col-span-2">
-            <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+            <label htmlFor="student-academic-programme" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
               Academic Programme
             </label>
             <div className="relative">
               <select
+                id="student-academic-programme"
                 className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all appearance-none"
                 value={formData.programme || ""}
                 onChange={(e) =>

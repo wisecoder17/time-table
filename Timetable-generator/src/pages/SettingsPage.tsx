@@ -567,11 +567,12 @@ const SettingsPage: React.FC = () => {
                   >
                     <div className="input-group col-span-1 md:col-span-2">
                       <div className="flex items-center justify-between mb-2">
-                        <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted">
+                        <label htmlFor="settings-configuration-title-description" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted">
                           Configuration Title / Description
                         </label>
                       </div>
                       <input
+                        id="settings-configuration-title-description"
                         type="text"
                         disabled={!isFunctionalDirty}
                         className={`w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm outline-none transition-all ${
@@ -590,10 +591,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-academic-session" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Academic Session
                       </label>
                       <input
+                        id="settings-academic-session"
                         type="text"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.session}
@@ -607,10 +609,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-semester-cycle" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Semester Cycle
                       </label>
                       <select
+                        id="settings-semester-cycle"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.semester}
                         onChange={(e) =>
@@ -625,10 +628,11 @@ const SettingsPage: React.FC = () => {
                       </select>
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-days-per-week" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Days Per Week
                       </label>
                       <input
+                        id="settings-days-per-week"
                         type="number"
                         min="1"
                         max="7"
@@ -643,10 +647,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-periods-per-day" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Periods Per Day
                       </label>
                       <input
+                        id="settings-periods-per-day"
                         type="number"
                         min="1"
                         max="5"
@@ -661,10 +666,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-start-date" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Start Date
                       </label>
                       <input
+                        id="settings-start-date"
                         type="date"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.startDate}
@@ -677,10 +683,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-end-date" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         End Date
                       </label>
                       <input
+                        id="settings-end-date"
                         type="date"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.endDate}
@@ -694,10 +701,11 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-examination-category" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Examination Category
                       </label>
                       <select
+                        id="settings-examination-category"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.examCategory}
                         onChange={(e) =>
@@ -715,10 +723,11 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-campus-type" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Campus Type
                       </label>
                       <select
+                        id="settings-campus-type"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={generalSettings.campusType}
                         onChange={(e) =>
@@ -734,10 +743,10 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div className="input-group col-span-1 md:col-span-2">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-4">
+                      <p id="settings-exam-level" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-4">
                         Examination Level (Filtered)
-                      </label>
-                      <div className="flex flex-wrap gap-4 bg-brick/5 p-4 rounded-institutional border border-brick/10">
+                      </p>
+                      <div role="group" aria-labelledby="settings-exam-level" className="flex flex-wrap gap-4 bg-brick/5 p-4 rounded-institutional border border-brick/10">
                         {["100", "200", "300", "400", "500"].map((level) => (
                           <label
                             key={level}
@@ -814,9 +823,9 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <p className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Computed Duration (Weeks)
-                      </label>
+                      </p>
                       <div className="w-full bg-brick/5 border border-brick/10 px-4 py-3 rounded font-black text-sm text-brick flex items-center gap-2">
                         <FiActivity className="animate-pulse" />
                         {generalSettings.examWeeks || 0} Week(s) Active
@@ -877,10 +886,11 @@ const SettingsPage: React.FC = () => {
                     className="grid grid-cols-1 md:grid-cols-2 gap-8"
                   >
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-schedule-policy-architecture" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Schedule Policy Architecture
                       </label>
                       <input
+                        id="settings-schedule-policy-architecture"
                         type="text"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={examPolicy}
@@ -888,10 +898,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-max-capacity-tier" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Max Capacity Tier
                       </label>
                       <input
+                        id="settings-max-capacity-tier"
                         type="number"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={maxExamL}
@@ -899,10 +910,11 @@ const SettingsPage: React.FC = () => {
                       />
                     </div>
                     <div className="input-group">
-                      <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                      <label htmlFor="settings-minimum-exam-limit" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                         Minimum Exam Limit
                       </label>
                       <input
+                        id="settings-minimum-exam-limit"
                         type="number"
                         className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                         value={minExamL}
@@ -945,10 +957,11 @@ const SettingsPage: React.FC = () => {
                     {/* Numeric Inputs */}
                     <div className="space-y-4">
                       <div className="input-group">
-                        <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                        <label htmlFor="settings-student-invigilator-ratio" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                           Student/Invigilator Ratio
                         </label>
                         <input
+                          id="settings-student-invigilator-ratio"
                           type="number"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                           value={outputSettings.invigilatorRatio}
@@ -961,10 +974,11 @@ const SettingsPage: React.FC = () => {
                         />
                       </div>
                       <div className="input-group">
-                        <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                        <label htmlFor="settings-invigilator-in-special-venue" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                           Invigilator in Special Venue
                         </label>
                         <input
+                          id="settings-invigilator-in-special-venue"
                           type="number"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                           value={outputSettings.invigilatorSpecialRatio}
@@ -978,10 +992,11 @@ const SettingsPage: React.FC = () => {
                         />
                       </div>
                       <div className="input-group">
-                        <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                        <label htmlFor="settings-venue-selection-policy" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                           Venue Selection Policy
                         </label>
                         <select
+                          id="settings-venue-selection-policy"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                           value={outputSettings.venueAlg}
                           onChange={(e) =>
@@ -997,10 +1012,11 @@ const SettingsPage: React.FC = () => {
                         </select>
                       </div>
                       <div className="input-group">
-                        <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
+                        <label htmlFor="settings-venue-selection-order" className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted mb-2">
                           Venue Selection Order
                         </label>
                         <select
+                          id="settings-venue-selection-order"
                           className="w-full bg-page border border-brick/10 px-4 py-3 rounded font-bold text-sm"
                           value={outputSettings.venueAlgOrder}
                           onChange={(e) =>

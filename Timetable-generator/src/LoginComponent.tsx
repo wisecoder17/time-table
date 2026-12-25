@@ -467,25 +467,9 @@ function AuthCard({
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-2">
-          <label className="flex items-center gap-2 cursor-pointer group select-none">
-            <input
-              type="checkbox"
-              className="w-4 h-4 rounded border-brick/20 text-brick focus:ring-brick/20 cursor-pointer bg-page"
-              aria-label="Remember me"
-              disabled={isLoading}
-            />
-            <span className="text-sm text-institutional-secondary group-hover:text-institutional-primary transition-colors font-medium">
-              Remember me
-            </span>
-          </label>
-          <a
-            href="#forgot"
-            className="text-sm font-bold text-gold-deep hover:underline underline-offset-4"
-          >
-            Forgot password?
-          </a>
-        </div>
+        <p className="pt-2 text-sm text-institutional-secondary">
+          Forgot your password? Ask an administrator to reset it.
+        </p>
 
         <Button
           variant="brand"
