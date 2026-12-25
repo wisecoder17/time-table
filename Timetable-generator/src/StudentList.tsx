@@ -1,3 +1,5 @@
+import { useAuthStore } from "./services/state/authStore";
+import { hasRole } from "./utils/roles";
 import React, { useEffect, useState, ChangeEvent } from "react";
 import { toast } from "react-toastify";
 import { FiEdit2, FiTrash2, FiSave, FiXCircle, FiSearch } from "react-icons/fi";
@@ -13,6 +15,9 @@ interface StudentListProps {
  * Features: High-density data grid, deterministic state management, and unified branding.
  */
 export default function StudentList({ onStudentList }: StudentListProps) {
+  const user = useAuthStore((state) => state.user);
+  const canWrite = hasRole(user, "AD", "EO", "CR");
+  const canDelete = hasRole(user, "AD", "EO");
   const [students, setStudents] = useState<Student[]>([]);
   const [editId, setEditId] = useState<string | null>(null);
   const [editData, setEditData] = useState<Partial<Student>>({});
@@ -204,18 +209,22 @@ export default function StudentList({ onStudentList }: StudentListProps) {
                     {student.programme}
                   </td>
                   <td className="text-right space-x-1">
-                    <button
-                      onClick={() => handleEditClick(student)}
-                      className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
-                    >
-                      <FiEdit2 size={14} />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(student.id)}
-                      className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
-                    >
-                      <FiTrash2 size={14} />
-                    </button>
+                    {canWrite && (
+                      <button
+                        onClick={() => handleEditClick(student)}
+                        className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                      >
+                        <FiEdit2 size={14} />
+                      </button>
+                    )}
+                    {canDelete && (
+                      <button
+                        onClick={() => handleDelete(student.id)}
+                        className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                      >
+                        <FiTrash2 size={14} />
+                      </button>
+                    )}
                   </td>
                 </>
               )}

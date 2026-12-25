@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import StudentForm from "../Studentform";
 import StudentList from "../StudentList";
+import { useAuthStore } from "../services/state/authStore";
+import { hasRole } from "../utils/roles";
 
 /**
  * Institutional Student Registry Page
@@ -9,6 +11,7 @@ import StudentList from "../StudentList";
 const StudentsPage: React.FC = () => {
   // Bumped on each enrolment so the ledger below loads again.
   const [enrolled, setEnrolled] = useState(0);
+  const user = useAuthStore((state) => state.user);
 
   return (
     <>
@@ -40,9 +43,11 @@ const StudentsPage: React.FC = () => {
       </div>
 
       <div className="space-y-12">
-        <section>
-          <StudentForm onStudentform={() => setEnrolled((n) => n + 1)} />
-        </section>
+        {hasRole(user, "AD", "EO", "CR") && (
+          <section>
+            <StudentForm onStudentform={() => setEnrolled((n) => n + 1)} />
+          </section>
+        )}
 
         <section>
           <div className="flex items-center gap-2 mb-6">

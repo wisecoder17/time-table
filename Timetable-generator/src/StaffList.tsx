@@ -1,3 +1,5 @@
+import { useAuthStore } from "./services/state/authStore";
+import { hasRole } from "./utils/roles";
 import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { toast } from "react-toastify";
 import {
@@ -22,6 +24,9 @@ interface StaffListProps {
  */
 export default function StaffList({ onStaffList }: StaffListProps) {
   // Form State
+  const user = useAuthStore((state) => state.user);
+  const canWrite = hasRole(user, "AD", "EO", "CR");
+  const canDelete = hasRole(user, "AD", "EO");
   const [formData, setFormData] = useState<Partial<Staff>>({
     title: "",
     surname: "",
@@ -148,58 +153,60 @@ export default function StaffList({ onStaffList }: StaffListProps) {
   return (
     <div className="space-y-12 animate-fadeIn">
       {/* Registration Surface */}
-      <section className="bg-surface p-8 rounded-institutional border border-brick/10 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-2 h-full bg-brick" />
-        <div className="flex items-center gap-3 mb-8 border-b border-brick/5 pb-4">
-          <FiUserPlus className="text-brick text-xl" />
-          <h2 className="text-lg font-black text-institutional-primary tracking-tight">
-            Personnel Enrollment Interface
-          </h2>
-        </div>
+      {canWrite && (
+        <section className="bg-surface p-8 rounded-institutional border border-brick/10 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-2 h-full bg-brick" />
+          <div className="flex items-center gap-3 mb-8 border-b border-brick/5 pb-4">
+            <FiUserPlus className="text-brick text-xl" />
+            <h2 className="text-lg font-black text-institutional-primary tracking-tight">
+              Personnel Enrollment Interface
+            </h2>
+          </div>
 
-        <form onSubmit={submitStaff} className="space-y-6">
-          <div className="form-grid-institutional">
-            <CollegeSelect
-              value={formData.collegeId}
-              onChange={(collegeId) =>
-                setFormData((prev) => ({ ...prev, collegeId }))
-              }
-            />
-            {[
-              { label: "Title", name: "title", placeholder: "e.g. Dr.(Mrs)" },
-              { label: "Surname", name: "surname" },
-              { label: "First Name", name: "firstname" },
-              { label: "Middle Name", name: "middlename" },
-              { label: "Staff ID", name: "staffId" },
-            ].map((field) => (
-              <div key={field.name} className="space-y-2">
-                <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted">
-                  {field.label}
-                </label>
-                <input
-                  type="text"
-                  name={field.name}
-                  className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all"
-                  value={(formData as any)[field.name]}
-                  onChange={handleFormChange}
-                />
-              </div>
-            ))}
-          </div>
-          <p className="text-[10px] text-institutional-muted italic">
-            Specialisation and research area cannot be stored yet: the database
-            has no columns for them.
-          </p>
-          <div className="pt-4 border-t border-brick/5">
-            <button
-              type="submit"
-              className="px-12 py-3.5 bg-brick text-white rounded-institutional text-[10px] font-black uppercase tracking-widest shadow-lg shadow-brick/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
-            >
-              Commit Entry to Faculty Ledger
-            </button>
-          </div>
-        </form>
-      </section>
+          <form onSubmit={submitStaff} className="space-y-6">
+            <div className="form-grid-institutional">
+              <CollegeSelect
+                value={formData.collegeId}
+                onChange={(collegeId) =>
+                  setFormData((prev) => ({ ...prev, collegeId }))
+                }
+              />
+              {[
+                { label: "Title", name: "title", placeholder: "e.g. Dr.(Mrs)" },
+                { label: "Surname", name: "surname" },
+                { label: "First Name", name: "firstname" },
+                { label: "Middle Name", name: "middlename" },
+                { label: "Staff ID", name: "staffId" },
+              ].map((field) => (
+                <div key={field.name} className="space-y-2">
+                  <label className="block text-[10px] font-black uppercase tracking-widest text-institutional-muted">
+                    {field.label}
+                  </label>
+                  <input
+                    type="text"
+                    name={field.name}
+                    className="w-full px-4 py-2.5 bg-page border border-brick/10 rounded-institutional text-sm font-bold text-institutional-primary focus:outline-none focus:ring-2 focus:ring-brick/20 focus:border-brick transition-all"
+                    value={(formData as any)[field.name]}
+                    onChange={handleFormChange}
+                  />
+                </div>
+              ))}
+            </div>
+            <p className="text-[10px] text-institutional-muted italic">
+              Specialisation and research area cannot be stored yet: the database
+              has no columns for them.
+            </p>
+            <div className="pt-4 border-t border-brick/5">
+              <button
+                type="submit"
+                className="px-12 py-3.5 bg-brick text-white rounded-institutional text-[10px] font-black uppercase tracking-widest shadow-lg shadow-brick/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              >
+                Commit Entry to Faculty Ledger
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
 
       {/* Registry Surface */}
       <section className="space-y-6">
@@ -349,18 +356,22 @@ export default function StaffList({ onStaffList }: StaffListProps) {
                         </span>
                       </td>
                       <td className="text-right space-x-1">
-                        <button
-                          onClick={() => handleEditClick(staff)}
-                          className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
-                        >
-                          <FiEdit2 size={14} />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(staff.id)}
-                          className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
-                        >
-                          <FiTrash2 size={14} />
-                        </button>
+                        {canWrite && (
+                          <button
+                            onClick={() => handleEditClick(staff)}
+                            className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                          >
+                            <FiEdit2 size={14} />
+                          </button>
+                        )}
+                        {canDelete && (
+                          <button
+                            onClick={() => handleDelete(staff.id)}
+                            className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                          >
+                            <FiTrash2 size={14} />
+                          </button>
+                        )}
                       </td>
                     </>
                   )}

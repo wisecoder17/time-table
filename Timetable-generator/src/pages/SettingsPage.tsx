@@ -534,6 +534,12 @@ const SettingsPage: React.FC = () => {
               exit={{ opacity: 0, x: -10 }}
               className="bg-surface p-6 rounded-institutional border border-brick/10 shadow-sm"
             >
+              {isAdmin && !hasRole(user, "EO") && activeTab !== "health" && (
+                <p className="mb-4 text-xs font-bold text-brick">
+                  Only an exam officer can save changes here.
+                </p>
+              )}
+
               {activeTab === "general" && isAdmin && (
                 <div className="space-y-6">
                   <div className="flex items-center gap-3 border-b border-brick/5 pb-3">
