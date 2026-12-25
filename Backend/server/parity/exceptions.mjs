@@ -52,7 +52,7 @@ const FAULTS = [
   [/already exists|^BUSINESS-RULE/, (text) => [409, ['CONFLICT', text]]],
   [/Duplicate entry/, () => [409, ['CONFLICT', 'A record with that value already exists.']]],
   [/add or update a child row/, () => [400, ['BAD_REQUEST', 'A referenced record does not exist.']]],
-  [/delete or update a parent row/, () => [409, ['CONFLICT', 'This college cannot be deleted: it still has students.']]],
+  [/delete or update a parent row/, () => [409, ['CONFLICT', 'This college cannot be deleted: it still has staff and students.']]],
   [/Data truncation/, () => [400, ['BAD_REQUEST', 'A value is too long or out of range.']]],
   [/^not-null property|must be manually assigned/, () => missing],
   [/./, () => [500, PLAIN[500]]],
@@ -144,17 +144,6 @@ export const EXCEPTIONS = [
     id: 'A1 to A4',
     match: (_c, value) => value.responses.some((response) => debugText(response) !== null),
     expect: (value) => ({ ...value, responses: value.responses.map(safeError) }),
-  },
-  {
-    // College 1 also has accounts, so the reply names both.
-    id: 'A4 both',
-    match: (c) => /^DELETE \/(centre|college)\/delete\/\{id\} \| college with everything$/.test(c.name),
-    expect: (value) => ({
-      ...value,
-      responses: value.responses.map((r) => ({
-        ...r, body: { ...r.body, message: 'This college cannot be deleted: it still has students and user accounts.' },
-      })),
-    }),
   },
   {
     id: 'A2 and A3 activate',

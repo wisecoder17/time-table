@@ -71,9 +71,10 @@ export function departmentRoutes(app: FastifyInstance, db: Db) {
     await requireScope(db, context.actor, null, current.centreId);
     await db.transaction().execute(async (trx) => {
       const before = await trx.selectFrom('department').selectAll().where('ID', '=', id).executeTakeFirst();
+      const programs = await trx.selectFrom('program').selectAll().where('DeptID', '=', id).execute();
       await trx.deleteFrom('program').where('DeptID', '=', id).execute();
       await trx.deleteFrom('department').where('ID', '=', id).execute();
-      await audit(trx, request, context.actor, { action: 'delete', type: 'department', id, before });
+      await audit(trx, request, context.actor, { action: 'delete', type: 'department', id, before: { ...before, programs } });
     });
     return 'Department deleted successfully';
   });

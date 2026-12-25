@@ -62,7 +62,7 @@ export function registerErrors(app: FastifyInstance, db: Db) {
       // Best effort: the refusal must reach the caller even if it cannot be logged.
       try {
         await audit(db, request, await getActor(db, request), {
-          action: 'request', type: `${request.method} ${route}`, id: (request.params as { id?: string })?.id,
+          action: 'request', type: `${request.method} ${route}`, id: (request.params as { id?: string })?.id ?? (request.params as { '*'?: string })?.['*'],
           outcome: status === 403 ? 'denied' : 'failed', reason: message,
         });
       } catch (failure) {

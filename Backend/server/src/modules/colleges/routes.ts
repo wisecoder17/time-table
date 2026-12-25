@@ -62,26 +62,31 @@ export function collegeRoutes(app: FastifyInstance, db: Db) {
   }
 }
 
-/** Takes the college's departments, programmes, venues and staff with it; anything else still in use blocks. */
+/** Takes the college's departments, programmes and venues with it. Staff and students block. */
 async function removeCollege(db: Db, context: Parameters<typeof insertRow>[1], id: number) {
   await db.transaction().execute(async (trx) => {
-    const departments = (
-      await trx.selectFrom('department').select('ID').where('CollegeID', '=', id).execute()
-    ).map((row) => row.ID);
-    const before = await trx.selectFrom('centre').selectAll().where('id', '=', id).executeTakeFirst();
-    const users = await trx.selectFrom('users').select('id').where('college_id', '=', id).limit(1).execute();
-    const students = await trx.selectFrom('student').select('matricNo').where('cenID', '=', id).limit(1).execute();
-    const uses = [...(students.length ? ['students'] : []), ...(users.length ? ['user accounts'] : [])];
-    if (students.length) {
+    const has = async (table: 'staffmc' | 'student', column: 'CollegeID' | 'cenID') =>
+      Boolean(await trx.selectFrom(table as any).select(column as any).where(column as any, '=', id).limit(1).executeTakeFirst());
+    const uses = [
+      ...((await has('staffmc', 'CollegeID')) ? ['staff'] : []),
+      ...((await has('student', 'cenID')) ? ['students'] : []),
+    ];
+    if (uses.length) {
       throw new ApiError(409, 'CONFLICT', `This college cannot be deleted: it still has ${uses.join(' and ')}.`);
     }
-    if (departments.length) {
-      await trx.deleteFrom('program').where('DeptID', 'in', departments).execute();
-      await trx.deleteFrom('department').where('ID', 'in', departments).execute();
+    const college = await trx.selectFrom('centre').selectAll().where('id', '=', id).executeTakeFirst();
+    const departments = await trx.selectFrom('department').selectAll().where('CollegeID', '=', id).execute();
+    const ids = departments.map((row) => row.ID);
+    const programs = ids.length ? await trx.selectFrom('program').selectAll().where('DeptID', 'in', ids).execute() : [];
+    const venues = await trx.selectFrom('venue').selectAll().where('cenID', '=', id).execute();
+    if (ids.length) {
+      await trx.deleteFrom('program').where('DeptID', 'in', ids).execute();
+      await trx.deleteFrom('department').where('ID', 'in', ids).execute();
     }
     await trx.deleteFrom('venue').where('cenID', '=', id).execute();
-    await trx.deleteFrom('staffmc').where('CollegeID', '=', id).execute();
     await trx.deleteFrom('centre').where('id', '=', id).execute();
-    await audit(trx, context.request, context.actor, { action: 'delete', type: 'centre', id, before });
+    await audit(trx, context.request, context.actor, {
+      action: 'delete', type: 'centre', id, before: { ...college, departments, programs, venues },
+    });
   });
 }
