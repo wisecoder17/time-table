@@ -98,7 +98,8 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
       throw new ApiError(400, 'BAD_REQUEST', 'The request could not be read.');
     }
     const { username, password } = input as { username?: unknown; password?: unknown };
-    const attempt = `${request.ip}|${String(username).toLowerCase()}`;
+    // The database matches names whatever their case or trailing spaces, so count them as one.
+    const attempt = `${request.ip}|${String(username).trim().toLowerCase()}`;
     throttle.check(attempt);
     const user = typeof username === 'string'
       ? await users().where('users.username', '=', username).executeTakeFirst()
