@@ -65,10 +65,11 @@ jobs:
           cache-dependency-path: |
             Backend/server/package-lock.json
             Backend/server/parity/package-lock.json
-      - name: Install
-        run: |
-          npm ci --prefix Backend/server
-          npm ci --prefix Backend/server/parity
+      # One folder at a time: `--prefix` makes npm reject the nested lock file.
+      - run: npm ci
+        working-directory: Backend/server
+      - run: npm ci
+        working-directory: Backend/server/parity
       - name: Start the database
         run: |
           docker run -d --name db -p 127.0.0.1:3307:3306 \
