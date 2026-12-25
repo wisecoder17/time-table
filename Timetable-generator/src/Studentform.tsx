@@ -28,7 +28,6 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [programs, setPrograms] = useState<Programme[]>([]);
   const [colleges, setColleges] = useState<Centre[]>([]);
-  const [filteredPrograms, setFilteredPrograms] = useState<Programme[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,7 +40,6 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
         setDepartments(depts);
         setPrograms(progs);
         setColleges(clgs);
-        setFilteredPrograms(progs);
       } catch (error) {
         toast.error("Failed to load institutional metadata");
       }
@@ -49,17 +47,20 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
     fetchData();
   }, []);
 
+  // Only the chosen college's departments, and the chosen department's programmes.
+  const collegeDepartments = departments.filter(
+    (d) => d.collegeId === formData.collegeId,
+  );
+  const departmentPrograms = programs.filter(
+    (p) => p.departmentId === formData.departmentId,
+  );
+
   const handleDeptChange = (id: number) => {
     setFormData((prev) => ({
       ...prev,
-      departmentId: id,
+      departmentId: id || undefined,
       programme: "",
     }));
-    if (id) {
-      setFilteredPrograms(programs.filter((p) => p.departmentId === id));
-    } else {
-      setFilteredPrograms(programs);
-    }
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -146,7 +147,9 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    collegeId: parseInt(e.target.value),
+                    collegeId: parseInt(e.target.value) || undefined,
+                    departmentId: undefined,
+                    programme: "",
                   })
                 }
                 required
@@ -196,7 +199,7 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
                 required
               >
                 <option value="">Select Department</option>
-                {departments.map((dept) => (
+                {collegeDepartments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
                     {dept.name}
                   </option>
@@ -225,7 +228,7 @@ export default function StudentForm({ onStudentform }: StudentFormProps) {
                 required
               >
                 <option value="">Select Programme</option>
-                {filteredPrograms.map((p) => (
+                {departmentPrograms.map((p) => (
                   <option key={p.id} value={p.name}>
                     {p.name}
                   </option>

@@ -217,6 +217,20 @@ describe('sessions', () => {
     expect((await create({ role: { id: 2 }, college: { id: 1 } })).status).toBe(200);
   });
 
+  it('will not put a student in a department of another college', async () => {
+    await fresh('base', 'admin');
+    const create = (department) => request('POST', '/student/post', {
+      as: 'admin', body: { matricNo: 'NEW-0009', fullName: 'New Student', level: 100, college: { id: 1 }, department: { id: department } },
+    });
+    expect((await create(2)).status).toBe(400);
+    expect((await create(1)).status).toBe(200);
+    const move = (body) => request('PUT', '/student/update/NEW-0009', { as: 'admin', body });
+    expect((await move({ department: { id: 2 } })).status).toBe(400);
+    // A record that already disagrees can still be renamed.
+    await db.query("UPDATE student SET deptID = 2 WHERE matricNo = 'NEW-0009'");
+    expect((await move({ fullName: 'Renamed', college: { id: 1 }, department: { id: 2 } })).status).toBe(200);
+  });
+
   it('slows down password guessing', async () => {
     await load('base');
     const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });

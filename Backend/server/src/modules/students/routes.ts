@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { audit } from '../../db/audit.js';
 import type { Db } from '../../db/index.js';
 import { given, insertRow, updateRow } from '../../db/write.js';
-import { repCollege, requireScope, requireTarget, universityWide } from '../../plugins/access.js';
+import { collegeOfDepartment, repCollege, requireScope, requireTarget, universityWide } from '../../plugins/access.js';
 import type { Actor } from '../../plugins/actor.js';
 import { integer, linkedId, missing, object, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
@@ -36,6 +36,14 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
+  const requireSameCollege = async (departmentId: number | null | undefined, collegeId: number | null | undefined) => {
+    if (departmentId == null || collegeId == null) return;
+    const owner = await collegeOfDepartment(db, departmentId);
+    if (owner !== null && owner !== collegeId) {
+      throw new ApiError(400, 'INVALID_ARGUMENT', 'That department is not in the chosen college.');
+    }
+  };
+
   // A college rep sees the college; a department rep sees the department.
   const scopeOf = (actor: Actor) => {
     if (universityWide(actor)) return 'all' as const;
@@ -67,6 +75,7 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     const context = await change(request);
     await requireScope(db, context.actor, values.deptID, cenID);
     await requireTarget(db, context.actor, values.deptID, cenID);
+    await requireSameCollege(values.deptID, cenID);
     let code = values.DeptCode;
     if (code == null && values.deptID != null) {
       code = (await db.selectFrom('department').select('Code').where('ID', '=', values.deptID).executeTakeFirst())?.Code;
@@ -89,6 +98,12 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     }
     if (values.matricNo != null && values.matricNo !== current.matricNo) {
       throw new ApiError(400, 'BAD_REQUEST', 'A matric number cannot be changed.');
+    }
+    // Records that already disagree can still have other fields edited.
+    const department = values.deptID ?? current.departmentId;
+    const college = values.cenID ?? current.collegeId;
+    if (department !== current.departmentId || college !== current.collegeId) {
+      await requireSameCollege(department, college);
     }
     const { matricNo: _matric, DeptCode: _code, ...changes } = values;
     await updateRow(db, context, current.matricNo, given(changes));
