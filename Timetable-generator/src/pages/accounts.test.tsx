@@ -17,6 +17,13 @@ const account = {
 const as = (roleCode: string) =>
   useAuthStore.setState({ user: { username: "a", roleCode } } as any);
 
+// Jest here cannot resolve the router package; the page only needs a link.
+jest.mock(
+  "react-router-dom",
+  () => ({ Link: ({ children }: any) => <a href="/password">{children}</a> }),
+  { virtual: true },
+);
+
 beforeEach(() => {
   jest.spyOn(apiClient, "get").mockImplementation(async (url: string) =>
     url === "/auth/accounts" ? { roles, accounts: [account] } : [],
@@ -41,6 +48,22 @@ it("offers added roles only, never the account's main role", async () => {
 
   await waitFor(() =>
     expect(put).toHaveBeenCalledWith("/users/rep%20one/roles", { roles: ["EO"] }),
+  );
+});
+
+it("resets another account's password", async () => {
+  as("AD");
+  const put = jest.spyOn(apiClient, "put").mockResolvedValue(null);
+  render(<AccountsPage />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "Reset" }));
+  fireEvent.change(screen.getByLabelText("New password for rep one"), {
+    target: { value: "another-pass-1" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+  await waitFor(() =>
+    expect(put).toHaveBeenCalledWith("/users/rep%20one/password", { password: "another-pass-1" }),
   );
 });
 

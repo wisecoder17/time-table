@@ -46,6 +46,14 @@ export const accountService = {
     });
   },
 
+  resetPassword: async (username: string, password: string): Promise<void> => {
+    await apiClient.put(`/users/${encodeURIComponent(username)}/password`, { password });
+  },
+
+  changeOwnPassword: async (currentPassword: string, newPassword: string): Promise<void> => {
+    await apiClient.post("/auth/password", { currentPassword, newPassword });
+  },
+
   /** Replaces the roles held on top of the account's own. */
   setRoles: async (username: string, roles: string[]): Promise<void> => {
     await apiClient.put(`/users/${encodeURIComponent(username)}/roles`, { roles });

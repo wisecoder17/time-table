@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Account, accountService, RoleOption } from "../services/api/accountService";
 import { authService } from "../services/api/authService";
@@ -49,6 +50,7 @@ const Accounts: React.FC = () => {
   const [staff, setStaff] = useState<Staff[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
+  const [resetting, setResetting] = useState<{ username: string; password: string } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -131,6 +133,21 @@ const Accounts: React.FC = () => {
       if (account.username !== me?.username || code !== "AD") await load();
     } catch (err: any) {
       toast.error(err.message || "The roles could not be changed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetting) return;
+    setBusy(true);
+    try {
+      await accountService.resetPassword(resetting.username, resetting.password);
+      toast.success(`Password reset for ${resetting.username}.`);
+      setResetting(null);
+    } catch (err: any) {
+      toast.error(err.message || "The password could not be reset.");
     } finally {
       setBusy(false);
     }
@@ -229,6 +246,7 @@ const Accounts: React.FC = () => {
               <th>Main role</th>
               <th>College · department</th>
               <th>Added roles</th>
+              <th>Password</th>
             </tr>
           </thead>
           <tbody>
@@ -256,6 +274,41 @@ const Accounts: React.FC = () => {
                         </label>
                       ))}
                   </div>
+                </td>
+                <td>
+                  {account.username === me?.username ? (
+                    <Link to="/password" className="text-xs font-bold text-brick underline">
+                      Change mine
+                    </Link>
+                  ) : resetting?.username === account.username ? (
+                    <form onSubmit={reset} className="flex flex-wrap items-center gap-2">
+                      <input
+                        className={`${FIELD} !w-44`}
+                        type="password"
+                        aria-label={`New password for ${account.username}`}
+                        value={resetting.password}
+                        onChange={(e) => setResetting({ ...resetting, password: e.target.value })}
+                        required
+                        minLength={8}
+                        autoComplete="new-password"
+                        autoFocus
+                      />
+                      <button type="submit" disabled={busy} className="text-xs font-black text-brick">
+                        Save
+                      </button>
+                      <button type="button" onClick={() => setResetting(null)} className="text-xs font-bold">
+                        Cancel
+                      </button>
+                    </form>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setResetting({ username: account.username, password: "" })}
+                      className="text-xs font-bold text-brick underline"
+                    >
+                      Reset
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}

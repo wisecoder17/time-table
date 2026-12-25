@@ -10,6 +10,7 @@ import {
   FiUser,
   FiChevronDown,
   FiLogOut,
+  FiLock,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -136,6 +137,16 @@ const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
                       ID: {user?.username || "SYSTEM"}
                     </p>
                   </div>
+                  <Link
+                    to="/password"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-brick/5 transition-all text-left"
+                  >
+                    <FiLock className="text-brick" size={16} />
+                    <span className="text-xs font-bold text-institutional-primary uppercase tracking-widest">
+                      Change password
+                    </span>
+                  </Link>
                   <button
                     onClick={handleLogout}
                     className="w-full px-4 py-3 flex items-center gap-3 hover:bg-brick/5 transition-all text-left group"
