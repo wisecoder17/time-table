@@ -97,7 +97,8 @@ async function checkAudit(testCase, response, rows, since, before, after) {
   const outcomes = events.map((event) => event.outcome);
   for (const event of events.filter((e) => e.outcome === 'allowed' && e.action !== 'trigger')) checkValues(event, before, after);
   if (Object.keys(rows).length) expect(outcomes, 'a change needs exactly one event').toEqual(['allowed']);
-  else if (response.status === 403 && testCase.method !== 'OPTIONS' && !testCase.headers?.Origin) {
+  else if (([403].includes(response.status) || (response.status === 401 && !testCase.path.startsWith('/users/login')))
+    && testCase.method !== 'OPTIONS' && !testCase.headers?.Origin) {
     expect(outcomes, 'a refusal is recorded').toEqual(['denied']);
   } else expect(outcomes, 'nothing was refused').not.toContain('denied');
 }
@@ -123,7 +124,7 @@ beforeAll(async () => {
   const marker = `canary ${randomUUID()}`.slice(0, 40);
   await reset(db, 'base');
   await db.query('INSERT INTO course SET ?', [{ code: 'ZZCANARY', title: marker }]);
-  const { body } = await send({ method: 'GET', path: '/course/get', actor: null });
+  const { body } = await send({ method: 'GET', path: '/course/get', actor: 'parity_ad' });
   if (!Array.isArray(body) || !body.some((course) => course.title === marker)) {
     throw new Error(`The API at ${BASE_URL} is not using the parity database. Nothing was sent.`);
   }

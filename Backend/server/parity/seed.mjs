@@ -10,6 +10,8 @@ const roles = [
   { id: 2, name: 'COLLEGE_REP', code: 'CR', created_at: AT },
   { id: 3, name: 'DEPARTMENT_REP', code: 'DR', created_at: AT },
   { id: 4, name: 'STAFF', code: 'ST', created_at: AT },
+  // Only the TypeScript API knows about exam officers.
+  ...(process.env.PARITY_TARGET === 'ts' ? [{ id: 5, name: 'EXAM_OFFICER', code: 'EO', created_at: AT }] : []),
 ];
 
 const user = (id, username, role_id, college_id = null, department_id = null, password = JAVA_HASH) =>

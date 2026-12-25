@@ -96,7 +96,9 @@ const SLASH = {
   }),
 };
 
-export const EXCEPTIONS = [
+import { PHASE_2 } from './phase2.mjs';
+
+const EARLIER = [
   { id: 'B1', ...actsAs('username query overrides header', 'ST') },
   { id: 'B1 trigger', ...actsAs('query username wins', 'ST') },
   { id: 'B1 writes', ...actsAs('username query names the admin, header a student', 'ST') },
@@ -169,3 +171,5 @@ export const EXCEPTIONS = [
     expect: (_value, _c, recordedCase) => recordedCase('POST /student/post | valid as AD'),
   },
 ];
+
+export const EXCEPTIONS = [...EARLIER, ...PHASE_2];

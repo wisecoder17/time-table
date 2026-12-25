@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "record": "node run.mjs record",
-    "replay": "node run.mjs replay"
+    "replay": "node run.mjs replay",
+    "access": "vitest run --config access.config.mjs"
   },
   "devDependencies": {
     "mysql2": "3.27.0",

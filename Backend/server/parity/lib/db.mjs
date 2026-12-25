@@ -52,10 +52,21 @@ export async function createDatabase() {
     }
     await db.query(schema);
     await db.query(readFileSync(new URL('../../../../Database/audit_event.sql', import.meta.url), 'utf8'));
+    await db.query(readFileSync(new URL('../../../../Database/access.sql', import.meta.url), 'utf8'));
+    if (process.env.PARITY_TARGET === 'ts') {
+      // The administrator in the seed (user 1) is also the exam officer.
+      await db.query('SET FOREIGN_KEY_CHECKS = 0');
+      await db.query("INSERT IGNORE INTO role (id, name, code) VALUES (5, 'EXAM_OFFICER', 'EO')");
+      await db.query('INSERT IGNORE INTO user_role (user_id, role_id) SELECT 1, id FROM role WHERE code = \'EO\'');
+      await db.query('SET FOREIGN_KEY_CHECKS = 1');
+    }
   } finally {
     await db.end();
   }
 }
+
+// Added for sign-in and extra roles; the previous API has neither.
+const SIGN_IN_TABLES = ['user_session', 'user_role'];
 
 // Not part of schema3.sql. Built from the Java entity, only for the cases that ask for it.
 const SEMESTER_TABLE = `CREATE TABLE student_semester_registration (
@@ -74,7 +85,7 @@ async function tableNames(db) {
     'SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() ORDER BY table_name',
   );
   // Every write adds an audit row, which the previous API never did.
-  return rows.map((r) => r.name).filter((name) => !name.startsWith('audit_event'));
+  return rows.map((r) => r.name).filter((name) => !name.startsWith('audit_event') && !SIGN_IN_TABLES.includes(name));
 }
 
 // State of each fixture straight after loading it. Rebuilding a table is slow,
