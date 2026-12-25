@@ -61,6 +61,13 @@ const snapshotDto = (row: Database['period_exclusion_snapshots']) => ({
   createdAt: localDateTime(row.created_at),
 });
 
+const snapshotRow = (db: Db, id: number) =>
+  db.selectFrom('period_exclusion_snapshots').selectAll().where('id', '=', id).executeTakeFirst();
+
+const activeIds = async (db: Db, settingsId: number) =>
+  (await db.selectFrom('period_exclusion_snapshots').select('id')
+    .where('general_settings_id', '=', settingsId).where('is_active', '=', 1).execute()).map((row) => row.id);
+
 type Query = { Querystring: { settingsId?: string } };
 
 export function periodRoutes(app: FastifyInstance, db: Db) {
@@ -129,6 +136,7 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     const all = [...new Set([...excluded, ...locked])].sort((a, b) => a - b);
 
     const id = await db.transaction().execute(async (trx) => {
+      const replaced = active ? await activeIds(trx, settings.id) : [];
       if (active) {
         await trx.updateTable('period_exclusion_snapshots').set({ is_active: 0 })
           .where('general_settings_id', '=', settings.id).execute();
@@ -140,7 +148,7 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
       const newId = Number(result.insertId);
       await audit(trx, request, actor, {
         action: 'create', type: 'period_exclusion_snapshots', id: newId,
-        after: { name, excludedPeriods: all, isActive: active },
+        after: { ...(await snapshotRow(trx, newId)), replaced },
       });
       return newId;
     });
@@ -151,17 +159,16 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     const id = pathId(request.params.id);
     const actor = await getActor(db, request);
     requireAdmin(actor);
-    const snapshot = await db
-      .selectFrom('period_exclusion_snapshots').select(['general_settings_id', 'is_active'])
-      .where('id', '=', id).executeTakeFirst();
+    const snapshot = await snapshotRow(db, id);
     if (!snapshot) throw new ApiError(404, 'NOT_FOUND', 'INTEGRITY-ERROR: Snapshot not found');
     await db.transaction().execute(async (trx) => {
+      const replaced = await activeIds(trx, snapshot.general_settings_id);
       await trx.updateTable('period_exclusion_snapshots').set({ is_active: 0 })
         .where('general_settings_id', '=', snapshot.general_settings_id).execute();
       await trx.updateTable('period_exclusion_snapshots').set({ is_active: 1 }).where('id', '=', id).execute();
       await audit(trx, request, actor, {
         action: 'activate', type: 'period_exclusion_snapshots', id,
-        before: { isActive: snapshot.is_active === 1 }, after: { isActive: true },
+        before: { ...snapshot, replaced }, after: await snapshotRow(trx, id),
       });
     });
     return { message: 'Snapshot activated' };

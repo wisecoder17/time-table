@@ -69,11 +69,33 @@ async function send({ method, path, actor, body, headers = {} }) {
 
 const lastAuditId = async () => (await db.query('SELECT COALESCE(MAX(id), 0) AS id FROM audit_event'))[0][0].id;
 
+/** The entry's before and after must be the row as it stood and as it was left. */
+function checkValues({ action, record_type: table, record_id: id, before_value, after_value }, before, after) {
+  const row = (dumped) => {
+    const { password: _hidden, ...rest } = dumped[table]?.[id] ?? {};
+    return rest;
+  };
+  const what = `${action} ${table} ${id}`;
+  if (action === 'create') expect(before_value, `${what} has a before`).toBeNull();
+  else {
+    expect(Object.keys(row(before)), `${what} was not there before`).not.toEqual([]);
+    expect(JSON.parse(before_value), `${what}: before`).toMatchObject(row(before));
+  }
+  if (action === 'delete') {
+    expect(after_value, `${what} has an after`).toBeNull();
+    expect(after[table][id], `${what} is still there`).toBeUndefined();
+  } else {
+    expect(Object.keys(row(after)), `${what} is not there after`).not.toEqual([]);
+    expect(JSON.parse(after_value), `${what}: after`).toMatchObject(row(after));
+  }
+}
+
 /** The audit log has no Java counterpart, so it is checked on its own. */
-async function checkAudit(testCase, response, rows, since) {
+async function checkAudit(testCase, response, rows, since, before, after) {
   const [events] = await db.query('SELECT * FROM audit_event WHERE id > ?', [since]);
   expect(JSON.stringify(events), 'a password or hash reached the audit log').not.toMatch(/password|\$2[aby]\$/i);
   const outcomes = events.map((event) => event.outcome);
+  for (const event of events.filter((e) => e.outcome === 'allowed' && e.action !== 'trigger')) checkValues(event, before, after);
   if (Object.keys(rows).length) expect(outcomes, 'a change needs exactly one event').toEqual(['allowed']);
   else if (response.status === 403 && testCase.method !== 'OPTIONS' && !testCase.headers?.Origin) {
     expect(outcomes, 'a refusal is recorded').toEqual(['denied']);
@@ -86,8 +108,11 @@ async function run(testCase) {
   const before = await dump(db);
   const responses = [await send(testCase)];
   for (const step of testCase.then ?? []) responses.push(await send(step));
-  const rows = diff(before, await dump(db));
-  if (TARGET === 'ts' && !testCase.then && testCase.method !== 'GET') await checkAudit(testCase, responses[0], rows, since);
+  const after = await dump(db);
+  const rows = diff(before, after);
+  if (TARGET === 'ts' && !testCase.then && testCase.method !== 'GET') {
+    await checkAudit(testCase, responses[0], rows, since, before, after);
+  }
   return normalise({ responses, rows });
 }
 
@@ -138,6 +163,26 @@ it.skipIf(!existsSync(javaControllers))('lists every mapping in the Java control
   }
   expect(ROUTES.map((entry) => entry.route).sort()).toEqual(mapped.sort());
 });
+
+// Every change the suite knows of, tried again with nowhere to write its audit entry.
+it.skipIf(TARGET !== 'ts' || MODE !== 'replay')('makes no change when the audit entry cannot be written', async () => {
+  const writes = all.filter((c) => !c.then && c.method !== 'GET' && Object.keys(expected(c)?.rows ?? {}).length);
+  expect(writes.length).toBeGreaterThan(50);
+  const made = [];
+  for (const testCase of writes) {
+    await reset(db, testCase.fixture);
+    const before = await dump(db);
+    await db.query('RENAME TABLE audit_event TO audit_event_off');
+    try {
+      const { status } = await send(testCase);
+      const changed = Object.keys(diff(before, await dump(db))).length > 0;
+      if (status !== 500 || changed) made.push(`${testCase.name}: ${status}${changed ? ', changed' : ''}`);
+    } finally {
+      await db.query('RENAME TABLE audit_event_off TO audit_event');
+    }
+  }
+  expect(made).toEqual([]);
+}, 900_000);
 
 describe.each(groups)('%s', (group) => {
   const file = new URL(`${group}.json`, DIR);

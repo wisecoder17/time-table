@@ -74,7 +74,7 @@ async function tableNames(db) {
     'SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() ORDER BY table_name',
   );
   // Every write adds an audit row, which the previous API never did.
-  return rows.map((r) => r.name).filter((name) => name !== 'audit_event');
+  return rows.map((r) => r.name).filter((name) => !name.startsWith('audit_event'));
 }
 
 // State of each fixture straight after loading it. Rebuilding a table is slow,
