@@ -44,8 +44,13 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   ];
 
   const operationalNavigation = [
-    { label: "Timetable Grid", path: "/timetable", icon: <FiCalendar /> },
-    { label: "System Calibration", path: "/settings", icon: <FiSettings /> },
+    // The timetable setup screens are the administrator's and exam officer's.
+    ...(hasRole(user, "AD", "EO")
+      ? [
+          { label: "Timetable Grid", path: "/timetable", icon: <FiCalendar /> },
+          { label: "System Calibration", path: "/settings", icon: <FiSettings /> },
+        ]
+      : []),
     ...(hasRole(user, "AD")
       ? [{ label: "Accounts & Roles", path: "/accounts", icon: <FiUsers /> }]
       : []),
@@ -113,14 +118,16 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </div>
 
             {/* Operational Category */}
-            <div className="px-6">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-brick opacity-40 mb-4">
-                Operations Hub
-              </p>
-              <nav className="space-y-1">
-                {operationalNavigation.map(renderLink)}
-              </nav>
-            </div>
+            {operationalNavigation.length > 0 && (
+              <div className="px-6">
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-brick opacity-40 mb-4">
+                  Operations Hub
+                </p>
+                <nav className="space-y-1">
+                  {operationalNavigation.map(renderLink)}
+                </nav>
+              </div>
+            )}
           </div>
 
           {/* Institutional Branding Badge */}

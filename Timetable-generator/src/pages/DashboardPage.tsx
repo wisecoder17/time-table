@@ -51,13 +51,13 @@ const DashboardPage: React.FC = () => {
         // Lecturers have no access to student records.
         hasRole(user, "AD", "EO", "CR", "DR") ? studentService.getAll() : null,
         courseService.getAll(),
-        venueService.getAll(),
+        hasRole(user, "AD", "EO", "CR") ? venueService.getAll() : null,
       ]);
 
       setCounts({
         students: students ? students.length.toLocaleString() : "—",
         courses: courses.length.toLocaleString(),
-        venues: venues.length.toLocaleString(),
+        venues: venues ? venues.length.toLocaleString() : "—",
         status: "Active",
         statusOk: true,
       });
@@ -78,6 +78,7 @@ const DashboardPage: React.FC = () => {
     return () => clearInterval(interval);
   }, [fetchDashboardData]);
 
+  const setup = hasRole(user, "AD", "EO");
   const stats = [
     {
       label: "Enrolled Students",
@@ -93,6 +94,7 @@ const DashboardPage: React.FC = () => {
       label: "Venues",
       value: counts.venues,
       icon: <FiMapPin />,
+      hidden: !hasRole(user, "AD", "EO", "CR"),
     },
     {
       label: "Registry Status",
@@ -107,7 +109,7 @@ const DashboardPage: React.FC = () => {
         />
       ),
     },
-  ];
+  ].filter((stat) => !stat.hidden);
 
   return (
     <>
@@ -157,7 +159,7 @@ const DashboardPage: React.FC = () => {
         {/* KPI Stats Grid - Using Atomic Molecules */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, i) =>
-            i === 3 ? (
+            setup && stat.label === "Registry Status" ? (
               <Link
                 to="/settings"
                 key={i}
@@ -181,28 +183,30 @@ const DashboardPage: React.FC = () => {
         </div>
 
         {/* Main Content Sections */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Right: Quick Actions & Navigation */}
-          <div className="lg:col-span-6 space-y-8">
-            <div className="bg-brick p-8 rounded-institutional shadow-xl text-white relative overflow-hidden group hover:shadow-2xl transition-all hover:-translate-y-1">
-              <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full -mb-24 -mr-24 group-hover:scale-110 transition-transform duration-700" />
-              <div className="relative space-y-6">
-                <h3 className="text-xs font-black uppercase tracking-[0.3em] opacity-60">
-                  Engine Hub
-                </h3>
-                <p className="text-lg font-bold leading-tight tracking-tight">
-                  Access the core timetable generation kernel.
-                </p>
-                <Link
-                  to="/timetable"
-                  className="inline-flex items-center gap-3 px-6 py-3 bg-gold text-brick rounded font-black uppercase tracking-widest text-[10px] shadow-lg hover:bg-white transition-all"
-                >
-                  Orchestration Core <FiArrowRight />
-                </Link>
+        {setup && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Right: Quick Actions & Navigation */}
+            <div className="lg:col-span-6 space-y-8">
+              <div className="bg-brick p-8 rounded-institutional shadow-xl text-white relative overflow-hidden group hover:shadow-2xl transition-all hover:-translate-y-1">
+                <div className="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full -mb-24 -mr-24 group-hover:scale-110 transition-transform duration-700" />
+                <div className="relative space-y-6">
+                  <h3 className="text-xs font-black uppercase tracking-[0.3em] opacity-60">
+                    Engine Hub
+                  </h3>
+                  <p className="text-lg font-bold leading-tight tracking-tight">
+                    Access the core timetable generation kernel.
+                  </p>
+                  <Link
+                    to="/timetable"
+                    className="inline-flex items-center gap-3 px-6 py-3 bg-gold text-brick rounded font-black uppercase tracking-widest text-[10px] shadow-lg hover:bg-white transition-all"
+                  >
+                    Orchestration Core <FiArrowRight />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );

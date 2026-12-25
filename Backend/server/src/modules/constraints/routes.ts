@@ -46,7 +46,7 @@ const dto = (row: Database['constraint_table']) => ({
 });
 
 export function constraintRoutes(app: FastifyInstance, db: Db) {
-  app.get('/constraint/get/latest', allow('signed-in'), async (_request, reply) => {
+  app.get('/constraint/get/latest', allow('cycle.read'), async (_request, reply) => {
     const row = await db.selectFrom('constraint_table').selectAll().orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row ? dto(row) : reply.code(200).send();
   });

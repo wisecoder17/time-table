@@ -24,8 +24,8 @@ interface VenueListProps {
  */
 export default function VenueList({ onVenueList }: VenueListProps) {
   const user = useAuthStore((state) => state.user);
-  const canWrite = hasRole(user, "AD", "EO", "CR");
-  const canDelete = hasRole(user, "AD", "EO", "CR");
+  const canWrite = hasRole(user, "AD", "EO");
+  const canDelete = hasRole(user, "AD", "EO");
   const [formData, setFormData] = useState<Partial<Venue>>({
     venueCode: "",
     name: "",

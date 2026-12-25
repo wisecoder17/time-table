@@ -32,7 +32,7 @@ export function venueRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
-  app.get('/venue/get', allow('signed-in'), async () => select().orderBy('ID').execute());
+  app.get('/venue/get', allow('venues.read'), async () => select().orderBy('ID').execute());
 
   app.post('/venue/post', allow('venues.write'), async (request) => {
     const values = fields(request.body);

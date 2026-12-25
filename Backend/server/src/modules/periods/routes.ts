@@ -83,12 +83,12 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     schema: { querystring: { type: 'object', properties: { settingsId: { type: 'string', pattern: '^\\d*$' } } } },
   };
 
-  app.get<Query>('/api/periods/mapping', { ...valid, ...allow('signed-in') }, async (request) => {
+  app.get<Query>('/api/periods/mapping', { ...valid, ...allow('cycle.read') }, async (request) => {
     const settings = await settingsFor(request.query.settingsId);
     return settings ? periodMapping(settings) : EMPTY;
   });
 
-  app.get<Query>('/api/periods/exclusions/active', { ...valid, ...allow('signed-in') }, async (request, reply) => {
+  app.get<Query>('/api/periods/exclusions/active', { ...valid, ...allow('cycle.read') }, async (request, reply) => {
     const settings = await settingsFor(request.query.settingsId);
     if (!settings) return nothing(reply);
     const row = await db

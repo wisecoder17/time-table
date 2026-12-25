@@ -78,7 +78,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     (await db.selectFrom('general_settings').selectAll().orderBy('id', 'desc').execute()).map(generalDto),
   );
 
-  app.get('/output/get', allow('signed-in'), async (_request, reply) => {
+  app.get('/output/get', allow('cycle.read'), async (_request, reply) => {
     const row = await db.selectFrom('output_tab').selectAll().orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row ? outputDto(row) : reply.code(200).send();
   });
@@ -87,7 +87,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     (await db.selectFrom('output_tab').selectAll().orderBy('id').execute()).map(outputDto),
   );
 
-  app.get('/examtab/get', allow('signed-in'), async () => {
+  app.get('/examtab/get', allow('cycle.read'), async () => {
     const rows = await db.selectFrom('examtab').selectAll().orderBy('id').execute();
     return rows.map((row) => ({
       id: row.id, schedulePolicy: row.schedule_policy, maxExaml: row.max_examl, minExaml: row.min_examl,
@@ -95,7 +95,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     }));
   });
 
-  app.get('/optimization/get', allow('signed-in'), async () => {
+  app.get('/optimization/get', allow('cycle.read'), async () => {
     const rows = await db.selectFrom('optimization_settings').selectAll().orderBy('id').execute();
     return rows.map((row) => ({
       id: row.id, displayProgress: flag(row.display_progress), optTime: row.opt_time,

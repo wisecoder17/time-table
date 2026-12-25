@@ -13,10 +13,10 @@ const orgWrites = ['centre', 'college', 'department', 'program'].flatMap((name) 
 
 export const RIGHTS = Object.fromEntries([
   ...orgWrites,
-  ...['centre', 'college', 'department', 'program', 'course', 'venue'].map((name) => [`GET /${name}/get`, ANYONE]),
+  ...['centre', 'college', 'department', 'program', 'course'].map((name) => [`GET /${name}/get`, ANYONE]),
   ['POST /course/done', OFFICE], ['PUT /course/update/{id}', OFFICE], ['DELETE /course/delete/{id}', OFFICE],
-  ['POST /venue/post', OFFICE_AND_REP], ['PUT /venue/update/{id}', OFFICE_AND_REP],
-  ['DELETE /venue/delete/{id}', OFFICE_AND_REP],
+  ['GET /venue/get', OFFICE_AND_REP], ['POST /venue/post', OFFICE], ['PUT /venue/update/{id}', OFFICE],
+  ['DELETE /venue/delete/{id}', OFFICE],
   ['GET /student/get', STUDENT_READERS], ['POST /student/post', OFFICE_AND_REP],
   ['PUT /student/update/{id}', OFFICE_AND_REP], ['DELETE /student/delete/{id}', OFFICE],
   ['GET /staff/get', ANYONE], ['POST /staff/post', OFFICE_AND_REP], ['PUT /staff/update/{id}', OFFICE_AND_REP],
@@ -25,8 +25,9 @@ export const RIGHTS = Object.fromEntries([
   ['POST /registration/post', OFFICE_AND_REP], ['PUT /registration/update/{id}', OFFICE_AND_REP],
   ['DELETE /registration/delete/{id}', OFFICE_AND_REP], ['POST /sem/reg', OFFICE_AND_REP],
   ['PUT /sem/update/{id}', OFFICE_AND_REP], ['DELETE /sem/delete/{id}', OFFICE_AND_REP],
-  ...['/constraint/get/latest', '/settings/general', '/output/get', '/examtab/get', '/optimization/get',
-    '/api/periods/mapping', '/api/periods/exclusions/active'].map((path) => [`GET ${path}`, ANYONE]),
+  ['GET /settings/general', ANYONE],
+  ...['/constraint/get/latest', '/output/get', '/examtab/get', '/optimization/get',
+    '/api/periods/mapping', '/api/periods/exclusions/active'].map((path) => [`GET ${path}`, OFFICE]),
   ...['/constraint/history', '/settings/general/history', '/output/history', '/api/periods/exclusions/history']
     .map((path) => [`GET ${path}`, OFFICE]),
   ...['/constraint/add', '/settings/general', '/output/save', '/examtab/post', '/optimization/save',

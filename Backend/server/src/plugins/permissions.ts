@@ -14,7 +14,8 @@ const PERMISSIONS = {
   'users.read': ['AD', 'CR'],
   'users.manage': ['AD'],
   'org.write': ['AD'],
-  'venues.write': ['AD', 'EO', 'CR'],
+  'venues.read': ['AD', 'EO', 'CR'],
+  'venues.write': ['AD', 'EO'],
   'courses.write': ['AD', 'EO'],
   'students.read': ['AD', 'EO', 'CR', 'DR'],
   'students.write': ['AD', 'EO', 'CR'],
@@ -22,6 +23,8 @@ const PERMISSIONS = {
   'staff.read': ['AD', 'EO', 'CR', 'DR', 'ST'],
   'staff.write': ['AD', 'EO', 'CR'],
   'staff.delete': ['AD', 'EO'],
+  /** Scheduling rules, exam and output settings, excluded periods. */
+  'cycle.read': ['AD', 'EO'],
   'cycle.history': ['AD', 'EO'],
   'cycle.write': ['EO'],
 } as const;

@@ -1,6 +1,7 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./services/state/authStore";
+import { hasRole } from "./utils/roles";
 import { authService } from "./services/api/authService";
 import { ThemeProvider } from "./context/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -38,6 +39,16 @@ const queryClient = new QueryClient({
 function ProtectedRoute({ element }: { element: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore();
   return isAuthenticated ? element : <Navigate to="/login" />;
+}
+
+/** The timetable setup screens, for the roles that have a use for them. */
+function SetupRoute({ element }: { element: React.ReactNode }) {
+  const user = useAuthStore((state) => state.user);
+  return hasRole(user, "AD", "EO") ? (
+    <ProtectedRoute element={element} />
+  ) : (
+    <Navigate to="/dashboard" replace />
+  );
 }
 
 /**
@@ -143,7 +154,7 @@ export default function App() {
         <Route
           path="/timetable"
           element={
-            <ProtectedRoute
+            <SetupRoute
               element={
                 <MainLayout>
                   <TimetablePage />
@@ -156,7 +167,7 @@ export default function App() {
         <Route
           path="/settings"
           element={
-            <ProtectedRoute
+            <SetupRoute
               element={
                 <MainLayout>
                   <SettingsPage />
