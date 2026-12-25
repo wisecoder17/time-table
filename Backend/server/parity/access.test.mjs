@@ -22,12 +22,26 @@ const PEOPLE = {
 // The example request for each of these changes something owned by college 1.
 const COLLEGE_OWNED = /^(PUT|DELETE|POST) \/(venue|student|staff|registration|sem)\//;
 
+// Routes whose example request fails for a reason that has nothing to do with access.
+const KNOWN_FAILURES = {};
+
+// Requests that succeed, where the recorded example is one that fails whoever sends it.
+const BODIES = {
+  // The column has no default, so an id has to be sent.
+  'POST /registration/post': (body) => ({ ...body, internalReferenceId: 7 }),
+  // The target session needs an enrolment, which this one has.
+  'PUT /registration/update/{id}': () => ({ session: '2030/2031', semester: 1 }),
+};
+
 let db;
 const signedIn = {};
 const all = cases();
 const example = (route) => all.find((c) => c.name === `${route} | valid as AD`);
 
 async function load(fixture) {
+  // These two point at users and roles, which the reset empties.
+  await db.query('DELETE FROM user_session');
+  await db.query('DELETE FROM user_role');
   await reset(db, fixture);
   await db.query('TRUNCATE user_session');
   await db.query('DELETE FROM user_role');
@@ -87,7 +101,8 @@ const ROUTES = Object.entries(RIGHTS).filter(([, roles]) => roles !== null);
 describe.each(ROUTES)('%s', (route, roles) => {
   const [method] = route.split(' ');
   // The semester table is missing from the schema file, so these need the fixture that adds it.
-  const sample = { ...example(route), ...(route.includes(' /sem/') ? { fixture: 'semtable' } : {}) };
+  const sample = { ...example(route), ...(/ \/(sem|registration)\//.test(route) ? { fixture: 'semtable' } : {}) };
+  if (BODIES[route]) sample.body = BODIES[route](sample.body);
 
   it('refuses someone who is not signed in', async () => {
     await load(sample.fixture);
@@ -104,7 +119,8 @@ describe.each(ROUTES)('%s', (route, roles) => {
     if (name === 'otherRep' && method !== 'GET' && COLLEGE_OWNED.test(route)) allowed = false;
     // The example reads an account of college 1, which its own rep may see.
     if (route === 'GET /users/{username}') allowed = held.includes('AD') || ['rep', 'repOfficer'].includes(name);
-    if (allowed) expect([401, 403], answer.text).not.toContain(answer.status);
+    // Semester enrolment cannot succeed: its table is not in the schema file (see the fixture above).
+    if (allowed) expect(answer.status, answer.text).toBeLessThan(KNOWN_FAILURES[route] ?? 400);
     else expect(answer.status, answer.text).toBe(403);
   });
 });
@@ -149,16 +165,40 @@ describe('sessions', () => {
     expect((await request('GET', '/constraint/history', { as: 'rep' })).status).toBe(200);
     expect((await give('admin', 'rep', [])).status).toBe(200);
     expect((await request('GET', '/constraint/history', { as: 'rep' })).status).toBe(403);
-    // parity_ad, admin and adminOfficer are the other administrators.
-    await db.query("DELETE FROM users WHERE username IN ('parity_ad', 'adminOfficer')");
+  });
+
+  it('refuses to remove the last administrator', async () => {
+    await fresh('base', 'rep');
+    // Leave the rep as the only administrator, through an added role.
+    await db.query("DELETE FROM users WHERE username IN ('parity_ad', 'admin', 'adminOfficer')");
     await db.query("INSERT INTO user_role SELECT id, 1 FROM users WHERE username = 'rep'");
-    expect((await give('admin', 'rep', [])).status).toBe(200);
+    const answer = await request('PUT', '/users/rep/roles', { as: 'rep', body: { roles: [] } });
+    expect(answer.status, answer.text).toBe(409);
+    expect((await request('GET', '/users/all', { as: 'rep' })).status).toBe(200);
+  });
+
+  it.each(['officer', 'deptRep', 'lecturer'])('does not let %s give roles', async (name) => {
+    await fresh('base', name);
+    const answer = await request('PUT', `/users/${name}/roles`, { as: name, body: { roles: ['AD'] } });
+    expect(answer.status, answer.text).toBe(403);
+  });
+
+  it('shows an exam officer who is also a rep only the college accounts', async () => {
+    await fresh('base', 'repOfficer');
+    const list = JSON.parse((await request('GET', '/users/all', { as: 'repOfficer' })).text);
+    expect(list.length).toBeGreaterThan(0);
+    expect(list.filter((user) => user.collegeId !== 1)).toEqual([]);
   });
 
   it('slows down password guessing', async () => {
     await load('base');
-    const guess = () => request('POST', '/users/login', { body: { username: 'lecturer', password: 'wrong-guess' } });
+    const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });
     for (let i = 0; i < 10; i += 1) expect((await guess()).status).toBe(401);
     expect((await guess()).status).toBe(429);
+    // The same account under another spelling is still locked.
+    for (const username of ['PARITY_ST', 'parity_st ']) {
+      const again = await request('POST', '/users/login', { body: { username, password: PASSWORD } });
+      expect(again.status, username).toBe(429);
+    }
   });
 });
