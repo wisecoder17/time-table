@@ -67,6 +67,36 @@ it("resets another account's password", async () => {
   );
 });
 
+it("changes an account's college", async () => {
+  as("AD");
+  const put = jest.spyOn(apiClient, "put").mockResolvedValue(null);
+  render(<AccountsPage />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "Edit" }));
+  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+
+  await waitFor(() =>
+    expect(put).toHaveBeenCalledWith("/users/rep%20one", expect.objectContaining({ college: { id: 1 } })),
+  );
+});
+
+it("disables an account only once confirmed", async () => {
+  as("AD");
+  const put = jest.spyOn(apiClient, "put").mockResolvedValue(null);
+  const confirm = jest.spyOn(window, "confirm").mockReturnValue(false);
+  render(<AccountsPage />);
+
+  const disable = await screen.findByRole("button", { name: "Disable" });
+  fireEvent.click(disable);
+  expect(put).not.toHaveBeenCalled();
+
+  confirm.mockReturnValue(true);
+  fireEvent.click(disable);
+  await waitFor(() =>
+    expect(put).toHaveBeenCalledWith("/users/rep%20one/status", { disabled: true }),
+  );
+});
+
 it("sends nothing for someone who is not an administrator", () => {
   as("CR");
   render(<AccountsPage />);

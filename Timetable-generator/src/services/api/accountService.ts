@@ -16,6 +16,7 @@ export interface Account {
   staffId: number | null;
   email: string | null;
   extraRoles: string[];
+  disabled?: boolean;
 }
 
 export interface NewAccount {
@@ -52,6 +53,21 @@ export const accountService = {
 
   changeOwnPassword: async (currentPassword: string, newPassword: string): Promise<void> => {
     await apiClient.post("/auth/password", { currentPassword, newPassword });
+  },
+
+  /** Changes what an account is and where it belongs; a field left out is cleared. */
+  update: async (username: string, account: Omit<NewAccount, "username" | "password">): Promise<void> => {
+    await apiClient.put(`/users/${encodeURIComponent(username)}`, {
+      role: { id: account.roleId },
+      college: link(account.collegeId),
+      department: link(account.departmentId),
+      staff: link(account.staffId),
+      email: account.email?.trim() || undefined,
+    });
+  },
+
+  setDisabled: async (username: string, disabled: boolean): Promise<void> => {
+    await apiClient.put(`/users/${encodeURIComponent(username)}/status`, { disabled });
   },
 
   /** Replaces the roles held on top of the account's own. */

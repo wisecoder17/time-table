@@ -50,6 +50,8 @@ const Accounts: React.FC = () => {
   const [staff, setStaff] = useState<Staff[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
+  /** The account the form is changing; null when it is creating one. */
+  const [editing, setEditing] = useState<Account | null>(null);
   const [resetting, setResetting] = useState<{ username: string; password: string } | null>(null);
 
   const load = useCallback(async () => {
@@ -88,24 +90,67 @@ const Accounts: React.FC = () => {
     }));
   };
 
-  const create = async (e: React.FormEvent) => {
+  const stopEditing = () => {
+    setEditing(null);
+    setForm(EMPTY);
+  };
+
+  const startEditing = (account: Account) => {
+    setEditing(account);
+    setForm({
+      ...EMPTY,
+      username: account.username,
+      roleId: String(account.roleId ?? ""),
+      collegeId: String(account.collegeId ?? ""),
+      departmentId: String(account.departmentId ?? ""),
+      staffId: String(account.staffId ?? ""),
+      email: account.email ?? "",
+    });
+    window.scrollTo?.({ top: 0, behavior: "smooth" });
+  };
+
+  const save = async (e: React.FormEvent) => {
     e.preventDefault();
+    const fields = {
+      roleId: Number(form.roleId),
+      collegeId,
+      departmentId: Number(form.departmentId) || undefined,
+      staffId: Number(form.staffId) || undefined,
+      email: form.email,
+    };
+    const newRole = roles.find((r) => r.id === fields.roleId)?.code;
+    const elevated = (newRole === "AD" || newRole === "EO") && fields.roleId !== editing?.roleId;
+    if (elevated && !window.confirm(`Give ${form.username.trim()} the ${ROLE_NAMES[newRole]} role?`)) return;
     setBusy(true);
     try {
-      await accountService.create({
-        username: form.username,
-        password: form.password,
-        roleId: Number(form.roleId),
-        collegeId,
-        departmentId: Number(form.departmentId) || undefined,
-        staffId: Number(form.staffId) || undefined,
-        email: form.email,
-      });
-      toast.success(`Account ${form.username.trim()} created.`);
-      setForm(EMPTY);
+      if (editing) {
+        await accountService.update(editing.username, fields);
+        toast.success(`Account ${editing.username} updated.`);
+        if (editing.username === me?.username) await authService.refresh();
+        stopEditing();
+      } else {
+        await accountService.create({ username: form.username, password: form.password, ...fields });
+        toast.success(`Account ${form.username.trim()} created.`);
+        setForm(EMPTY);
+      }
       await load();
     } catch (err: any) {
-      toast.error(err.message || "The account could not be created.");
+      toast.error(err.message || "The account could not be saved.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const setDisabled = async (account: Account) => {
+    const disabled = !account.disabled;
+    if (disabled && !window.confirm(`Disable ${account.username}? They are signed out and cannot sign in.`)) return;
+    setBusy(true);
+    try {
+      await accountService.setDisabled(account.username, disabled);
+      toast.success(`${account.username} ${disabled ? "disabled" : "enabled"}.`);
+      await load();
+    } catch (err: any) {
+      toast.error(err.message || "The account could not be changed.");
     } finally {
       setBusy(false);
     }
@@ -167,15 +212,21 @@ const Accounts: React.FC = () => {
         Accounts & Roles
       </h1>
 
-      <form onSubmit={create} className={`${CARD} space-y-6`}>
-        <h2 className="text-xs font-black uppercase tracking-widest text-brick">New account</h2>
+      <form onSubmit={save} className={`${CARD} space-y-6`}>
+        <h2 className="text-xs font-black uppercase tracking-widest text-brick">
+          {editing ? `Edit ${editing.username}` : "New account"}
+        </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Field label="Username">
-            <input className={FIELD} value={form.username} onChange={set("username")} required minLength={3} autoComplete="off" />
-          </Field>
-          <Field label="Initial password">
-            <input className={FIELD} type="password" value={form.password} onChange={set("password")} required minLength={8} autoComplete="new-password" />
-          </Field>
+          {!editing && (
+          <>
+            <Field label="Username">
+              <input className={FIELD} value={form.username} onChange={set("username")} required minLength={3} autoComplete="off" />
+            </Field>
+            <Field label="Initial password">
+              <input className={FIELD} type="password" value={form.password} onChange={set("password")} required minLength={8} autoComplete="new-password" />
+            </Field>
+          </>
+          )}
           <Field label="Email (optional)">
             <input className={FIELD} type="email" value={form.email} onChange={set("email")} />
           </Field>
@@ -234,8 +285,13 @@ const Accounts: React.FC = () => {
           disabled={busy}
           className="px-10 py-3 bg-brick text-white rounded-institutional text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
         >
-          Create account
+          {editing ? "Save changes" : "Create account"}
         </button>
+        {editing && (
+          <button type="button" onClick={stopEditing} className="ml-4 text-xs font-bold">
+            Cancel
+          </button>
+        )}
       </form>
 
       <div className="institutional-table-container overflow-x-auto">
@@ -247,12 +303,18 @@ const Accounts: React.FC = () => {
               <th>College · department</th>
               <th>Added roles</th>
               <th>Password</th>
+              <th>Account</th>
             </tr>
           </thead>
           <tbody>
             {accounts.map((account) => (
               <tr key={account.id}>
-                <td className="font-mono text-brick font-black">{account.username}</td>
+                <td className="font-mono text-brick font-black">
+                  {account.username}
+                  {account.disabled && (
+                    <span className="ml-2 text-[10px] uppercase text-status-error">Disabled</span>
+                  )}
+                </td>
                 <td className="text-sm font-bold">
                   {ROLE_NAMES[account.roleCode] ?? account.roleCode}
                 </td>
@@ -307,6 +369,16 @@ const Accounts: React.FC = () => {
                       className="text-xs font-bold text-brick underline"
                     >
                       Reset
+                    </button>
+                  )}
+                </td>
+                <td className="whitespace-nowrap space-x-3">
+                  <button type="button" onClick={() => startEditing(account)} className="text-xs font-bold text-brick underline">
+                    Edit
+                  </button>
+                  {account.username !== me?.username && (
+                    <button type="button" disabled={busy} onClick={() => setDisabled(account)} className="text-xs font-bold text-brick underline">
+                      {account.disabled ? "Enable" : "Disable"}
                     </button>
                   )}
                 </td>
