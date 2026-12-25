@@ -3,17 +3,17 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { audit } from '../../db/audit.js';
 import type { Db } from '../../db/index.js';
 import { given, insertRow, updateRow } from '../../db/write.js';
-import { requireAdmin } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
 import { integer, object, pathId, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 type ById = { Params: { id: string } };
 
 export function collegeRoutes(app: FastifyInstance, db: Db) {
   const select = () => db.selectFrom('centre').select(['id', 'Code as code', 'name', 'type', 'state']);
   const change = async (request: FastifyRequest) => ({
-    request, actor: await getActor(db, request), table: 'centre', key: 'id',
+    request, actor: request.actor, table: 'centre', key: 'id',
   });
   const existing = async (id: number) => {
     const row = await select().where('id', '=', id).executeTakeFirst();
@@ -30,32 +30,32 @@ export function collegeRoutes(app: FastifyInstance, db: Db) {
   };
 
   for (const base of ['/centre', '/college']) {
-    app.get(`${base}/get`, async () => select().orderBy('id').execute());
+    app.get(`${base}/get`, allow('signed-in'), async () => select().orderBy('id').execute());
 
-    app.post(`${base}/post`, async (request) => {
+    app.post(`${base}/post`, allow('org.write'), async (request) => {
       const values = fields(request.body);
+      check('college', values);
       const context = await change(request);
-      requireAdmin(context.actor);
       if (!values.Code) throw new ApiError(400, 'INVALID_ARGUMENT', 'DIV-VIOLATION: Centre Code is mandatory');
       await insertRow(db, context, Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v ?? null])));
       return 'Centre added successfully';
     });
 
-    app.put<ById>(`${base}/update/:id`, async (request) => {
+    app.put<ById>(`${base}/update/:id`, allow('org.write'), async (request) => {
       const id = pathId(request.params.id);
-      const { Code, name, type, state } = fields(request.body);
+      const sent = fields(request.body);
+      check('college', sent);
+      const { Code, name, type, state } = sent;
       await existing(id);
       const context = await change(request);
-      requireAdmin(context.actor);
       await updateRow(db, context, id, given({ Code, name, type, state }));
       return existing(id);
     });
 
-    app.delete<ById>(`${base}/delete/:id`, async (request) => {
+    app.delete<ById>(`${base}/delete/:id`, allow('org.write'), async (request) => {
       const id = pathId(request.params.id);
       await existing(id);
       const context = await change(request);
-      requireAdmin(context.actor);
       await removeCollege(db, context, id);
       return 'Centre deleted successfully';
     });

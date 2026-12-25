@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
+import { sessionIdentity, type Authenticate } from './auth/session.js';
 import type { Config } from './config.js';
 import type { Db } from './db/index.js';
 import { algorithmRoutes } from './modules/algorithm/routes.js';
@@ -18,8 +19,11 @@ import { userRoutes } from './modules/users/routes.js';
 import { registerCors } from './plugins/cors.js';
 import { unreadable } from './plugins/body.js';
 import { registerErrors } from './plugins/errors.js';
+import { registerAccess } from './plugins/permissions.js';
 
-export function buildApp(db: Db, config: Pick<Config, 'frontendOrigin'>) {
+export function buildApp(
+  db: Db, config: Pick<Config, 'frontendOrigin'>, authenticate: Authenticate = sessionIdentity,
+) {
   const app = Fastify({ logger: { level: 'warn' }, genReqId: () => randomUUID() });
 
   // Only JSON is accepted. Deletes may send the JSON type with nothing after it.
@@ -36,6 +40,7 @@ export function buildApp(db: Db, config: Pick<Config, 'frontendOrigin'>) {
 
   registerCors(app, config.frontendOrigin);
   registerErrors(app, db);
+  registerAccess(app, db, authenticate);
 
   // Clients expect exactly these two content types.
   app.addHook('onSend', async (_request, reply, payload) => {
@@ -47,9 +52,10 @@ export function buildApp(db: Db, config: Pick<Config, 'frontendOrigin'>) {
   });
 
   for (const routes of [
-    userRoutes, collegeRoutes, departmentRoutes, programRoutes, courseRoutes, studentRoutes, staffRoutes,
+    collegeRoutes, departmentRoutes, programRoutes, courseRoutes, studentRoutes, staffRoutes,
     venueRoutes, registrationRoutes, constraintRoutes, settingsRoutes, periodRoutes, algorithmRoutes,
   ]) routes(app, db);
+  userRoutes(app, db, config.frontendOrigin.startsWith('https:'));
 
   return app;
 }

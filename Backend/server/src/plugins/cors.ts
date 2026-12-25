@@ -12,6 +12,7 @@ export function registerCors(app: FastifyInstance, allowed: string) {
       return reply;
     }
     reply.header('access-control-allow-origin', origin).header('vary', 'Origin');
+    reply.header('access-control-allow-credentials', 'true');
 
     const wanted = request.headers['access-control-request-method'];
     if (request.method !== 'OPTIONS' || wanted === undefined) return;

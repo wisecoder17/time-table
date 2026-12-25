@@ -1,10 +1,11 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Db } from '../../db/index.js';
 import { deleteRow, given, insertRow, updateRow } from '../../db/write.js';
-import { requireAdminOrRep, requireScope, requireTarget } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
+import { requireScope, requireTarget } from '../../plugins/access.js';
 import { integer, linkedId, object, pathId, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 type ById = { Params: { id: string } };
 
@@ -15,7 +16,7 @@ export function venueRoutes(app: FastifyInstance, db: Db) {
       'Preference as preference', 'actualcap as actualCapacity', 'InUse as inUse',
     ]);
   const change = async (request: FastifyRequest) => ({
-    request, actor: await getActor(db, request), table: 'venue', key: 'ID',
+    request, actor: request.actor, table: 'venue', key: 'ID',
   });
   const existing = async (id: number) => {
     const row = await select().where('ID', '=', id).executeTakeFirst();
@@ -31,38 +32,37 @@ export function venueRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
-  app.get('/venue/get', async () => select().orderBy('ID').execute());
+  app.get('/venue/get', allow('signed-in'), async () => select().orderBy('ID').execute());
 
-  app.post('/venue/post', async (request) => {
+  app.post('/venue/post', allow('venues.write'), async (request) => {
     const values = fields(request.body);
+    check('venue', values);
     if (values.cenID == null) {
       throw new ApiError(400, 'INVALID_ARGUMENT', 'DIV-VIOLATION: Venue MUST be assigned to a College (cenID)');
     }
     const context = await change(request);
-    requireAdminOrRep(context.actor);
     await requireScope(db, context.actor, null, values.cenID);
     await requireTarget(db, context.actor, null, values.cenID);
     await insertRow(db, context, Object.fromEntries(Object.entries(values).map(([k, v]) => [k, v ?? null])));
     return 'Venue added successfully';
   });
 
-  app.put<ById>('/venue/update/:id', async (request) => {
+  app.put<ById>('/venue/update/:id', allow('venues.write'), async (request) => {
     const id = pathId(request.params.id);
     const values = fields(request.body);
+    check('venue', values);
     const current = await existing(id);
     const context = await change(request);
-    requireAdminOrRep(context.actor);
     await requireScope(db, context.actor, null, current.centreId);
     if (values.cenID != null) await requireTarget(db, context.actor, null, values.cenID);
     await updateRow(db, context, id, given(values));
     return existing(id);
   });
 
-  app.delete<ById>('/venue/delete/:id', async (request) => {
+  app.delete<ById>('/venue/delete/:id', allow('venues.write'), async (request) => {
     const id = pathId(request.params.id);
     const current = await existing(id);
     const context = await change(request);
-    requireAdminOrRep(context.actor);
     await requireScope(db, context.actor, null, current.centreId);
     await deleteRow(db, context, id);
     return 'Venue deleted successfully';

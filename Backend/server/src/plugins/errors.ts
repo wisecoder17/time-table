@@ -2,7 +2,6 @@ import type { FastifyError, FastifyInstance, FastifyRequest, HTTPMethods } from 
 import { audit } from '../db/audit.js';
 import { nowLocal } from '../db/dates.js';
 import type { Db } from '../db/index.js';
-import { getActor } from './actor.js';
 
 export class ApiError extends Error {
   constructor(readonly status: number, readonly errorCode: string, message: string) {
@@ -61,9 +60,9 @@ export function registerErrors(app: FastifyInstance, db: Db) {
     if (request.method !== 'GET' && route && route !== '/users/login') {
       // Best effort: the refusal must reach the caller even if it cannot be logged.
       try {
-        await audit(db, request, await getActor(db, request), {
+        await audit(db, request, request.actor ?? null, {
           action: 'request', type: `${request.method} ${route}`, id: (request.params as { id?: string })?.id ?? (request.params as { '*'?: string })?.['*'],
-          outcome: status === 403 ? 'denied' : 'failed', reason: message,
+          outcome: status === 401 || status === 403 ? 'denied' : 'failed', reason: message,
         });
       } catch (failure) {
         request.log.error(failure);

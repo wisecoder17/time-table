@@ -1,10 +1,11 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Db } from '../../db/index.js';
 import { deleteRow, given, insertRow, updateRow, utcNow } from '../../db/write.js';
-import { requireScope } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
+import { repCollege, requireScope, universityWide } from '../../plugins/access.js';
 import { integer, link, missing, object, pathId, text, type Body } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import type { Actor } from '../../plugins/actor.js';
+import { allow } from '../../plugins/permissions.js';
 
 type ById = { Params: { id: string } };
 
@@ -20,7 +21,7 @@ const reference = (body: Body, field: string, key: string) => {
 
 export function registrationRoutes(app: FastifyInstance, db: Db) {
   const change = async (request: FastifyRequest, table: string, key: string) => ({
-    request, actor: await getActor(db, request), table, key,
+    request, actor: request.actor, table, key,
   });
   const student = async (matric: string) => {
     const row = await db
@@ -53,7 +54,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return row;
   };
 
-  app.post('/registration/post', async (request) => {
+  app.post('/registration/post', allow('students.write'), async (request) => {
     const body = object(request.body);
     const matric = reference(body, 'student', 'matricNo');
     const code = reference(body, 'course', 'code');
@@ -87,7 +88,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return 'Registration successful';
   });
 
-  app.put<ById>('/registration/update/:id', async (request) => {
+  app.put<ById>('/registration/update/:id', allow('students.write'), async (request) => {
     const id = pathId(request.params.id);
     const body = object(request.body);
     const session = text(body, 'session') ?? null;
@@ -104,7 +105,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return existingCourse(id);
   });
 
-  app.delete<ById>('/registration/delete/:id', async (request) => {
+  app.delete<ById>('/registration/delete/:id', allow('students.write'), async (request) => {
     const id = pathId(request.params.id);
     const found = await student((await existingCourse(id)).studentId);
     const context = await change(request, 'registration', 'regIDMC');
@@ -113,7 +114,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return 'Registration deleted successfully';
   });
 
-  app.post('/sem/reg', async (request) => {
+  app.post('/sem/reg', allow('students.write'), async (request) => {
     const body = object(request.body);
     const matric = reference(body, 'student', 'matricNo');
     const session = text(body, 'session') ?? null;
@@ -130,7 +131,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return 'Student semester registered successfully';
   });
 
-  app.put<ById>('/sem/update/:id', async (request) => {
+  app.put<ById>('/sem/update/:id', allow('students.write'), async (request) => {
     const id = pathId(request.params.id);
     const body = object(request.body);
     const changes = given({ session: text(body, 'session'), semester: integer(body, 'semester'), level: integer(body, 'level') });
@@ -141,7 +142,7 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return existingSemester(id);
   });
 
-  app.delete<ById>('/sem/delete/:id', async (request) => {
+  app.delete<ById>('/sem/delete/:id', allow('students.write'), async (request) => {
     const id = pathId(request.params.id);
     const found = await student((await existingSemester(id)).studentId);
     const context = await change(request, 'student_semester_registration', 'id');
@@ -150,7 +151,24 @@ export function registrationRoutes(app: FastifyInstance, db: Db) {
     return 'Student semester registration deleted successfully';
   });
 
-  app.get('/registration/get', async () => courseRegistration().orderBy('regIDMC').execute());
+  // A rep sees the registrations of the students they can see.
+  const visible = (actor: Actor) => {
+    let query = db.selectFrom('student').select('matricNo');
+    const college = repCollege(actor);
+    if (college !== null) query = query.where('cenID', '=', college);
+    else query = query.where('deptID', '=', actor.departmentId ?? -1);
+    return query;
+  };
 
-  app.get('/sem/get', async () => semesterRegistration().orderBy('id').execute());
+  app.get('/registration/get', allow('students.read'), async (request) => {
+    let query = courseRegistration().orderBy('regIDMC');
+    if (!universityWide(request.actor)) query = query.where('matricNo', 'in', visible(request.actor!));
+    return query.execute();
+  });
+
+  app.get('/sem/get', allow('students.read'), async (request) => {
+    let query = semesterRegistration().orderBy('id');
+    if (!universityWide(request.actor)) query = query.where('student_id', 'in', visible(request.actor!));
+    return query.execute();
+  });
 }

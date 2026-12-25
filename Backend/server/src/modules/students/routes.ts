@@ -2,10 +2,12 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { audit } from '../../db/audit.js';
 import type { Db } from '../../db/index.js';
 import { given, insertRow, updateRow } from '../../db/write.js';
-import { requireScope, requireTarget } from '../../plugins/access.js';
-import { getActor, type Actor } from '../../plugins/actor.js';
+import { repCollege, requireScope, requireTarget, universityWide } from '../../plugins/access.js';
+import type { Actor } from '../../plugins/actor.js';
 import { integer, linkedId, missing, object, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 // Matric numbers may contain "/", so these routes take the rest of the path.
 type ByMatric = { Params: { '*': string } };
@@ -17,7 +19,7 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
       'Programme as programme',
     ]);
   const change = async (request: FastifyRequest) => ({
-    request, actor: await getActor(db, request), table: 'student', key: 'matricNo',
+    request, actor: request.actor, table: 'student', key: 'matricNo',
   });
   const find = (matric: string) => select().where('matricNo', '=', matric).executeTakeFirst();
   const existing = async (matric: string) => {
@@ -34,25 +36,26 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
-  // A college rep sees the college; a department rep or staff member sees the department.
+  // A college rep sees the college; a department rep sees the department.
   const scopeOf = (actor: Actor) => {
-    if (actor.role === 'AD') return 'all' as const;
-    if (actor.role === 'CR' && actor.collegeId !== null) return { column: 'cenID' as const, id: actor.collegeId };
+    if (universityWide(actor)) return 'all' as const;
+    const college = repCollege(actor);
+    if (college !== null) return { column: 'cenID' as const, id: college };
     if (actor.departmentId !== null) return { column: 'deptID' as const, id: actor.departmentId };
     return null;
   };
 
-  app.get('/student/get', async (request) => {
-    const actor = await getActor(db, request);
-    const scope = actor && scopeOf(actor);
+  app.get('/student/get', allow('students.read'), async (request) => {
+    const scope = scopeOf(request.actor!);
     if (!scope) return [];
     let query = select().orderBy('matricNo');
     if (scope !== 'all') query = query.where(scope.column, '=', scope.id);
     return query.execute();
   });
 
-  app.post('/student/post', async (request) => {
+  app.post('/student/post', allow('students.write'), async (request) => {
     const values = fields(request.body);
+    check('student', values);
     const { matricNo, cenID } = values;
     if (cenID == null) {
       throw new ApiError(400, 'INVALID_ARGUMENT', 'DIV-VIOLATION: Student MUST be assigned to a College (cenID)');
@@ -75,8 +78,9 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     return 'Student added successfully';
   });
 
-  app.put<ByMatric>('/student/update/*', async (request) => {
+  app.put<ByMatric>('/student/update/*', allow('students.write'), async (request) => {
     const values = fields(request.body);
+    check('student', values);
     const current = await existing(request.params['*']);
     const context = await change(request);
     await requireScope(db, context.actor, current.departmentId, current.collegeId);
@@ -91,7 +95,7 @@ export function studentRoutes(app: FastifyInstance, db: Db) {
     return existing(current.matricNo);
   });
 
-  app.delete<ByMatric>('/student/delete/*', async (request) => {
+  app.delete<ByMatric>('/student/delete/*', allow('students.delete'), async (request) => {
     const current = await existing(request.params['*']);
     const context = await change(request);
     await requireScope(db, context.actor, current.departmentId, current.collegeId);

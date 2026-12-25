@@ -3,10 +3,8 @@ import { offsetDateTime } from '../../db/dates.js';
 import type { Db } from '../../db/index.js';
 import type { Database } from '../../db/types.js';
 import { insertRow, utcNow } from '../../db/write.js';
-import { requireAdmin } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
 import { object, text, unreadable } from '../../plugins/body.js';
-import { denied } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
 
 const RULES = {
   periodIncE: 'period_inc_e', periodExcE: 'period_exc_e', venueIncE: 'venue_inc_e', venueExcE: 'venue_exc_e',
@@ -48,19 +46,17 @@ const dto = (row: Database['constraint_table']) => ({
 });
 
 export function constraintRoutes(app: FastifyInstance, db: Db) {
-  app.get('/constraint/get/latest', async (_request, reply) => {
+  app.get('/constraint/get/latest', allow('signed-in'), async (_request, reply) => {
     const row = await db.selectFrom('constraint_table').selectAll().orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row ? dto(row) : reply.code(200).send();
   });
 
-  app.get('/constraint/history', async (request) => {
-    const actor = await getActor(db, request);
-    if (actor?.role !== 'AD') throw denied();
+  app.get('/constraint/history', allow('cycle.history'), async () => {
     const rows = await db.selectFrom('constraint_table').selectAll().orderBy('record_date', 'desc').orderBy('id').execute();
     return rows.map(dto);
   });
 
-  app.post('/constraint/add', async (request) => {
+  app.post('/constraint/add', allow('cycle.write'), async (request) => {
     const body = object(request.body);
     const sent = 'name' in body ? (text(body, 'name') ?? '') : 'Untitled Snapshot';
     const values: Record<string, unknown> = {
@@ -68,8 +64,7 @@ export function constraintRoutes(app: FastifyInstance, db: Db) {
       record_date: storedTime(body.recordDate),
     };
     for (const [field, column] of Object.entries(RULES)) values[column] = text(body, field) ?? null;
-    const actor = await getActor(db, request);
-    requireAdmin(actor);
+    const { actor } = request;
     await insertRow(db, { request, actor, table: 'constraint_table', key: 'id' }, values);
     return 'Constraints saved successfully';
   });

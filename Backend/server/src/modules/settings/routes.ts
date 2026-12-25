@@ -4,10 +4,10 @@ import { offsetDateTime } from '../../db/dates.js';
 import type { Db } from '../../db/index.js';
 import type { Database } from '../../db/types.js';
 import { insertRow, utcNow } from '../../db/write.js';
-import { requireAdmin } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
 import { flag as bit, integer, object, text, unreadable, type Body } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 export const generalDto = (row: Database['general_settings']) => ({
   id: row.id,
@@ -69,25 +69,25 @@ const localDate = (date: Date) =>
 const flag = (value: number | null) => (value === null ? null : value !== 0);
 
 export function settingsRoutes(app: FastifyInstance, db: Db) {
-  app.get('/settings/general', async (_request, reply) => {
+  app.get('/settings/general', allow('signed-in'), async (_request, reply) => {
     const row = await db.selectFrom('general_settings').selectAll().orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row ? generalDto(row) : reply.code(200).send();
   });
 
-  app.get('/settings/general/history', async () =>
+  app.get('/settings/general/history', allow('cycle.history'), async () =>
     (await db.selectFrom('general_settings').selectAll().orderBy('id', 'desc').execute()).map(generalDto),
   );
 
-  app.get('/output/get', async (_request, reply) => {
+  app.get('/output/get', allow('signed-in'), async (_request, reply) => {
     const row = await db.selectFrom('output_tab').selectAll().orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row ? outputDto(row) : reply.code(200).send();
   });
 
-  app.get('/output/history', async () =>
+  app.get('/output/history', allow('cycle.history'), async () =>
     (await db.selectFrom('output_tab').selectAll().orderBy('id').execute()).map(outputDto),
   );
 
-  app.get('/examtab/get', async () => {
+  app.get('/examtab/get', allow('signed-in'), async () => {
     const rows = await db.selectFrom('examtab').selectAll().orderBy('id').execute();
     return rows.map((row) => ({
       id: row.id, schedulePolicy: row.schedule_policy, maxExaml: row.max_examl, minExaml: row.min_examl,
@@ -95,7 +95,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     }));
   });
 
-  app.get('/optimization/get', async () => {
+  app.get('/optimization/get', allow('signed-in'), async () => {
     const rows = await db.selectFrom('optimization_settings').selectAll().orderBy('id').execute();
     return rows.map((row) => ({
       id: row.id, displayProgress: flag(row.display_progress), optTime: row.opt_time,
@@ -105,12 +105,11 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
   });
 
   const save = async (request: FastifyRequest, table: string, values: Record<string, unknown>) => {
-    const actor = await getActor(db, request);
-    requireAdmin(actor);
+    const { actor } = request;
     return insertRow(db, { request, actor, table, key: 'id' }, values);
   };
 
-  app.post('/settings/general', async (request) => {
+  app.post('/settings/general', allow('cycle.write'), async (request) => {
     const body = object(request.body);
     const start = instant(body, 'startDate');
     const end = instant(body, 'endDate');
@@ -127,11 +126,12 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
       exam_level: or('examLevel', text(body, 'examLevel') ?? null, '100,200,300,400,500'),
       exam_weeks: or('examWeeks', integer(body, 'examWeeks') ?? null, 2),
     };
-    const actor = await getActor(db, request);
-    requireAdmin(actor);
+    const { actor } = request;
     if (!start || !end) {
       throw new ApiError(400, 'INVALID_ARGUMENT', 'DIV-VIOLATION: Exam start and end dates are required.');
     }
+    if (end < start) throw new ApiError(400, 'INVALID_ARGUMENT', 'The exam end date is before the start date.');
+    check('settings', values);
     const id = await insertRow(db, { request, actor, table: 'general_settings', key: 'id' }, {
       ...values, start_date: localDate(start), end_date: localDate(end),
     });
@@ -140,7 +140,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     return { ...generalDto(row), startDate: sent(start), endDate: sent(end) };
   });
 
-  app.post('/output/save', async (request) => {
+  app.post('/output/save', allow('cycle.write'), async (request) => {
     const body = object(request.body);
     const values: Record<string, unknown> = { created_at: utcNow() };
     for (const [field, column] of Object.entries(OUTPUT_FIELDS)) values[column] = integer(body, field) ?? null;
@@ -148,7 +148,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     return 'Output settings saved';
   });
 
-  app.post('/examtab/post', async (request) => {
+  app.post('/examtab/post', allow('cycle.write'), async (request) => {
     const body = object(request.body);
     await save(request, 'examtab', {
       schedule_policy: integer(body, 'schedulePolicy') ?? null,
@@ -159,7 +159,7 @@ export function settingsRoutes(app: FastifyInstance, db: Db) {
     return 'Exam tab settings saved';
   });
 
-  app.post('/optimization/save', async (request) => {
+  app.post('/optimization/save', allow('cycle.write'), async (request) => {
     const body = object(request.body);
     await save(request, 'optimization_settings', {
       display_progress: bit(body, 'displayProgress') ?? null,

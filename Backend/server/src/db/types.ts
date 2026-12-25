@@ -4,6 +4,8 @@
 
 export interface Database {
   role: { id: number; code: string };
+  user_session: { token_hash: string; user_id: number; expires_at: string };
+  user_role: { user_id: number; role_id: number };
   users: {
     id: number; username: string; password: string; role_id: number;
     college_id: number | null; department_id: number | null; staff_id: number | null; email: string | null;

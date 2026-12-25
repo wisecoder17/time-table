@@ -2,15 +2,16 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Db } from '../../db/index.js';
 import { deleteRow, given, insertRow, updateRow } from '../../db/write.js';
-import { getActor } from '../../plugins/actor.js';
 import { integer, missing, object, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 type ById = { Params: { id: string } };
 
 export function courseRoutes(app: FastifyInstance, db: Db) {
   const change = async (request: FastifyRequest) => ({
-    request, actor: await getActor(db, request), table: 'course', key: 'code',
+    request, actor: request.actor, table: 'course', key: 'code',
   });
   const dto = (row: { code: string; title: string | null; unit: number | null; semester: number | null; enCount: number | null }) => ({
     id: row.code, code: row.code, title: row.title, unit: row.unit, semester: row.semester, enrollmentCount: row.enCount,
@@ -29,10 +30,11 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
-  app.get('/course/get', async () => (await db.selectFrom('course').selectAll().orderBy('code').execute()).map(dto));
+  app.get('/course/get', allow('signed-in'), async () => (await db.selectFrom('course').selectAll().orderBy('code').execute()).map(dto));
 
-  app.post('/course/done', async (request) => {
+  app.post('/course/done', allow('courses.write'), async (request) => {
     const values = fields(request.body);
+    check('course', values);
     const { code } = values;
     if (code == null) throw missing();
     if (await find(code)) {
@@ -45,8 +47,9 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     return 'Course added successfully';
   });
 
-  app.put<ById>('/course/update/:id', async (request) => {
+  app.put<ById>('/course/update/:id', allow('courses.write'), async (request) => {
     const values = fields(request.body);
+    check('course', values);
     const current = await existing(request.params.id);
     if (values.code != null && values.code !== current.code) {
       throw new ApiError(400, 'BAD_REQUEST', 'A course code cannot be changed.');
@@ -56,7 +59,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     return dto(await existing(current.code));
   });
 
-  app.delete<ById>('/course/delete/:id', async (request) => {
+  app.delete<ById>('/course/delete/:id', allow('courses.write'), async (request) => {
     const current = await existing(request.params.id);
     await deleteRow(db, await change(request), current.code);
     return 'Course deleted successfully';

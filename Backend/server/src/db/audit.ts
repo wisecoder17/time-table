@@ -30,8 +30,7 @@ export async function audit(db: Kysely<any>, request: FastifyRequest, actor: Act
       actor_role: actor?.role ?? null,
       actor_college_id: actor?.collegeId ?? null,
       actor_department_id: actor?.departmentId ?? null,
-      // The caller is only named by a header until there is a sign-in.
-      identity_verified: 0,
+      identity_verified: actor?.verified ? 1 : 0,
       action: entry.action,
       record_type: entry.type,
       record_id: entry.id === undefined || entry.id === null ? null : String(entry.id).slice(0, 100),

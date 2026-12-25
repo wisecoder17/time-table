@@ -1,15 +1,19 @@
 import bcrypt from 'bcryptjs';
 import type { FastifyInstance } from 'fastify';
 import type { Db } from '../../db/index.js';
-import { insertRow, utcNow } from '../../db/write.js';
-import { requireScope, requireTarget } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
-import { linkedId, missing, object, text } from '../../plugins/body.js';
-import { ApiError } from '../../plugins/errors.js';
+import { endSession, startSession } from '../../auth/session.js';
+import { loginThrottle } from '../../auth/throttle.js';
+import { audit } from '../../db/audit.js';
+import { utcNow } from '../../db/write.js';
+import { linkedId, missing, object, text, unreadable } from '../../plugins/body.js';
+import { ApiError, denied } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 const BAD_LOGIN = 'Invalid username or password';
 
-export function userRoutes(app: FastifyInstance, db: Db) {
+export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean) {
+  const throttle = loginThrottle();
   const users = () =>
     db
       .selectFrom('users')
@@ -30,14 +34,28 @@ export function userRoutes(app: FastifyInstance, db: Db) {
     email: user.email,
   });
 
-  app.get('/users/all', async () => (await users().orderBy('users.id').execute()).map(dto));
+  app.get('/users/all', allow('users.read'), async (request) => {
+    const actor = request.actor!;
+    let query = users().orderBy('users.id');
+    if (!actor.roles.includes('AD')) {
+      if (actor.collegeId === null) return [];
+      query = query.where('users.college_id', '=', actor.collegeId);
+    }
+    return (await query.execute()).map(dto);
+  });
 
-  app.get<{ Params: { username: string } }>('/users/:username', async (request, reply) => {
+  // People see their own account; a college rep also sees those of the college.
+  app.get<{ Params: { username: string } }>('/users/:username', allow('signed-in'), async (request, reply) => {
+    const actor = request.actor!;
     const user = await users().where('users.username', '=', request.params.username).executeTakeFirst();
+    const own = user?.id === actor.id;
+    const ofCollege = actor.roles.includes('CR') && actor.collegeId !== null && user?.college_id === actor.collegeId;
+    if (!own && !ofCollege && !actor.roles.includes('AD')) throw denied();
     return user ? dto(user) : reply.code(404).send();
   });
 
-  app.post('/users/register', async (request) => {
+  const register = { config: { permission: 'users.manage', firstAccount: true } } as const;
+  app.post('/users/register', register, async (request) => {
     const body = object(request.body);
     const username = text(body, 'username') ?? null;
     const password = text(body, 'password') ?? null;
@@ -47,47 +65,53 @@ export function userRoutes(app: FastifyInstance, db: Db) {
     const staffId = linkedId(body, 'staff') ?? null;
     const email = text(body, 'email') ?? null;
 
-    const actor = await getActor(db, request);
-    const role = roleId === null
-      ? undefined
-      : await db.selectFrom('role').select('code').where('id', '=', roleId).executeTakeFirst();
-    // The very first account needs no rights, so that a new installation can be set up.
-    if (await db.selectFrom('users').select('id').limit(1).executeTakeFirst()) {
-      await requireScope(db, actor, departmentId, collegeId);
-      if (actor!.role !== 'AD' && actor!.role !== 'CR') {
-        throw new ApiError(403, 'ACCESS_DENIED', 'ACCESS-DENIED: Only Admin or College Rep can manage users.');
-      }
-      await requireTarget(db, actor, departmentId, collegeId);
-      if (actor!.role !== 'AD' && role?.code.toUpperCase() === 'AD') {
-        throw new ApiError(403, 'ACCESS_DENIED', 'Only an administrator can create an administrator.');
-      }
-    }
+    const { actor } = request;
     if (username === null || password === null || roleId === null) throw missing();
+    check('account', { username, password });
 
     // Existing accounts use the "$2a$" form of the hash, so new ones match.
     const hashed = (await bcrypt.hash(password, 10)).replace(/^\$2b\$/, '$2a$');
-    const id = await insertRow(db, { request, actor, table: 'users', key: 'id' }, {
-      username, password: hashed, role_id: roleId, college_id: collegeId, department_id: departmentId,
-      staff_id: staffId, email, created_at: utcNow(),
+    const id = await db.transaction().execute(async (trx) => {
+      const first = !(await trx.selectFrom('users').select('id').limit(1).executeTakeFirst());
+      const result = await trx.insertInto('users').values({
+        username, password: hashed, role_id: roleId, college_id: collegeId, department_id: departmentId,
+        staff_id: staffId, email, created_at: utcNow(),
+      } as never).executeTakeFirstOrThrow();
+      const newId = Number(result.insertId);
+      // The first account sets the installation up, so it can also run the exam cycle.
+      const officer = first
+        ? await trx.selectFrom('role').select('id').where('code', '=', 'EO').executeTakeFirst()
+        : undefined;
+      if (officer) await trx.insertInto('user_role').ignore().values({ user_id: newId, role_id: officer.id }).execute();
+      const after = await trx.selectFrom('users').selectAll().where('id', '=', newId).executeTakeFirst();
+      await audit(trx, request, actor, { action: 'create', type: 'users', id: newId, after });
+      return newId;
     });
     return {
       id, username, roleId, roleCode: null, collegeId, departmentId, staffId, email,
     };
   });
 
-  app.post('/users/login', async (request, reply) => {
+  app.post('/users/login', allow('public'), async (request, reply) => {
     const input = request.body;
     if (typeof input !== 'object' || input === null || Array.isArray(input)) {
       throw new ApiError(400, 'BAD_REQUEST', 'The request could not be read.');
     }
     const { username, password } = input as { username?: unknown; password?: unknown };
+    const attempt = `${request.ip}|${String(username).toLowerCase()}`;
+    throttle.check(attempt);
     const user = typeof username === 'string'
       ? await users().where('users.username', '=', username).executeTakeFirst()
       : undefined;
-    const refuse = () => reply.code(401).type('text/plain;charset=UTF-8').send(BAD_LOGIN);
+    const refuse = () => {
+      throttle.failed(attempt);
+      return reply.code(401).type('text/plain;charset=UTF-8').send(BAD_LOGIN);
+    };
     if (!user) return refuse();
     if (typeof password !== 'string') throw new ApiError(400, 'BAD_REQUEST', 'A password is required.');
     if (!(await bcrypt.compare(password, user.password))) return refuse();
+    throttle.succeeded(attempt);
+    await startSession(db, reply, user.id, secureCookies);
     return {
       id: user.id,
       username: user.username,
@@ -97,5 +121,50 @@ export function userRoutes(app: FastifyInstance, db: Db) {
       collegeId: user.college_id,
       departmentId: user.department_id,
     };
+  });
+
+  app.get('/auth/me', allow('signed-in'), async (request) => {
+    const actor = request.actor!;
+    const user = await users().where('users.id', '=', actor.id).executeTakeFirstOrThrow();
+    return { ...dto(user), roles: actor.roles, csrfToken: request.csrfToken };
+  });
+
+  app.post('/auth/logout', allow('signed-in'), async (request, reply) => {
+    await endSession(db, request, reply, secureCookies);
+    return { message: 'Signed out' };
+  });
+
+  // Sets the roles a person holds in addition to the account's own.
+  app.put<{ Params: { username: string } }>('/users/:username/roles', allow('users.manage'), async (request) => {
+    const sent = object(request.body).roles;
+    if (!Array.isArray(sent) || !sent.every((code) => typeof code === 'string')) throw unreadable();
+    const user = await users().where('users.username', '=', request.params.username).executeTakeFirst();
+    if (!user) throw new ApiError(404, 'NOT_FOUND', 'User not found.');
+    const known = await db.selectFrom('role').select(['id', 'code']).execute();
+    const wanted = [...new Set(sent.map((code: string) => code.toUpperCase()))].map((code) => {
+      const role = known.find((row) => row.code.toUpperCase() === code);
+      if (!role) throw new ApiError(400, 'BAD_REQUEST', 'That role does not exist.');
+      return role;
+    });
+    const extra = wanted.filter((role) => role.id !== user.role_id);
+
+    await db.transaction().execute(async (trx) => {
+      const held = async () =>
+        (await trx.selectFrom('user_role').innerJoin('role', 'role.id', 'user_role.role_id')
+          .select('role.code').where('user_role.user_id', '=', user.id).execute()).map((row) => row.code);
+      const before = await held();
+      await trx.deleteFrom('user_role').where('user_id', '=', user.id).execute();
+      for (const role of extra) await trx.insertInto('user_role').values({ user_id: user.id, role_id: role.id }).execute();
+
+      const admin = await trx.selectFrom('role').select('id').where('code', '=', 'AD').executeTakeFirstOrThrow();
+      const own = await trx.selectFrom('users').select('id').where('role_id', '=', admin.id).limit(1).executeTakeFirst();
+      const added = await trx.selectFrom('user_role').select('user_id').where('role_id', '=', admin.id).limit(1).executeTakeFirst();
+      if (!own && !added) throw new ApiError(409, 'CONFLICT', 'The last administrator cannot lose that role.');
+
+      await audit(trx, request, request.actor, {
+        action: 'update', type: 'user_role', id: user.id, before: { roles: before }, after: { roles: await held() },
+      });
+    });
+    return { username: user.username, roles: [...new Set([user.roleCode, ...extra.map((role) => role.code)])] };
   });
 }

@@ -1,33 +1,49 @@
-import type { FastifyRequest } from 'fastify';
+import type { Identity } from '../auth/session.js';
 import type { Db } from '../db/index.js';
 
 export interface Actor {
   id: number;
   username: string;
+  /** The account's own role. */
   role: string;
+  /** Every role held, including the account's own. */
+  roles: string[];
   collegeId: number | null;
   departmentId: number | null;
+  staffId: number | null;
+  verified: boolean;
 }
 
-/**
- * The only place that decides who is calling. The header is still trusted as
- * it stands: there is no sign-in yet, so this must not be exposed to a network.
- */
-export async function getActor(db: Db, request: FastifyRequest): Promise<Actor | null> {
-  const username = request.headers['x-actor-username'];
-  if (typeof username !== 'string') return null;
-  const user = await db
+declare module 'fastify' {
+  interface FastifyRequest {
+    actor: Actor | null;
+  }
+}
+
+export async function loadActor(db: Db, identity: Identity): Promise<Actor | null> {
+  let query = db
     .selectFrom('users')
     .innerJoin('role', 'role.id', 'users.role_id')
-    .select(['users.id', 'users.username', 'role.code', 'users.college_id', 'users.department_id'])
-    .where('users.username', '=', username)
-    .executeTakeFirst();
+    .select(['users.id', 'users.username', 'role.code', 'users.college_id', 'users.department_id', 'users.staff_id']);
+  if (identity.userId !== undefined) query = query.where('users.id', '=', identity.userId);
+  else query = query.where('users.username', '=', identity.username!);
+  const user = await query.executeTakeFirst();
   if (!user) return null;
+  const extra = await db
+    .selectFrom('user_role')
+    .innerJoin('role', 'role.id', 'user_role.role_id')
+    .select('role.code')
+    .where('user_role.user_id', '=', user.id)
+    .execute();
+  const role = user.code.toUpperCase();
   return {
     id: user.id,
     username: user.username,
-    role: user.code.toUpperCase(),
+    role,
+    roles: [...new Set([role, ...extra.map((row) => row.code.toUpperCase())])],
     collegeId: user.college_id,
     departmentId: user.department_id,
+    staffId: user.staff_id,
+    verified: identity.verified,
   };
 }

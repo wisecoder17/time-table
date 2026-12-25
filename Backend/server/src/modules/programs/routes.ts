@@ -1,10 +1,10 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Db } from '../../db/index.js';
 import { deleteRow, insertRow, updateRow } from '../../db/write.js';
-import { requireScope, requireTarget } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
 import { integer, linkedId, missing, object, pathId, text } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
+import { check } from '../../plugins/rules.js';
 
 type ById = { Params: { id: string } };
 
@@ -16,7 +16,7 @@ export function programRoutes(app: FastifyInstance, db: Db) {
       'EntryReq as entryRequirements',
     ]);
   const change = async (request: FastifyRequest) => ({
-    request, actor: await getActor(db, request), table: 'program', key: 'ID',
+    request, actor: request.actor, table: 'program', key: 'ID',
   });
   const existing = async (id: number) => {
     const row = await select().where('ID', '=', id).executeTakeFirst();
@@ -37,18 +37,17 @@ export function programRoutes(app: FastifyInstance, db: Db) {
     };
   };
 
-  app.get('/program/get', async () => select().orderBy('ID').execute());
+  app.get('/program/get', allow('signed-in'), async () => select().orderBy('ID').execute());
 
-  app.post('/program/post', async (request) => {
+  app.post('/program/post', allow('org.write'), async (request) => {
     const values = fields(request.body);
+    check('program', values);
     const body = object(request.body);
     if (values.DeptID === null) {
       throw new ApiError(400, 'INVALID_ARGUMENT', 'DIV-VIOLATION: Program MUST be assigned to a Department');
     }
     const CollegeID = linkedId(body, 'centre') ?? null;
     const context = await change(request);
-    await requireScope(db, context.actor, values.DeptID, CollegeID);
-    await requireTarget(db, context.actor, values.DeptID, CollegeID);
     await insertRow(db, context, {
       ...values, CollegeID, NameCode: text(body, 'nameCode') ?? null,
       newCodeID: integer(body, 'newCodeId') ?? null, CoordID: integer(body, 'coordinatorId') ?? null,
@@ -57,23 +56,21 @@ export function programRoutes(app: FastifyInstance, db: Db) {
   });
 
   // An update replaces these fields: one that is left out is cleared.
-  app.put<ById>('/program/update/:id', async (request) => {
+  app.put<ById>('/program/update/:id', allow('org.write'), async (request) => {
     const id = pathId(request.params.id);
     const values = fields(request.body);
+    check('program', values);
     const current = await existing(id);
     const context = await change(request);
-    if (current.departmentId !== null) await requireScope(db, context.actor, current.departmentId, null);
-    if (values.DeptID !== null) await requireTarget(db, context.actor, values.DeptID, null);
     if (values.Name === null) throw missing();
     await updateRow(db, context, id, values);
     return existing(id);
   });
 
-  app.delete<ById>('/program/delete/:id', async (request) => {
+  app.delete<ById>('/program/delete/:id', allow('org.write'), async (request) => {
     const id = pathId(request.params.id);
     const current = await existing(id);
     const context = await change(request);
-    if (current.departmentId !== null) await requireScope(db, context.actor, current.departmentId, null);
     await deleteRow(db, context, id);
     return 'Program deleted successfully';
   });

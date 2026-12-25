@@ -1,0 +1,71 @@
+// The one table of who may do what. Every route names one of these; which
+// records a college or department role reaches is decided in access.ts.
+import type { FastifyInstance } from 'fastify';
+import type { Authenticate } from '../auth/session.js';
+import type { Db } from '../db/index.js';
+import { loadActor } from './actor.js';
+import { ApiError, denied } from './errors.js';
+
+const PERMISSIONS = {
+  /** No sign-in needed. */
+  public: null,
+  /** Anyone signed in. */
+  'signed-in': 'any',
+  'users.read': ['AD', 'CR'],
+  'users.manage': ['AD'],
+  'org.write': ['AD'],
+  'venues.write': ['AD', 'EO', 'CR'],
+  'courses.write': ['AD', 'EO'],
+  'students.read': ['AD', 'EO', 'CR', 'DR'],
+  'students.write': ['AD', 'EO', 'CR'],
+  'students.delete': ['AD', 'EO'],
+  'staff.read': ['AD', 'EO', 'CR', 'DR', 'ST'],
+  'staff.write': ['AD', 'EO', 'CR'],
+  'staff.delete': ['AD', 'EO'],
+  'cycle.history': ['AD', 'EO'],
+  'cycle.write': ['EO'],
+} as const;
+
+export type Permission = keyof typeof PERMISSIONS;
+
+declare module 'fastify' {
+  interface FastifyContextConfig {
+    permission?: Permission;
+    /** Open to anyone while there are no accounts at all, to set up an installation. */
+    firstAccount?: boolean;
+  }
+  interface FastifyRequest {
+    csrfToken?: string;
+  }
+}
+
+/** Route options naming the permission a route needs. */
+export const allow = (permission: Permission) => ({ config: { permission } });
+
+export function registerAccess(app: FastifyInstance, db: Db, authenticate: Authenticate) {
+  app.decorateRequest('actor', null);
+
+  app.addHook('onRoute', (route) => {
+    if (!route.config?.permission) throw new Error(`Route ${route.method} ${route.url} names no permission`);
+  });
+
+  // Runs before the body is read, so an unknown caller learns nothing about the input rules.
+  app.addHook('onRequest', async (request) => {
+    const { url, config } = request.routeOptions;
+    if (!url) return;
+    const identity = await authenticate(db, request);
+    request.actor = identity ? await loadActor(db, identity) : null;
+    request.csrfToken = identity?.csrfToken;
+    const allowed = PERMISSIONS[config.permission!];
+    if (allowed === null) return;
+    if (config.firstAccount && !(await db.selectFrom('users').select('id').limit(1).executeTakeFirst())) return;
+    const { actor } = request;
+    if (!actor) throw new ApiError(401, 'UNAUTHENTICATED', 'Please sign in to continue.');
+    const changes = request.method !== 'GET' && request.method !== 'HEAD';
+    // Another site can make a browser send the cookie, but cannot read this value.
+    if (changes && identity!.csrfToken && request.headers['x-csrf-token'] !== identity!.csrfToken) {
+      throw new ApiError(403, 'ACCESS_DENIED', 'Your session could not be confirmed. Reload the page and try again.');
+    }
+    if (allowed !== 'any' && !actor.roles.some((role) => (allowed as readonly string[]).includes(role))) throw denied();
+  });
+}

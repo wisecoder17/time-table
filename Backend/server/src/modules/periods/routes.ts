@@ -6,10 +6,9 @@ import { localDateTime } from '../../db/dates.js';
 import type { Db } from '../../db/index.js';
 import type { Database } from '../../db/types.js';
 import { utcNow } from '../../db/write.js';
-import { requireAdmin } from '../../plugins/access.js';
-import { getActor } from '../../plugins/actor.js';
 import { flag, integer, object, pathId, text, unreadable } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
+import { allow } from '../../plugins/permissions.js';
 
 const DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 const DAY_MS = 86_400_000;
@@ -84,12 +83,12 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     schema: { querystring: { type: 'object', properties: { settingsId: { type: 'string', pattern: '^\\d*$' } } } },
   };
 
-  app.get<Query>('/api/periods/mapping', valid, async (request) => {
+  app.get<Query>('/api/periods/mapping', { ...valid, ...allow('signed-in') }, async (request) => {
     const settings = await settingsFor(request.query.settingsId);
     return settings ? periodMapping(settings) : EMPTY;
   });
 
-  app.get<Query>('/api/periods/exclusions/active', valid, async (request, reply) => {
+  app.get<Query>('/api/periods/exclusions/active', { ...valid, ...allow('signed-in') }, async (request, reply) => {
     const settings = await settingsFor(request.query.settingsId);
     if (!settings) return nothing(reply);
     const row = await db
@@ -99,7 +98,7 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     return row ? snapshotDto(row) : nothing(reply);
   });
 
-  app.get<Query>('/api/periods/exclusions/history', valid, async (request) => {
+  app.get<Query>('/api/periods/exclusions/history', { ...valid, ...allow('cycle.history') }, async (request) => {
     const settings = await settingsFor(request.query.settingsId);
     if (!settings) return [];
     const rows = await db
@@ -111,7 +110,7 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
 
   const invalid = (message: string) => new ApiError(400, 'INVALID_ARGUMENT', message);
 
-  app.post<Query>('/api/periods/exclusions', valid, async (request, reply) => {
+  app.post<Query>('/api/periods/exclusions', { ...valid, ...allow('cycle.write') }, async (request, reply) => {
     const body = object(request.body);
     const name = text(body, 'name') ?? null;
     const sent = body.excludedPeriods ?? [];
@@ -124,8 +123,7 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     const active = flag(body, 'setAsActive') === 1;
     const settings = await settingsFor(request.query.settingsId);
     if (!settings) return reply.code(400).type('text/plain;charset=UTF-8').send('GeneralSettings not found');
-    const actor = await getActor(db, request);
-    requireAdmin(actor);
+    const actor = request.actor!;
     if (!name || name.trim() === '') throw invalid('Snapshot name is required');
     const negative = excluded.find((period) => period < 0);
     if (negative !== undefined) throw invalid(`Period index cannot be negative: ${negative}`);
@@ -155,10 +153,9 @@ export function periodRoutes(app: FastifyInstance, db: Db) {
     return { id };
   });
 
-  app.put<{ Params: { id: string } }>('/api/periods/exclusions/:id/activate', async (request) => {
+  app.put<{ Params: { id: string } }>('/api/periods/exclusions/:id/activate', allow('cycle.write'), async (request) => {
     const id = pathId(request.params.id);
-    const actor = await getActor(db, request);
-    requireAdmin(actor);
+    const { actor } = request;
     const snapshot = await snapshotRow(db, id);
     if (!snapshot) throw new ApiError(404, 'NOT_FOUND', 'INTEGRITY-ERROR: Snapshot not found');
     await db.transaction().execute(async (trx) => {

@@ -18,8 +18,14 @@ describe('requests', () => {
     expect(response.statusCode).toBe(403);
   });
 
+  it('asks an unknown caller to sign in, whatever name header is sent', async () => {
+    const response = await app.inject({ url: '/course/get', headers: { 'x-actor-username': 'admin' } });
+    expect(response.statusCode).toBe(401);
+  });
+
   it('does not show internal errors to the client', async () => {
-    const response = await app.inject({ url: '/course/get' });
+    // A cookie makes the API look the session up, and this app has no database.
+    const response = await app.inject({ url: '/course/get', headers: { cookie: 'sid=anything' } });
     expect(response.statusCode).toBe(500);
     expect(response.json().message).toBe('Something went wrong on the server.');
   });
