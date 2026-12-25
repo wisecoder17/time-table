@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import StudentForm from "../Studentform";
 import StudentList from "../StudentList";
 
@@ -7,6 +7,9 @@ import StudentList from "../StudentList";
  * Orchestrates the enrollment and ledger management for student records.
  */
 const StudentsPage: React.FC = () => {
+  // Bumped on each enrolment so the ledger below loads again.
+  const [enrolled, setEnrolled] = useState(0);
+
   return (
     <>
       {/* Unified Institutional Sticky Header */}
@@ -38,7 +41,7 @@ const StudentsPage: React.FC = () => {
 
       <div className="space-y-12">
         <section>
-          <StudentForm />
+          <StudentForm onStudentform={() => setEnrolled((n) => n + 1)} />
         </section>
 
         <section>
@@ -49,7 +52,7 @@ const StudentsPage: React.FC = () => {
             </h2>
           </div>
           <div className="bg-surface rounded-institutional border border-brick/10 shadow-sm overflow-hidden">
-            <StudentList />
+            <StudentList key={enrolled} />
           </div>
         </section>
       </div>
