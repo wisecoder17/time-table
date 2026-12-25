@@ -82,6 +82,7 @@ const DashboardPage: React.FC = () => {
       label: "Enrolled Students",
       value: counts.students,
       icon: <FiUsers />,
+      hidden: !hasRole(user, "AD", "EO", "CR", "DR"),
     },
     {
       label: "Academic Courses",
