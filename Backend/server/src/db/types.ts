@@ -35,6 +35,13 @@ export interface Database {
   student_semester_registration: {
     id: number; student_id: string; session: string; semester: number; level: number | null; created_at: string | null;
   };
+  change_request: {
+    id: Generated<number>; type: string; category: string | null; kind: string | null; action: string | null;
+    record_key: string | null; records: string | null; before_value: string | null; proposed_value: string | null;
+    reason: string; status: string; requested_by: number | null; requested_name: string; college_id: number | null;
+    department_id: number | null; created_at: string; decided_by: number | null; decided_name: string | null;
+    decided_at: string | null; decision_note: string | null;
+  };
   constraint_table: {
     id: number; name: string | null; record_date: string | null;
     period_inc_e: string | null; period_exc_e: string | null; venue_inc_e: string | null; venue_exc_e: string | null;

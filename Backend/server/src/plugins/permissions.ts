@@ -17,6 +17,10 @@ const PERMISSIONS = {
   'venues.read': ['AD', 'EO', 'CR'],
   'venues.write': ['AD', 'EO'],
   'courses.write': ['AD', 'EO'],
+  /** Suggested changes and reports. Requesters see their own. */
+  'requests.read': ['AD', 'EO', 'CR', 'DR', 'ST'],
+  'requests.submit': ['CR', 'DR', 'ST'],
+  'requests.decide': ['AD', 'EO'],
   'students.read': ['AD', 'EO', 'CR', 'DR'],
   'students.write': ['AD', 'EO', 'CR'],
   'students.delete': ['AD', 'EO'],

@@ -15,9 +15,13 @@ export interface Change {
 const find = (db: Kysely<any>, { table, key }: Change, id: Key) =>
   db.selectFrom(table).selectAll().where(key, '=', id).executeTakeFirst();
 
+/** Joins the caller's transaction when there is one. */
+const together = <T>(db: Kysely<any>, work: (trx: Kysely<any>) => Promise<T>) =>
+  db.isTransaction ? work(db) : db.transaction().execute(work);
+
 /** `id` is given for tables whose key the caller chooses (course code, matric number). */
 export async function insertRow(db: Kysely<any>, change: Change, values: Record<string, unknown>, id?: Key) {
-  return db.transaction().execute(async (trx) => {
+  return together(db, async (trx) => {
     const result = await trx.insertInto(change.table).values(values).executeTakeFirstOrThrow();
     const newId = id ?? Number(result.insertId);
     await audit(trx, change.request, change.actor, {
@@ -29,7 +33,7 @@ export async function insertRow(db: Kysely<any>, change: Change, values: Record<
 
 export async function updateRow(db: Kysely<any>, change: Change, id: Key, values: Record<string, unknown>) {
   if (Object.keys(values).length === 0) return;
-  await db.transaction().execute(async (trx) => {
+  await together(db, async (trx) => {
     const before = await find(trx, change, id);
     await trx.updateTable(change.table).set(values).where(change.key, '=', id).execute();
     await audit(trx, change.request, change.actor, {

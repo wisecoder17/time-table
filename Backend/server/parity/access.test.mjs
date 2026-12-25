@@ -35,6 +35,13 @@ const BODIES = {
 
 // Routes the recorded Java system never had.
 const NEW_ROUTES = {
+  'GET /requests': { path: '/requests', fixture: 'base' },
+  'POST /requests': { path: '/requests', body: { type: 'report', kind: 'course', category: 'other', reason: 'test' }, fixture: 'base' },
+  // The request these act on is made per test; {id} is filled in there.
+  'POST /requests/{id}/withdraw': { path: '/requests/{id}/withdraw', body: {}, fixture: 'base' },
+  'POST /requests/{id}/accept': { path: '/requests/{id}/accept', body: {}, fixture: 'base' },
+  'POST /requests/{id}/decline': { path: '/requests/{id}/decline', body: { note: 'no' }, fixture: 'base' },
+  'POST /requests/{id}/resolve': { path: '/requests/{id}/resolve', body: { note: 'done' }, fixture: 'base' },
   'POST /auth/password': { path: '/auth/password', body: { currentPassword: PASSWORD, newPassword: 'another-pass-1' }, fixture: 'base' },
   'PUT /users/{username}/password': { path: '/users/parity_plain/password', body: { password: 'another-pass-1' }, fixture: 'base' },
   'PUT /users/{username}': { path: '/users/parity_plain', body: { role: { id: 4 }, college: { id: 1 }, department: { id: 1 } }, fixture: 'base' },
@@ -51,6 +58,7 @@ async function load(fixture) {
   await db.query('DELETE FROM user_session');
   await db.query('DELETE FROM user_role');
   await db.query('DELETE FROM user_disabled');
+  await db.query('DELETE FROM change_request');
   await reset(db, fixture);
   await db.query('TRUNCATE user_session');
   await db.query('DELETE FROM user_role');
@@ -62,6 +70,21 @@ async function load(fixture) {
     await db.query('INSERT INTO users SET ?', [{ id, username: name, password: JAVA_HASH, role_id: role, college_id: college, department_id: department }]);
     if (extra) await db.query('INSERT INTO user_role VALUES (?, ?)', [id, extra]);
   }
+}
+
+/** An open request for the decision routes to act on. */
+async function openRequest(type, askedBy = 'lecturer') {
+  const [[who]] = await db.query('SELECT id FROM users WHERE username = ?', [askedBy]);
+  const [[course]] = await db.query('SELECT code, title FROM course ORDER BY code LIMIT 1');
+  const change = type === 'change';
+  const [result] = await db.query('INSERT INTO change_request SET ?', [{
+    type, kind: 'course', category: change ? null : 'other', action: change ? 'change' : null,
+    record_key: change ? course.code : null,
+    before_value: change ? JSON.stringify({ title: course.title }) : null,
+    proposed_value: change ? JSON.stringify({ title: 'Renamed Course' }) : null,
+    reason: 'test', requested_by: who.id, requested_name: askedBy, created_at: '2030-01-01 00:00:00',
+  }]);
+  return result.insertId;
 }
 
 async function request(method, path, { as, body, headers = {}, csrf = true } = {}) {
@@ -122,7 +145,12 @@ describe.each(ROUTES)('%s', (route, roles) => {
   it.each(Object.keys(PEOPLE))('%s', async (name) => {
     const held = PEOPLE[name][4];
     await fresh(sample.fixture, name);
-    const answer = await request(method, sample.path, { as: name, body: sample.body });
+    let path = sample.path;
+    if (path.includes('{id}')) {
+      const askedBy = route.endsWith('withdraw') ? name : 'lecturer';
+      path = path.replace('{id}', await openRequest(route.endsWith('resolve') ? 'report' : 'change', askedBy));
+    }
+    const answer = await request(method, path, { as: name, body: sample.body });
     let allowed = held.some((role) => roles.includes(role));
     // A rep from the other college reaches nothing of college 1, unless also university-wide.
     if (name === 'otherRep' && method !== 'GET' && COLLEGE_OWNED.test(route)) allowed = false;
@@ -329,6 +357,70 @@ describe('sessions', () => {
       const [[off]] = await db.query('SELECT COUNT(*) AS n FROM user_disabled');
       expect(Number(off.n)).toBe(1);
     }
+  });
+
+  const [change, decline] = ['accept', 'decline'].map((step) => (as, id, body = {}) =>
+    request('POST', `/requests/${id}/${step}`, { as, body }));
+  const suggest = (as, body) => request('POST', '/requests', { as, body: { reason: 'please', ...body } });
+  const firstCourse = async () => (await db.query('SELECT code, title, unit FROM course ORDER BY code LIMIT 1'))[0][0];
+
+  it('applies an accepted change once, however many accept it at the same time', async () => {
+    await fresh('base', 'admin', 'officer', 'lecturer');
+    const course = await firstCourse();
+    const asked = await suggest('lecturer', { type: 'change', kind: 'course', action: 'change', recordKey: course.code, proposed: { title: 'Better Name' } });
+    expect(asked.status, asked.text).toBe(200);
+    const { id } = JSON.parse(asked.text);
+    const answers = await Promise.all([change('admin', id), change('officer', id)]);
+    expect(answers.map((a) => a.status).sort(), answers.map((a) => a.text).join(' | ')).toEqual([200, 409]);
+    expect((await firstCourse()).title).toBe('Better Name');
+    const [[events]] = await db.query("SELECT COUNT(*) AS n FROM audit_event WHERE record_type = 'course' AND record_id = ? AND id > (SELECT MAX(id) - 4 FROM audit_event)", [course.code]);
+    expect(Number(events.n)).toBe(1);
+  });
+
+  it('will not overwrite a record that changed after the request', async () => {
+    await fresh('base', 'admin', 'lecturer');
+    const course = await firstCourse();
+    const { id } = JSON.parse((await suggest('lecturer', { type: 'change', kind: 'course', action: 'change', recordKey: course.code, proposed: { title: 'Theirs' } })).text);
+    await db.query('UPDATE course SET title = ? WHERE code = ?', ['Edited Since', course.code]);
+    const answer = await change('admin', id);
+    expect(answer.status, answer.text).toBe(409);
+    expect((await firstCourse()).title).toBe('Edited Since');
+    expect((await decline('admin', id, { note: 'superseded' })).status).toBe(200);
+  });
+
+  it('adds what was asked, and refuses a code that has since been taken', async () => {
+    await fresh('base', 'admin', 'rep');
+    const add = (proposed, kind) => suggest('rep', { type: 'change', kind, action: 'add', proposed });
+    const venue = JSON.parse((await add({ venueCode: 'NEWV', name: 'New Hall', capacity: 50, centre: { id: 2 } }, 'venue')).text);
+    expect((await change('admin', venue.id)).status).toBe(200);
+    const [[made]] = await db.query("SELECT cenID, Capacity FROM venue WHERE vCode = 'NEWV'");
+    expect([made.cenID, made.Capacity]).toEqual([1, 50]);
+    const course = JSON.parse((await add({ code: 'NEW999', title: 'New' }, 'course')).text);
+    await db.query("INSERT INTO course (code, title) VALUES ('NEW999', 'Taken')");
+    expect((await change('admin', course.id)).status).toBe(409);
+  });
+
+  it("keeps requests to their owner, and venues to their college's rep", async () => {
+    await fresh('base', 'rep', 'otherRep', 'deptRep');
+    const [[venue]] = await db.query('SELECT ID FROM venue WHERE cenID = 1 LIMIT 1');
+    const ask = { type: 'change', kind: 'venue', action: 'change', recordKey: String(venue.ID), proposed: { capacity: 7 } };
+    expect((await suggest('otherRep', ask)).status).toBe(403);
+    expect((await suggest('deptRep', ask)).status).toBe(403);
+    const { id } = JSON.parse((await suggest('rep', ask)).text);
+    expect(JSON.parse((await request('GET', '/requests', { as: 'otherRep' })).text)).toEqual([]);
+    expect((await request('POST', `/requests/${id}/withdraw`, { as: 'otherRep', body: {} })).status).toBe(403);
+    expect((await request('POST', `/requests/${id}/withdraw`, { as: 'rep', body: {} })).status).toBe(200);
+  });
+
+  it('resolves a report without touching any record', async () => {
+    await fresh('base', 'admin', 'lecturer');
+    const [courses] = await db.query('SELECT * FROM course ORDER BY code');
+    const asked = await suggest('lecturer', { type: 'report', kind: 'course', category: 'clash', records: [courses[0].code, courses[1].code] });
+    const { id } = JSON.parse(asked.text);
+    expect((await change('admin', id)).status).toBe(400);
+    expect((await request('POST', `/requests/${id}/resolve`, { as: 'admin', body: {} })).status).toBe(400);
+    expect((await request('POST', `/requests/${id}/resolve`, { as: 'admin', body: { note: 'rule added' } })).status).toBe(200);
+    expect((await db.query('SELECT * FROM course ORDER BY code'))[0]).toEqual(courses);
   });
 
   it('slows down password guessing', async () => {
