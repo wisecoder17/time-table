@@ -3,6 +3,8 @@
 import type { FastifyInstance } from 'fastify';
 import type { Authenticate } from '../auth/session.js';
 import type { Db } from '../db/index.js';
+import { lockState } from '../modules/lock/routes.js';
+import { universityWide } from './access.js';
 import { loadActor } from './actor.js';
 import { ApiError, denied } from './errors.js';
 
@@ -34,6 +36,9 @@ const PERMISSIONS = {
 } as const;
 
 export type Permission = keyof typeof PERMISSIONS;
+
+/** What a college rep can no longer change once the data is locked. */
+const LOCKABLE: readonly Permission[] = ['students.write', 'staff.write'];
 
 declare module 'fastify' {
   interface FastifyContextConfig {
@@ -74,5 +79,8 @@ export function registerAccess(app: FastifyInstance, db: Db, authenticate: Authe
       throw new ApiError(403, 'ACCESS_DENIED', 'Your session could not be confirmed. Reload the page and try again.');
     }
     if (allowed !== 'any' && !actor.roles.some((role) => (allowed as readonly string[]).includes(role))) throw denied();
+    if (LOCKABLE.includes(config.permission!) && !universityWide(actor) && (await lockState(db)).locked) {
+      throw new ApiError(403, 'DATA_LOCKED', 'The data is locked. Ask the exam officer to make this change.');
+    }
   });
 }

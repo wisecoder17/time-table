@@ -35,6 +35,8 @@ const BODIES = {
 
 // Routes the recorded Java system never had.
 const NEW_ROUTES = {
+  'GET /data-lock': { path: '/data-lock', fixture: 'base' },
+  'POST /data-lock': { path: '/data-lock', body: { locked: true }, fixture: 'base' },
   'GET /requests': { path: '/requests', fixture: 'base' },
   'POST /requests': { path: '/requests', body: { type: 'report', kind: 'course', category: 'other', reason: 'test' }, fixture: 'base' },
   // The request these act on is made per test; {id} is filled in there.
@@ -59,6 +61,7 @@ async function load(fixture) {
   await db.query('DELETE FROM user_role');
   await db.query('DELETE FROM user_disabled');
   await db.query('DELETE FROM change_request');
+  await db.query('DELETE FROM data_lock');
   await reset(db, fixture);
   await db.query('TRUNCATE user_session');
   await db.query('DELETE FROM user_role');
@@ -421,6 +424,25 @@ describe('sessions', () => {
     expect((await request('POST', `/requests/${id}/resolve`, { as: 'admin', body: {} })).status).toBe(400);
     expect((await request('POST', `/requests/${id}/resolve`, { as: 'admin', body: { note: 'rule added' } })).status).toBe(200);
     expect((await db.query('SELECT * FROM course ORDER BY code'))[0]).toEqual(courses);
+  });
+
+  it('closes a rep\'s editing while the data is locked, and only the rep\'s', async () => {
+    await fresh('base', 'rep', 'repOfficer', 'officer', 'admin');
+    const [[student]] = await db.query('SELECT matricNo, fulLname FROM student WHERE cenID = 1 LIMIT 1');
+    const rename = (as) => request('PUT', `/student/update/${student.matricNo}`, { as, body: { fullName: `By ${as}` } });
+    const lock = (as, locked) => request('POST', '/data-lock', { as, body: { locked } });
+
+    expect((await rename('rep')).status).toBe(200);
+    expect((await lock('admin', true)).status).toBe(403);
+    expect((await lock('officer', true)).status).toBe(200);
+    const refused = await rename('rep');
+    expect(refused.status, refused.text).toBe(403);
+    expect(refused.text).toContain('locked');
+    expect((await rename('admin')).status).toBe(200);
+    expect((await rename('repOfficer')).status).toBe(200);
+    expect((await request('GET', '/student/get', { as: 'rep' })).status).toBe(200);
+    expect((await lock('officer', false)).status).toBe(200);
+    expect((await rename('rep')).status).toBe(200);
   });
 
   it('slows down password guessing', async () => {
