@@ -8,6 +8,7 @@ import {
   FiActivity,
   FiMapPin,
   FiLayers,
+  FiList,
   FiCalendar,
   FiSettings,
   FiTrello,
@@ -41,6 +42,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { label: "Curriculum Assets", path: "/courses", icon: <FiBookOpen /> },
     ...(canAccessVenues
       ? [{ label: "Physical Venues", path: "/venues", icon: <FiMapPin /> }]
+      : []),
+    ...(hasRole(user, "AD", "EO", "CR", "DR")
+      ? [{ label: "Course Registrations", path: "/registrations", icon: <FiList /> }]
       : []),
     ...(hasRole(user, "AD", "EO")
       ? [{ label: "Colleges & Departments", path: "/structure", icon: <FiLayers /> }]
