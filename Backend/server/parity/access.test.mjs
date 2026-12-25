@@ -33,6 +33,12 @@ const BODIES = {
   'PUT /registration/update/{id}': () => ({ session: '2030/2031', semester: 1 }),
 };
 
+// Routes the recorded Java system never had.
+const NEW_ROUTES = {
+  'POST /auth/password': { path: '/auth/password', body: { currentPassword: PASSWORD, newPassword: 'another-pass-1' }, fixture: 'base' },
+  'PUT /users/{username}/password': { path: '/users/parity_plain/password', body: { password: 'another-pass-1' }, fixture: 'base' },
+};
+
 let db;
 const signedIn = {};
 const all = cases();
@@ -101,7 +107,7 @@ const ROUTES = Object.entries(RIGHTS).filter(([, roles]) => roles !== null);
 describe.each(ROUTES)('%s', (route, roles) => {
   const [method] = route.split(' ');
   // The semester table is missing from the schema file, so these need the fixture that adds it.
-  const sample = { ...example(route), ...(/ \/(sem|registration)\//.test(route) ? { fixture: 'semtable' } : {}) };
+  const sample = { ...(NEW_ROUTES[route] ?? example(route)), ...(/ \/(sem|registration)\//.test(route) ? { fixture: 'semtable' } : {}) };
   if (BODIES[route]) sample.body = BODIES[route](sample.body);
 
   it('refuses someone who is not signed in', async () => {
@@ -229,6 +235,35 @@ describe('sessions', () => {
     // A record that already disagrees can still be renamed.
     await db.query("UPDATE student SET deptID = 2 WHERE matricNo = 'NEW-0009'");
     expect((await move({ fullName: 'Renamed', college: { id: 1 }, department: { id: 2 } })).status).toBe(200);
+  });
+
+  it('changes a password, keeping this sign-in and ending the others', async () => {
+    await fresh('base', 'lecturer');
+    const elsewhere = signedIn.lecturer;
+    await signIn('lecturer');
+    const change = (currentPassword, newPassword) =>
+      request('POST', '/auth/password', { as: 'lecturer', body: { currentPassword, newPassword } });
+    expect((await change('wrong-guess', 'another-pass-1')).status).toBe(400);
+    expect((await change(PASSWORD, 'short')).status).toBe(400);
+    expect((await change(PASSWORD, 'another-pass-1')).status).toBe(200);
+    expect((await request('GET', '/course/get', { as: 'lecturer' })).status).toBe(200);
+    signedIn.other = elsewhere;
+    expect((await request('GET', '/course/get', { as: 'other' })).status).toBe(401);
+    const login = (password) => request('POST', '/users/login', { body: { username: 'lecturer', password } });
+    expect((await login(PASSWORD)).status).toBe(401);
+    expect((await login('another-pass-1')).status).toBe(200);
+    const [rows] = await db.query("SELECT after_value FROM audit_event WHERE record_type = 'users'");
+    expect(JSON.stringify(rows)).not.toMatch(/another-pass-1|\$2[aby]\$/);
+  });
+
+  it('lets an administrator reset a password, which signs that person out', async () => {
+    await fresh('base', 'admin', 'rep');
+    const reset = (username) => request('PUT', `/users/${username}/password`, { as: 'admin', body: { password: 'another-pass-1' } });
+    expect((await reset('admin')).status).toBe(400);
+    expect((await reset('nobody')).status).toBe(404);
+    expect((await reset('rep')).status).toBe(200);
+    expect((await request('GET', '/course/get', { as: 'rep' })).status).toBe(401);
+    expect((await request('POST', '/users/login', { body: { username: 'rep', password: 'another-pass-1' } })).status).toBe(200);
   });
 
   it('slows down password guessing', async () => {

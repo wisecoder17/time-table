@@ -35,6 +35,8 @@ export const RIGHTS = Object.fromEntries([
   ['GET /users/all', ['AD', 'CR']], ['POST /users/register', ADMIN],
   // Own account, or a rep's college; checked separately.
   ['GET /users/{username}', ANYONE],
+  ['POST /auth/password', ANYONE],
+  ['PUT /users/{username}/password', ADMIN],
   ['POST /users/login', null],
 ]);
 

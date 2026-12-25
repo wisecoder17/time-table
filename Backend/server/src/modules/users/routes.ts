@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
-import type { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Db } from '../../db/index.js';
-import { endSession, startSession } from '../../auth/session.js';
+import { endSession, endSessionsOf, startSession } from '../../auth/session.js';
 import { loginThrottle } from '../../auth/throttle.js';
 import { audit } from '../../db/audit.js';
 import { utcNow } from '../../db/write.js';
@@ -45,6 +45,53 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
       throw new ApiError(400, 'INVALID_ARGUMENT', 'A department representative needs a department in their college.');
     }
   };
+
+  // Existing accounts use the "$2a$" form of the hash, so new ones match.
+  const hashOf = async (password: string) => (await bcrypt.hash(password, 10)).replace(/^\$2b\$/, '$2a$');
+
+  const setPassword = (request: FastifyRequest, userId: number, hashed: string, keep?: FastifyRequest) =>
+    db.transaction().execute(async (trx) => {
+      await trx.updateTable('users').set({ password: hashed }).where('id', '=', userId).execute();
+      await endSessionsOf(trx, userId, keep);
+      await audit(trx, request, request.actor, { action: 'update', type: 'users', id: userId, after: { passwordChanged: true } });
+    });
+
+  /** A new password, held to the same rule as the one an account is created with. */
+  const newPassword = (input: unknown, field: string) => {
+    const password = text(object(input), field) ?? null;
+    if (password === null) throw missing();
+    check('account', { password });
+    return password;
+  };
+
+  app.post('/auth/password', allow('signed-in'), async (request) => {
+    const current = text(object(request.body), 'currentPassword') ?? null;
+    if (current === null) throw missing();
+    const next = newPassword(request.body, 'newPassword');
+    const { id } = request.actor!;
+    const attempt = `${request.ip}|password|${id}`;
+    throttle.check(attempt);
+    const user = await users().where('users.id', '=', id).executeTakeFirstOrThrow();
+    if (!(await bcrypt.compare(current, user.password))) {
+      throttle.failed(attempt);
+      // Not 401: the caller is signed in, and the screen treats 401 as signed out.
+      throw new ApiError(400, 'INVALID_ARGUMENT', 'The current password is not right.');
+    }
+    throttle.succeeded(attempt);
+    await setPassword(request, id, await hashOf(next), request);
+    return { message: 'Password changed' };
+  });
+
+  app.put<{ Params: { username: string } }>('/users/:username/password', allow('users.manage'), async (request) => {
+    const next = newPassword(request.body, 'password');
+    const user = await users().where('users.username', '=', request.params.username).executeTakeFirst();
+    if (!user) throw new ApiError(404, 'NOT_FOUND', 'User not found.');
+    if (user.id === request.actor!.id) {
+      throw new ApiError(400, 'BAD_REQUEST', 'Change your own password with your current one.');
+    }
+    await setPassword(request, user.id, await hashOf(next));
+    return { message: 'Password reset' };
+  });
 
   // Every account with the roles added to it, and the roles there are to give.
   app.get('/auth/accounts', allow('users.manage'), async () => {
@@ -94,8 +141,7 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     const role = await db.selectFrom('role').select('code').where('id', '=', roleId).executeTakeFirst();
     await requireAssignment(role ? [role.code] : [], collegeId, departmentId);
 
-    // Existing accounts use the "$2a$" form of the hash, so new ones match.
-    const hashed = (await bcrypt.hash(password, 10)).replace(/^\$2b\$/, '$2a$');
+    const hashed = await hashOf(password);
     const id = await db.transaction().execute(async (trx) => {
       const first = !(await trx.selectFrom('users').select('id').limit(1).executeTakeFirst());
       const result = await trx.insertInto('users').values({

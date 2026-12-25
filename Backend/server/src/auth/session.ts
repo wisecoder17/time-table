@@ -52,6 +52,14 @@ export async function startSession(db: Db, reply: FastifyReply, userId: number, 
   reply.header('set-cookie', cookie(value, HOURS * 3600, secure));
 }
 
+/** Signs the account out everywhere; `keep` spares the browser making the request. */
+export async function endSessionsOf(db: Db, userId: number, keep?: FastifyRequest) {
+  let query = db.deleteFrom('user_session').where('user_id', '=', userId);
+  const sent = keep && token(keep);
+  if (sent) query = query.where('token_hash', '!=', hash(sent));
+  await query.execute();
+}
+
 export async function endSession(db: Db, request: FastifyRequest, reply: FastifyReply, secure: boolean) {
   const sent = token(request);
   if (sent) await db.deleteFrom('user_session').where('token_hash', '=', hash(sent)).execute();
