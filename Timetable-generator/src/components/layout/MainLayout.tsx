@@ -21,7 +21,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <div className="flex flex-1 relative pt-16">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 md:ml-72" role="main">
+        <main className="flex-1 min-w-0 md:ml-72" role="main">
           <div className="max-w-[1600px] mx-auto px-6 pb-12 pt-0">
             {children}
           </div>
