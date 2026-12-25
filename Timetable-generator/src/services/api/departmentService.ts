@@ -4,7 +4,11 @@ import { Department } from "../../types/institutional";
 export const departmentService = {
   getAll: async (): Promise<Department[]> => {
     const response = await apiClient.get("/department/get");
-    return response as Department[];
+    // The API calls the college a centre.
+    return (response as (Department & { centreId?: number })[]).map((d) => ({
+      ...d,
+      collegeId: d.collegeId ?? d.centreId!,
+    }));
   },
 
   getByCollege: async (collegeId: number): Promise<Department[]> => {

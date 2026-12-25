@@ -44,6 +44,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const operationalNavigation = [
     { label: "Timetable Grid", path: "/timetable", icon: <FiCalendar /> },
     { label: "System Calibration", path: "/settings", icon: <FiSettings /> },
+    ...(hasRole(user, "AD")
+      ? [{ label: "Accounts & Roles", path: "/accounts", icon: <FiUsers /> }]
+      : []),
   ];
 
   const renderLink = (item: {

@@ -13,6 +13,7 @@ import StaffPage from "./pages/StaffPage";
 import VenuesPage from "./pages/VenuesPage";
 import TimetablePage from "./pages/TimetablePage";
 import SettingsPage from "./pages/SettingsPage";
+import AccountsPage from "./pages/AccountsPage";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -158,6 +159,19 @@ export default function App() {
               element={
                 <MainLayout>
                   <SettingsPage />
+                </MainLayout>
+              }
+            />
+          }
+        />
+
+        <Route
+          path="/accounts"
+          element={
+            <ProtectedRoute
+              element={
+                <MainLayout>
+                  <AccountsPage />
                 </MainLayout>
               }
             />
