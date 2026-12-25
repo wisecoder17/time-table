@@ -2,6 +2,7 @@ import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./services/state/authStore";
 import { hasRole } from "./utils/roles";
+import { NoAccess, NotFound } from "./pages/NoAccessPage";
 import { authService } from "./services/api/authService";
 import { ThemeProvider } from "./context/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -41,14 +42,10 @@ function ProtectedRoute({ element }: { element: React.ReactNode }) {
   return isAuthenticated ? element : <Navigate to="/login" />;
 }
 
-/** The timetable setup screens, for the roles that have a use for them. */
-function SetupRoute({ element }: { element: React.ReactNode }) {
+/** A page for some roles only; anyone else is told they have no access. */
+function RoleGate({ roles, children }: { roles: string[]; children: React.ReactNode }) {
   const user = useAuthStore((state) => state.user);
-  return hasRole(user, "AD", "EO") ? (
-    <ProtectedRoute element={element} />
-  ) : (
-    <Navigate to="/dashboard" replace />
-  );
+  return <>{hasRole(user, ...roles) ? children : <NoAccess />}</>;
 }
 
 /**
@@ -105,7 +102,9 @@ export default function App() {
             <ProtectedRoute
               element={
                 <MainLayout>
-                  <StudentsPage />
+                  <RoleGate roles={["AD", "EO", "CR", "DR"]}>
+                    <StudentsPage />
+                  </RoleGate>
                 </MainLayout>
               }
             />
@@ -154,10 +153,12 @@ export default function App() {
         <Route
           path="/timetable"
           element={
-            <SetupRoute
+            <ProtectedRoute
               element={
                 <MainLayout>
-                  <TimetablePage />
+                  <RoleGate roles={["AD", "EO"]}>
+                    <TimetablePage />
+                  </RoleGate>
                 </MainLayout>
               }
             />
@@ -167,10 +168,12 @@ export default function App() {
         <Route
           path="/settings"
           element={
-            <SetupRoute
+            <ProtectedRoute
               element={
                 <MainLayout>
-                  <SettingsPage />
+                  <RoleGate roles={["AD", "EO"]}>
+                    <SettingsPage />
+                  </RoleGate>
                 </MainLayout>
               }
             />
@@ -197,6 +200,19 @@ export default function App() {
               element={
                 <MainLayout>
                   <AccountsPage />
+                </MainLayout>
+              }
+            />
+          }
+        />
+
+        <Route
+          path="*"
+          element={
+            <ProtectedRoute
+              element={
+                <MainLayout>
+                  <NotFound />
                 </MainLayout>
               }
             />

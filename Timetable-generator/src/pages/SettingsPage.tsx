@@ -536,12 +536,8 @@ const SettingsPage: React.FC = () => {
               exit={{ opacity: 0, x: -10 }}
               className="bg-surface p-6 rounded-institutional border border-brick/10 shadow-sm"
             >
-              {isAdmin && !canSave && activeTab !== "health" && (
-                <p className="mb-4 text-xs font-bold text-brick">
-                  Only an exam officer can save changes here.
-                </p>
-              )}
 
+              <fieldset disabled={!canSave} className="contents">
               {activeTab === "general" && isAdmin && (
                 <div className="space-y-6">
                   <div className="flex items-center gap-3 border-b border-brick/5 pb-3">
@@ -550,16 +546,18 @@ const SettingsPage: React.FC = () => {
                       General Orchestration
                     </h2>
                     <div className="flex-1" />
-                    <button
-                      onClick={() => {
-                        setShowGeneralHistory(true);
-                        loadGeneralHistory();
-                      }}
-                      className="text-[10px] font-black uppercase tracking-widest text-institutional-muted border-b border-dashed border-institutional-muted hover:text-brick hover:border-brick transition-all flex items-center gap-1"
-                    >
-                      <FiRotateCcw size={10} />
-                      View Version History
-                    </button>
+                    {canSave && (
+                      <button
+                        onClick={() => {
+                          setShowGeneralHistory(true);
+                          loadGeneralHistory();
+                        }}
+                        className="text-[10px] font-black uppercase tracking-widest text-institutional-muted border-b border-dashed border-institutional-muted hover:text-brick hover:border-brick transition-all flex items-center gap-1"
+                      >
+                        <FiRotateCcw size={10} />
+                        View Version History
+                      </button>
+                    )}
                   </div>
                   <form
                     onSubmit={handleGeneralSettingsSubmit}
@@ -1176,6 +1174,7 @@ const SettingsPage: React.FC = () => {
                   </div>
                 </div>
               )}
+              </fieldset>
 
               {activeTab === "health" && (
                 <div className="space-y-6 animate-fadeIn">

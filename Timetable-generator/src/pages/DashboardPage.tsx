@@ -72,10 +72,8 @@ const DashboardPage: React.FC = () => {
   }, [user]);
 
   React.useEffect(() => {
+    // Once, not on a timer: that would keep an unattended sign-in open.
     fetchDashboardData();
-    // Refresh every 30s to keep health status accurate
-    const interval = setInterval(fetchDashboardData, 30000);
-    return () => clearInterval(interval);
   }, [fetchDashboardData]);
 
   const setup = hasRole(user, "AD", "EO");

@@ -475,7 +475,7 @@ const TimetablePage: React.FC = () => {
 
             {/* Submit Button Section */}
             <section className="bg-surface p-6 rounded-institutional border border-brick/5 shadow-sm mt-8">
-              {canGenerate ? (
+              {canGenerate && (
                 <button
                   onClick={handleTimetableGeneration}
                   disabled={!Object.values(checklist).every(Boolean) || isLoading}
@@ -483,10 +483,6 @@ const TimetablePage: React.FC = () => {
                 >
                   Initiate Timetable Generation
                 </button>
-              ) : (
-                <p className="text-center text-xs font-bold text-brick">
-                  Only an exam officer can start generation.
-                </p>
               )}
               <div className="mt-4 flex justify-between items-center text-[8px] font-black uppercase tracking-[0.2em] text-institutional-muted italic">
                 <span>Bells University Registry Engine v4.0</span>

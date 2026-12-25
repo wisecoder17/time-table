@@ -1,8 +1,8 @@
+import { NoAccess } from "./NoAccessPage";
 import { hasRole } from "../utils/roles";
 import React from "react";
 import VenueList from "../VenueList";
 import { useAuthStore } from "../services/state/authStore";
-import { FiShield } from "react-icons/fi";
 
 /**
  * Institutional Infrastructure Asset Page
@@ -10,24 +10,9 @@ import { FiShield } from "react-icons/fi";
  */
 const VenuesPage: React.FC = () => {
   const { user } = useAuthStore();
-  // Allow Admin (AD/1) and College Rep (CR/2)
   const canAccess = hasRole(user, "AD", "EO", "CR");
 
-  if (!canAccess) {
-    return (
-      <div className="flex flex-col items-center justify-center p-12 text-center space-y-4 opacity-50">
-        <FiShield className="text-6xl text-brick" />
-        <h2 className="text-xl font-black uppercase text-brick tracking-widest">
-          Access Restricted
-        </h2>
-        <p className="text-xs font-bold text-institutional-muted max-w-md">
-          Infrastructure Portfolio management is restricted to Administrators
-          and College Representatives. Please contact the Registry for
-          assistance.
-        </p>
-      </div>
-    );
-  }
+  if (!canAccess) return <NoAccess />;
 
   return (
     <>

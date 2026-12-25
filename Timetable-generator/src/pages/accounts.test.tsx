@@ -20,7 +20,10 @@ const as = (roleCode: string) =>
 // Jest here cannot resolve the router package; the page only needs a link.
 jest.mock(
   "react-router-dom",
-  () => ({ Link: ({ children }: any) => <a href="/password">{children}</a> }),
+  () => ({
+    Link: ({ children }: any) => <a href="/password">{children}</a>,
+    useNavigate: () => () => {},
+  }),
   { virtual: true },
 );
 
@@ -100,6 +103,6 @@ it("disables an account only once confirmed", async () => {
 it("sends nothing for someone who is not an administrator", () => {
   as("CR");
   render(<AccountsPage />);
-  expect(screen.getByText("Only an administrator can manage accounts.")).toBeTruthy();
+  expect(screen.getByText("You don't have access to this page")).toBeTruthy();
   expect(apiClient.get).not.toHaveBeenCalled();
 });

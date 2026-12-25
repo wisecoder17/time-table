@@ -8,6 +8,7 @@ import { departmentService } from "../services/api/departmentService";
 import { staffService } from "../services/api/staffService";
 import { useAuthStore } from "../services/state/authStore";
 import { Centre, Department, Staff } from "../types/institutional";
+import { NoAccess } from "./NoAccessPage";
 import { hasRole } from "../utils/roles";
 
 const ROLE_NAMES: Record<string, string> = {
@@ -402,9 +403,7 @@ const AccountsPage: React.FC = () => {
   return hasRole(user, "AD") ? (
     <Accounts />
   ) : (
-    <p className="pt-8 text-sm font-bold text-brick">
-      Only an administrator can manage accounts.
-    </p>
+    <NoAccess />
   );
 };
 

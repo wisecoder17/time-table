@@ -127,7 +127,7 @@ export default function StudentList({ onStudentList }: StudentListProps) {
             <th>Full Name</th>
             <th className="text-center">Level</th>
             <th className="text-center">Academic Programme</th>
-            <th className="text-right">Actions</th>
+            {(canWrite || canDelete) && <th className="text-right">Actions</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-brick/5">
@@ -208,24 +208,26 @@ export default function StudentList({ onStudentList }: StudentListProps) {
                   <td className="text-center font-mono text-[10px] opacity-60 italic">
                     {student.programme}
                   </td>
-                  <td className="text-right space-x-1">
-                    {canWrite && (
-                      <button
-                        onClick={() => handleEditClick(student)}
-                        className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
-                      >
-                        <FiEdit2 size={14} />
-                      </button>
-                    )}
-                    {canDelete && (
-                      <button
-                        onClick={() => handleDelete(student.id)}
-                        className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
-                      >
-                        <FiTrash2 size={14} />
-                      </button>
-                    )}
-                  </td>
+                  {(canWrite || canDelete) && (
+                    <td className="text-right space-x-1">
+                      {canWrite && (
+                        <button
+                          onClick={() => handleEditClick(student)}
+                          className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                        >
+                          <FiEdit2 size={14} />
+                        </button>
+                      )}
+                      {canDelete && (
+                        <button
+                          onClick={() => handleDelete(student.id)}
+                          className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                        >
+                          <FiTrash2 size={14} />
+                        </button>
+                      )}
+                    </td>
+                  )}
                 </>
               )}
             </tr>

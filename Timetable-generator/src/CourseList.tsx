@@ -234,7 +234,7 @@ export default function CourseList({ onCourseList }: CourseListProps) {
               <th className="text-center">Units</th>
               <th className="text-center">Cycle</th>
               <th className="text-center">Enrolled</th>
-              <th className="text-right">Actions</th>
+              {(canWrite || canDelete) && <th className="text-right">Actions</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-brick/5">
@@ -340,24 +340,26 @@ export default function CourseList({ onCourseList }: CourseListProps) {
                     <td className="text-center font-mono text-[10px] opacity-60">
                       {course.enrollmentCount}
                     </td>
-                    <td className="text-right space-x-1">
-                      {canWrite && (
-                        <button
-                          onClick={() => handleEditClick(course)}
-                          className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
-                        >
-                          <FiEdit2 size={14} />
-                        </button>
-                      )}
-                      {canDelete && (
-                        <button
-                          onClick={() => handleDelete(course.id)}
-                          className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
-                        >
-                          <FiTrash2 size={14} />
-                        </button>
-                      )}
-                    </td>
+                    {(canWrite || canDelete) && (
+                      <td className="text-right space-x-1">
+                        {canWrite && (
+                          <button
+                            onClick={() => handleEditClick(course)}
+                            className="p-2 text-brick opacity-0 group-hover:opacity-100 hover:bg-brick/10 rounded-full transition-all duration-300"
+                          >
+                            <FiEdit2 size={14} />
+                          </button>
+                        )}
+                        {canDelete && (
+                          <button
+                            onClick={() => handleDelete(course.id)}
+                            className="p-2 text-status-error opacity-0 group-hover:opacity-100 hover:bg-status-error/10 rounded-full transition-all duration-300"
+                          >
+                            <FiTrash2 size={14} />
+                          </button>
+                        )}
+                      </td>
+                    )}
                   </>
                 )}
               </tr>
