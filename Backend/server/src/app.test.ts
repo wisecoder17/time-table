@@ -10,6 +10,7 @@ describe('requests', () => {
   it('answers 404 for an unknown URL and 405 for a wrong method', async () => {
     expect((await app.inject({ url: '/nope' })).statusCode).toBe(404);
     expect((await app.inject({ method: 'PUT', url: '/course/get' })).statusCode).toBe(405);
+    expect((await app.inject({ method: 'PATCH', url: '/users/parity_cr' })).statusCode).toBe(405);
   });
 
   it('refuses another origin', async () => {

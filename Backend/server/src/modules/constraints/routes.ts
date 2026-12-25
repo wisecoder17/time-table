@@ -32,7 +32,7 @@ export function constraintRoutes(app: FastifyInstance, db: Db) {
   app.get('/constraint/history', async (request) => {
     const actor = await getActor(db, request);
     if (actor?.role !== 'AD') throw denied();
-    const rows = await db.selectFrom('constraint_table').selectAll().orderBy('record_date', 'desc').execute();
+    const rows = await db.selectFrom('constraint_table').selectAll().orderBy('record_date', 'desc').orderBy('id').execute();
     return rows.map(dto);
   });
 }
