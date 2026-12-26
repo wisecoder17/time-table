@@ -465,6 +465,37 @@ describe('sessions', () => {
     expect(kinds(await read('admin', `?before=${all.events[1].id}`))).toEqual(['course allowed']);
   });
 
+  it('records sign-ins and sign-outs for the administrator only', async () => {
+    await fresh('base', 'admin', 'officer');
+    await db.query('DELETE FROM audit_event');
+    const attempt = (username, password) => request('POST', '/users/login', {
+      body: { username, password }, headers: { 'X-Actor-Username': 'someoneElse' },
+    });
+    expect((await attempt('parity_cr', 'wrong-guess')).status).toBe(401);
+    expect((await attempt('typed-a-secret-here', 'x')).status).toBe(401);
+    await signIn('rep');
+    expect((await request('POST', '/auth/logout', { as: 'rep', body: {} })).status).toBe(200);
+
+    const rows = async () => (await db.query("SELECT actor_username AS name, action, outcome, reason, identity_verified AS proved FROM audit_event WHERE record_type = 'sign_in' ORDER BY id"))[0];
+    expect((await rows()).map((row) => [row.name, row.action, row.outcome, row.reason, Number(row.proved)])).toEqual([
+      ['parity_cr', 'signin', 'failed', 'Wrong credentials', 0],
+      [null, 'signin', 'failed', 'Unknown name', 0],
+      ['rep', 'signin', 'allowed', null, 1],
+      ['rep', 'signout', 'allowed', null, 1],
+    ]);
+    expect(JSON.stringify(await db.query('SELECT * FROM audit_event'))).not.toContain('typed-a-secret-here');
+    const seen = async (as) => JSON.parse((await request('GET', '/audit?type=sign_in', { as })).text).events.length;
+    expect(await seen('admin')).toBe(4);
+    expect(await seen('officer')).toBe(0);
+
+    // Nine more wrong tries reach the limit; those made after it add nothing.
+    for (let i = 0; i < 9; i += 1) await attempt('parity_cr', 'wrong-guess');
+    const atLimit = (await rows()).length;
+    expect((await rows()).filter((row) => row.reason?.startsWith('Too many')).length).toBe(1);
+    expect((await attempt('parity_cr', 'wrong-guess')).status).toBe(429);
+    expect((await rows()).length).toBe(atLimit);
+  });
+
   it('slows down password guessing', async () => {
     await load('base');
     const guess = () => request('POST', '/users/login', { body: { username: 'parity_st', password: 'wrong-guess' } });

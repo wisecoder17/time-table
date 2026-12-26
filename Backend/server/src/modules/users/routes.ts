@@ -244,6 +244,25 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     };
   });
 
+  type Found = NonNullable<Awaited<ReturnType<ReturnType<typeof users>['executeTakeFirst']>>>;
+
+  /** Notes a sign-in. Best effort: a log that cannot be written must not keep anyone out. */
+  const noteSignIn = async (request: FastifyRequest, user: Found | undefined, reason?: string, proved = !reason) => {
+    const actor = user
+      ? {
+        id: user.id, username: user.username, role: (user.roleCode ?? '').toUpperCase(), roles: [],
+        collegeId: user.college_id, departmentId: user.department_id, staffId: user.staff_id, verified: proved,
+      }
+      : null;
+    try {
+      await audit(db, request, actor, {
+        action: 'signin', type: 'sign_in', id: user?.id, reason, outcome: reason ? 'failed' : 'allowed',
+      });
+    } catch (failure) {
+      request.log.error(failure);
+    }
+  };
+
   app.post('/users/login', allow('public'), async (request, reply) => {
     const input = request.body;
     if (typeof input !== 'object' || input === null || Array.isArray(input)) {
@@ -256,8 +275,12 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     const user = typeof username === 'string'
       ? await users().where('users.username', '=', username).executeTakeFirst()
       : undefined;
-    const refuse = () => {
-      throttle.failed(attempt);
+    const refuse = async () => {
+      const locked = throttle.failed(attempt);
+      // What was typed is not kept: people type secrets into the name box.
+      await noteSignIn(request, user, user ? 'Wrong credentials' : 'Unknown name');
+      // Said once; tries made while locked are refused above and not noted.
+      if (locked) await noteSignIn(request, user, 'Too many attempts: further tries are refused for a while');
       return reply.code(401).type('text/plain;charset=UTF-8').send(BAD_LOGIN);
     };
     if (!user) return refuse();
@@ -266,9 +289,11 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
     throttle.succeeded(attempt);
     // Said only once the password has proved who is asking.
     if (await db.selectFrom('user_disabled').select('user_id').where('user_id', '=', user.id).executeTakeFirst()) {
+      await noteSignIn(request, user, 'Account disabled', true);
       return reply.code(401).type('text/plain;charset=UTF-8').send('This account is disabled.');
     }
     await startSession(db, reply, user.id, secureCookies);
+    await noteSignIn(request, user);
     return {
       id: user.id,
       username: user.username,
@@ -288,6 +313,11 @@ export function userRoutes(app: FastifyInstance, db: Db, secureCookies: boolean)
 
   app.post('/auth/logout', allow('signed-in'), async (request, reply) => {
     await endSession(db, request, reply, secureCookies);
+    try {
+      await audit(db, request, request.actor, { action: 'signout', type: 'sign_in', id: request.actor!.id });
+    } catch (failure) {
+      request.log.error(failure);
+    }
     return { message: 'Signed out' };
   });
 

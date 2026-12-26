@@ -3,7 +3,7 @@ import type { Kysely } from 'kysely';
 import type { Actor } from '../plugins/actor.js';
 
 export interface AuditEntry {
-  action: 'create' | 'update' | 'delete' | 'activate' | 'trigger' | 'request';
+  action: 'create' | 'update' | 'delete' | 'activate' | 'trigger' | 'request' | 'signin' | 'signout';
   type: string;
   id?: string | number | null;
   before?: unknown;
@@ -21,7 +21,8 @@ const json = (value: unknown) =>
 
 /** Call inside the transaction that makes the change, so both happen or neither. */
 export async function audit(db: Kysely<any>, request: FastifyRequest, actor: Actor | null, entry: AuditEntry) {
-  const claimed = request.headers['x-actor-username'];
+  // Whoever is signing in has proved nothing yet, so a name they claim is not recorded.
+  const claimed = entry.type === 'sign_in' ? undefined : request.headers['x-actor-username'];
   await db
     .insertInto('audit_event')
     .values({

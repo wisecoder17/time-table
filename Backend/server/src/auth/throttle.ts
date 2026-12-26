@@ -17,9 +17,12 @@ export function loginThrottle(now: () => number = Date.now) {
         throw new ApiError(429, 'TOO_MANY_ATTEMPTS', 'Too many failed sign-ins. Try again in 15 minutes.');
       }
     },
+    /** True on the failure that reaches the limit, so a lock-out can be noted once. */
     failed(key: string) {
       const entry = current(key);
-      failures.set(key, { count: (entry?.count ?? 0) + 1, until: entry?.until ?? now() + WINDOW });
+      const count = (entry?.count ?? 0) + 1;
+      failures.set(key, { count, until: entry?.until ?? now() + WINDOW });
+      return count === LIMIT;
     },
     succeeded(key: string) {
       failures.delete(key);

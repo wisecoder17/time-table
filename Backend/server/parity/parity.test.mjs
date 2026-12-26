@@ -95,7 +95,7 @@ async function checkAudit(testCase, response, rows, since, before, after) {
   const [events] = await db.query('SELECT * FROM audit_event WHERE id > ?', [since]);
   expect(JSON.stringify(events), 'a password or hash reached the audit log').not.toMatch(/password|\$2[aby]\$/i);
   const outcomes = events.map((event) => event.outcome);
-  for (const event of events.filter((e) => e.outcome === 'allowed' && e.action !== 'trigger')) checkValues(event, before, after);
+  for (const event of events.filter((e) => e.outcome === 'allowed' && !['trigger', 'signin', 'signout'].includes(e.action))) checkValues(event, before, after);
   if (Object.keys(rows).length) expect(outcomes, 'a change needs exactly one event').toEqual(['allowed']);
   else if (([403].includes(response.status) || (response.status === 401 && !testCase.path.startsWith('/users/login')))
     && testCase.method !== 'OPTIONS' && !testCase.headers?.Origin) {
