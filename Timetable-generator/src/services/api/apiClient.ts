@@ -1,6 +1,6 @@
 import { useAuthStore } from "../state/authStore";
 
-const BASE_URL = "http://localhost:8080";
+const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8080";
 
 /** When the server last heard from this browser; it signs out a quiet one. */
 export const LAST_REQUEST = "lastRequestAt";

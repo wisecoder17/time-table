@@ -30,7 +30,9 @@ import { registerAccess } from './plugins/permissions.js';
 export function buildApp(
   db: Db, config: Pick<Config, 'frontendOrigin'>, authenticate: Authenticate = sessionIdentity,
 ) {
-  const app = Fastify({ logger: { level: 'warn' }, genReqId: () => randomUUID() });
+  // A web server on this machine may forward requests; only it is believed about
+  // the visitor's address, which the sign-in throttle uses.
+  const app = Fastify({ logger: { level: 'warn' }, genReqId: () => randomUUID(), trustProxy: '127.0.0.1' });
 
   // Only JSON is accepted. Deletes may send the JSON type with nothing after it.
   app.removeContentTypeParser(['application/json', 'text/plain']);

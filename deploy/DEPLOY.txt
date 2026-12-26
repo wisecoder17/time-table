@@ -1,0 +1,59 @@
+Deploying the portal on a Windows server with XAMPP and Node 24 or later.
+
+Before starting
+  - A host name for the portal and a certificate for it.
+  - Rehearse on a copy of the live database first.
+  - Never run "npm run stand-in" (it invents timetables) or "npm run start:parity"
+    (it trusts a header instead of a sign-in) on the server.
+
+1. Lock down MySQL
+   - Give root a password.
+   - In C:\xampp\mysql\bin\my.ini, under [mysqld]: bind-address=127.0.0.1
+   - Restart MySQL.
+
+2. Back up, then upgrade the database (PowerShell, in this folder)
+     $env:MYSQL_PWD = Read-Host 'root password'
+     $env:APP_DB_PASSWORD = Read-Host 'new password for the API account'
+     .\database.ps1 -Database examtt3 -BackupDir D:\backups
+   Then close the window, or clear both variables.
+   The password is set only when the account is first created; change it later
+   with ALTER USER. Run the script again after adding a table.
+   The first run makes every administrator an exam officer as well. Take that
+   role away from those who should not have it.
+
+3. Build the web pages (in Timetable-generator)
+     npm ci
+     $env:REACT_APP_API_URL = '/backend'
+     npm run build
+   Copy the contents of build\ to C:\timetable\web.
+
+4. Run the API (in Backend\server, after "npm ci")
+   Set these for the account that runs it:
+     DB_HOST=127.0.0.1  DB_PORT=3306  DB_NAME=examtt3
+     DB_USER=timetable_app  DB_PASSWORD=(the password from step 2)
+     FRONTEND_ORIGIN=https://(your host name)    <- also makes the cookie HTTPS-only
+   Leave HOST unset, so it listens on this machine only.
+     npm start
+   Run it as a service or scheduled task that starts with the server.
+
+5. Apache
+   - Edit the four values at the top of apache-timetable.conf.
+   - In httpd.conf, include it and check the needed modules are on.
+   - C:\xampp\apache\bin\httpd.exe -t    then restart Apache.
+   - In the firewall allow 80 and 443 only. 3306 and 8080 stay closed.
+
+6. Nightly backup
+   A scheduled task running:
+     .\database.ps1 -Database examtt3 -BackupDir D:\backups -BackupOnly
+   with MYSQL_PWD set for that account. Copy the files off the server, and
+   restore one now and then to check them.
+
+Going back
+   Stop the API and Apache. The upgrade only adds tables, so the old system
+   still works with the database as it is. Restore a backup only if data was
+   damaged; it loses everything entered since.
+
+Not covered
+   - A database account for the timetable generator (it needs to update
+     generation_run and write timetable_entry).
+   - Sign-in throttling is held in memory: run one API process.
