@@ -14,6 +14,7 @@ import {
   FiCalendar,
   FiSettings,
   FiTrello,
+  FiFileText,
 } from "react-icons/fi";
 import { useCurrentCycle } from "../../hooks/useCurrentCycle";
 import { useAuthStore } from "../../services/state/authStore";
@@ -80,6 +81,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           { label: "Timetable Grid", path: "/timetable", icon: <FiCalendar /> },
           { label: "System Calibration", path: "/settings", icon: <FiSettings /> },
         ]
+      : []),
+    ...(hasRole(user, "AD", "EO")
+      ? [{ label: "Audit Log", path: "/audit", icon: <FiFileText /> }]
       : []),
     ...(hasRole(user, "AD")
       ? [{ label: "Accounts & Roles", path: "/accounts", icon: <FiUsers /> }]
