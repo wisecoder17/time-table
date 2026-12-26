@@ -31,7 +31,7 @@ const NAMES: Record<string, string> = {
   department: "Department",
   examtab: "Examination settings",
   general_settings: "General settings",
-  generation_run: "Timetable run",
+  generation_run: "Timetable run", college_signoff: "College sign-off",
   optimization_settings: "Optimisation settings",
   output_tab: "Output settings",
   period_exclusion_snapshots: "Excluded periods",

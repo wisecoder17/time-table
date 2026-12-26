@@ -15,6 +15,7 @@ import { courseService } from "../services/api/courseService";
 import { venueService } from "../services/api/venueService";
 import { StatCard } from "../components/molecules/StatCard";
 import DataLockPanel from "../components/common/DataLockPanel";
+import SignOffPanel from "../components/common/SignOffPanel";
 
 /**
  * Institutional Main Dashboard
@@ -183,6 +184,8 @@ const DashboardPage: React.FC = () => {
         </div>
 
         <DataLockPanel />
+
+        <SignOffPanel />
 
         {/* Main Content Sections */}
         {setup && (
