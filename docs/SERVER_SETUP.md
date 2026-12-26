@@ -1,5 +1,7 @@
 # Running the system
 
+Starting and testing it on your own computer: see `NEW_SYSTEM_GUIDE.md`.
+
 Three parts: MySQL (XAMPP), the web API (`Backend/server`, Node 24 or later) and
 the web pages (`Timetable-generator`, React). The older Java API in
 `Backend/untitled2` is kept for comparison; it has no sign-in sessions and none
@@ -48,13 +50,15 @@ $env:DB_USER='timetable_app'; $env:DB_PASSWORD=Read-Host 'API account password'
 npm start
 ```
 
-It listens on `http://127.0.0.1:8080`. For local work `root` also works as
+On your own XAMPP the defaults are enough: `npm start` alone uses `examtt4` as
+`root`. It listens on `http://127.0.0.1:8080`. For local work `root` also works as
 `DB_USER`, if you skipped `database.ps1`.
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_NAME` | none, required | the database |
-| `DB_PASSWORD` | empty | |
+| `DB_HOST`, `DB_PORT` | `127.0.0.1`, `3306` | the MySQL server |
+| `DB_USER`, `DB_PASSWORD` | `root`, empty | set both on a deployed server |
+| `DB_NAME` | `examtt4` | |
 | `HOST`, `PORT` | `127.0.0.1`, `8080` | where the API listens |
 | `FRONTEND_ORIGIN` | `http://localhost:3000` | the only other origin allowed; `https://…` makes the cookie HTTPS-only |
 
@@ -93,11 +97,6 @@ real data.
 ## Server deployment
 
 See `deploy/DEPLOY.txt` (prepared, not fully rehearsed).
-
-## Known gap
-
-`schema4.sql` has no `student_semester_registration` table, which the semester
-registration routes (`/sem/…`) expect.
 
 ## Stopping
 

@@ -47,7 +47,7 @@ if ($BackupOnly) { return }
 # access.sql gives the exam officer role to every administrator each time it
 # runs, so it runs only on a database that does not have it yet.
 $hasAccess = Invoke-Sql "SHOW TABLES LIKE 'user_session';"
-$files = 'audit_event', 'access', 'change_request', 'data_lock', 'generation_run', 'timetable_result', 'college_signoff'
+$files = 'audit_event', 'access', 'change_request', 'data_lock', 'generation_run', 'timetable_result', 'college_signoff', 'semester_registration'
 foreach ($name in $files) {
   if ($name -eq 'access' -and $hasAccess) { Write-Host 'access.sql: already applied, skipped'; continue }
   $file = (Resolve-Path (Join-Path $PSScriptRoot "..\Database\$name.sql")).Path -replace '\\', '/'

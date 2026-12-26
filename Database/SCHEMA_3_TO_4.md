@@ -2,7 +2,7 @@
 
 ## Short answer
 
-**Nothing breaks.** Version 4 (`schema4.sql`) is `schema3.sql` plus nine new
+**Nothing breaks.** Version 4 (`schema4.sql`) is `schema3.sql` plus ten new
 tables. No existing table, column, type, default or key is changed, renamed or
 removed. This was checked on 26 Dec 2026 by building both on MariaDB 10.4 and
 comparing their columns and keys. It was not compared with the live server.
@@ -26,6 +26,7 @@ to administrators through the new `user_role` table. If the generator reads
 | `change_request` | suggested changes from colleges | none |
 | `data_lock` | stops college editing | none |
 | `college_signoff` | a college confirming its data | none |
+| `student_semester_registration` | a student's enrolment for a semester; was missing from version 3 | none |
 
 Some new tables refer to `users` and `role`. Deleting a user removes their
 sessions and extra roles and blanks their name link on requests; it does not block

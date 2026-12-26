@@ -1,21 +1,16 @@
-// The database has no default on purpose: the server must be told which one to use.
-function required(name: string): string {
-  const value = process.env[name];
-  if (value === undefined) throw new Error(`Missing environment variable ${name}`);
-  return value;
-}
-
+// The defaults are a XAMPP install on this computer, using the examtt4 database.
+// Set the variables to use anything else; a deployed server sets all of them.
 export function loadConfig() {
   return {
     host: process.env.HOST ?? '127.0.0.1',
     port: Number(process.env.PORT ?? 8080),
     frontendOrigin: process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000',
     db: {
-      host: required('DB_HOST'),
-      port: Number(required('DB_PORT')),
-      user: required('DB_USER'),
+      host: process.env.DB_HOST ?? '127.0.0.1',
+      port: Number(process.env.DB_PORT ?? 3306),
+      user: process.env.DB_USER ?? 'root',
       password: process.env.DB_PASSWORD ?? '',
-      database: required('DB_NAME'),
+      database: process.env.DB_NAME ?? 'examtt4',
     },
   };
 }
