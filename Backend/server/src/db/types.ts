@@ -35,6 +35,11 @@ export interface Database {
   student_semester_registration: {
     id: number; student_id: string; session: string; semester: number; level: number | null; created_at: string | null;
   };
+  audit_event: {
+    id: Generated<number>; at: Generated<string>; actor_username: string | null; actor_role: string | null;
+    action: string; record_type: string; record_id: string | null; before_value: string | null;
+    after_value: string | null; reason: string | null; outcome: string;
+  };
   data_lock: { id: Generated<number>; locked: number; changed_name: string; changed_at: string };
   change_request: {
     id: Generated<number>; type: string; category: string | null; kind: string | null; action: string | null;

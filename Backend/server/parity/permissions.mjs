@@ -17,6 +17,7 @@ export const RIGHTS = Object.fromEntries([
   ['POST /course/done', OFFICE], ['PUT /course/update/{id}', OFFICE], ['DELETE /course/delete/{id}', OFFICE],
   ['GET /venue/get', OFFICE_AND_REP], ['POST /venue/post', OFFICE], ['PUT /venue/update/{id}', OFFICE],
   ['DELETE /venue/delete/{id}', OFFICE],
+  ['GET /audit', OFFICE],
   ['GET /data-lock', ANYONE], ['POST /data-lock', CYCLE],
   ['GET /requests', ANYONE], ['POST /requests', ['CR', 'DR', 'ST']], ['POST /requests/{id}/withdraw', ['CR', 'DR', 'ST']],
   ...['accept', 'decline', 'resolve'].map((step) => [`POST /requests/{id}/${step}`, OFFICE]),

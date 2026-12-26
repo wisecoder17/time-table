@@ -35,6 +35,7 @@ const BODIES = {
 
 // Routes the recorded Java system never had.
 const NEW_ROUTES = {
+  'GET /audit': { path: '/audit', fixture: 'base' },
   'GET /data-lock': { path: '/data-lock', fixture: 'base' },
   'POST /data-lock': { path: '/data-lock', body: { locked: true }, fixture: 'base' },
   'GET /requests': { path: '/requests', fixture: 'base' },
@@ -443,6 +444,25 @@ describe('sessions', () => {
     expect((await request('GET', '/student/get', { as: 'rep' })).status).toBe(200);
     expect((await lock('officer', false)).status).toBe(200);
     expect((await rename('rep')).status).toBe(200);
+  });
+
+  it('shows an exam officer the setup records only, and an administrator all', async () => {
+    await fresh('base', 'admin', 'officer');
+    await db.query('DELETE FROM audit_event');
+    expect((await request('POST', '/course/done', { as: 'admin', body: add })).status).toBe(200);
+    expect((await request('POST', '/data-lock', { as: 'officer', body: { locked: false } })).status).toBe(200);
+    // Refused: locking is for the exam officer.
+    expect((await request('POST', '/data-lock', { as: 'admin', body: { locked: true } })).status).toBe(403);
+    const read = async (as, query = '') => JSON.parse((await request('GET', `/audit${query}`, { as })).text);
+    const kinds = (answer) => answer.events.map((event) => `${event.type} ${event.outcome}`);
+
+    expect(kinds(await read('officer'))).toEqual(['POST /data-lock denied', 'data_lock allowed']);
+    expect(kinds(await read('officer', '?type=course'))).toEqual([]);
+    expect((await read('officer')).types).toEqual(['data_lock']);
+    const all = await read('admin');
+    expect(kinds(all)).toEqual(['POST /data-lock denied', 'data_lock allowed', 'course allowed']);
+    expect(Math.abs(Date.now() - Date.parse(all.events[0].at))).toBeLessThan(60_000);
+    expect(kinds(await read('admin', `?before=${all.events[1].id}`))).toEqual(['course allowed']);
   });
 
   it('slows down password guessing', async () => {

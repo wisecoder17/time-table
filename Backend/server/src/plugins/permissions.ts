@@ -15,6 +15,8 @@ const PERMISSIONS = {
   'signed-in': 'any',
   'users.read': ['AD', 'CR'],
   'users.manage': ['AD'],
+  /** An exam officer is shown the timetable setup records only. */
+  'audit.read': ['AD', 'EO'],
   'org.write': ['AD'],
   'venues.read': ['AD', 'EO', 'CR'],
   'venues.write': ['AD', 'EO'],
