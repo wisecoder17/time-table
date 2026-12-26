@@ -18,6 +18,7 @@ import { algorithmService } from "../services/api/algorithmService";
 import { GeneralSettings } from "../types/institutional";
 import { periodExclusionService } from "../services/api/periodExclusionService";
 import RunStatus from "../components/common/RunStatus";
+import DataChecks from "../components/common/DataChecks";
 import { CalendarGrid } from "../components/CalendarPeriodSelector/CalendarGrid";
 import { useAuthStore } from "../services/state/authStore";
 import { useInstitutionalStore } from "../services/state/institutionalStore";
@@ -217,6 +218,7 @@ const TimetablePage: React.FC = () => {
       </div>
 
       {isAdmin && <RunStatus version={runVersion} />}
+      {isAdmin && <DataChecks settingsId={selectedGsId} />}
 
       {showConfigSelector && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm p-4">
