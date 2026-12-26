@@ -31,6 +31,9 @@ const PERMISSIONS = {
   'staff.read': ['AD', 'EO', 'CR', 'DR', 'ST'],
   'staff.write': ['AD', 'EO', 'CR'],
   'staff.delete': ['AD', 'EO'],
+  /** A college rep confirms their own college; the officer and administrator see all. */
+  'signoff.read': ['AD', 'EO', 'CR'],
+  'signoff.write': ['CR'],
   /** Scheduling rules, exam and output settings, excluded periods. */
   'cycle.read': ['AD', 'EO'],
   'cycle.history': ['AD', 'EO'],

@@ -6,6 +6,7 @@ import type { Database } from '../../db/types.js';
 import { pathId } from '../../plugins/body.js';
 import { ApiError } from '../../plugins/errors.js';
 import { allow } from '../../plugins/permissions.js';
+import { signoffs } from '../signoff/routes.js';
 
 interface Gap {
   id: string;
@@ -42,6 +43,13 @@ async function gaps(db: Db, settings: Database['general_settings']): Promise<Gap
   if (!session || semester === null) {
     add('no-term', 'blocker', '/settings', 'The settings have no session or semester.');
     return found;
+  }
+
+  const unsigned = (await signoffs(db, { session, semester })).filter((college) => !college.signedBy);
+  if (unsigned.length) {
+    add('unsigned-colleges', 'warning', '/dashboard',
+      `${many(unsigned.length, 'college has', 'colleges have')} not confirmed their data.`,
+      unsigned.map((college) => college.code));
   }
 
   const sizes = await db.selectFrom('registration')

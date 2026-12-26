@@ -50,6 +50,10 @@ export interface Database {
     id: Generated<number>; run_id: number; period: number; course_code: string; venue_code: string;
     students: number | null;
   };
+  college_signoff: {
+    id: Generated<number>; college_id: number; session: string; semester: number; signed_name: string;
+    signed_at: string;
+  };
   data_lock: { id: Generated<number>; locked: number; changed_name: string; changed_at: string };
   change_request: {
     id: Generated<number>; type: string; category: string | null; kind: string | null; action: string | null;

@@ -18,6 +18,7 @@ export const RIGHTS = Object.fromEntries([
   ['GET /venue/get', OFFICE_AND_REP], ['POST /venue/post', OFFICE], ['PUT /venue/update/{id}', OFFICE],
   ['DELETE /venue/delete/{id}', OFFICE],
   ['GET /audit', OFFICE],
+  ['GET /signoffs', OFFICE_AND_REP], ['POST /signoffs', ['CR']], ['DELETE /signoffs/{collegeId}', CYCLE],
   ['GET /checks', OFFICE], ['GET /runs', OFFICE], ['GET /runs/{id}/timetable', OFFICE], ['POST /runs/{id}/cancel', CYCLE],
   ['GET /data-lock', ANYONE], ['POST /data-lock', CYCLE],
   ['GET /requests', ANYONE], ['POST /requests', ['CR', 'DR', 'ST']], ['POST /requests/{id}/withdraw', ['CR', 'DR', 'ST']],

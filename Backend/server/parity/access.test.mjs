@@ -37,6 +37,9 @@ const BODIES = {
 const NEW_ROUTES = {
   'GET /audit': { path: '/audit', fixture: 'base' },
   'GET /checks': { path: '/checks', fixture: 'base' },
+  'GET /signoffs': { path: '/signoffs', fixture: 'base' },
+  'POST /signoffs': { path: '/signoffs', fixture: 'base' },
+  'DELETE /signoffs/{collegeId}': { path: '/signoffs/1', fixture: 'base' },
   'GET /runs': { path: '/runs', fixture: 'base' },
   'GET /runs/{id}/timetable': { path: '/runs/{id}/timetable', fixture: 'base' },
   'POST /runs/{id}/cancel': { path: '/runs/{id}/cancel', body: {}, fixture: 'base' },
@@ -560,6 +563,25 @@ describe('sessions', () => {
     expect(gaps.map((gap) => gap.id)).toEqual(expect.arrayContaining(['venue-capacity', 'too-big']));
     expect(gaps.map((gap) => gap.id)).not.toContain('no-registrations');
     expect(gaps.find((gap) => gap.id === 'too-big').examples).toEqual([course.code]);
+  });
+
+  it('records a college sign-off once, shows a rep only their college, and lets the officer reset it', async () => {
+    await fresh('base', 'rep', 'otherRep', 'officer');
+    const read = async (method, path, as) => {
+      const answer = await request(method, path, { as });
+      return { status: answer.status, ...JSON.parse(answer.text) };
+    };
+    const mine = await read('POST', '/signoffs', 'rep');
+    expect(mine.colleges).toMatchObject([{ id: 1, signedBy: 'rep' }]);
+    expect((await read('POST', '/signoffs', 'rep')).status).toBe(409);
+    expect((await read('GET', '/signoffs', 'otherRep')).colleges).toMatchObject([{ id: 2, signedBy: null }]);
+
+    const unsigned = async () => (await read('GET', '/checks', 'officer')).gaps
+      .find((gap) => gap.id === 'unsigned-colleges')?.examples.length ?? 0;
+    const before = await unsigned();
+    const reset = await read('DELETE', '/signoffs/1', 'officer');
+    expect(reset.colleges.find((college) => college.id === 1).signedBy).toBeNull();
+    expect(await unsigned()).toBe(before + 1);
   });
 
   it('slows down password guessing', async () => {
