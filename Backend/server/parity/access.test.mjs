@@ -37,6 +37,7 @@ const BODIES = {
 const NEW_ROUTES = {
   'GET /audit': { path: '/audit', fixture: 'base' },
   'GET /runs': { path: '/runs', fixture: 'base' },
+  'GET /runs/{id}/timetable': { path: '/runs/{id}/timetable', fixture: 'base' },
   'POST /runs/{id}/cancel': { path: '/runs/{id}/cancel', body: {}, fixture: 'base' },
   'GET /data-lock': { path: '/data-lock', fixture: 'base' },
   'POST /data-lock': { path: '/data-lock', body: { locked: true }, fixture: 'base' },
@@ -152,7 +153,7 @@ describe.each(ROUTES)('%s', (route, roles) => {
     const held = PEOPLE[name][4];
     await fresh(sample.fixture, name);
     let path = sample.path;
-    if (route === 'POST /runs/{id}/cancel') {
+    if (route.includes('/runs/{id}')) {
       const [run] = await db.query("INSERT INTO generation_run (requested_name, created_at) VALUES ('test', UTC_TIMESTAMP())");
       path = path.replace('{id}', run.insertId);
     }
@@ -523,6 +524,17 @@ describe('sessions', () => {
     expect((await cancel(second.id)).status).toBe(409);
     expect((await runs())[0].status).toBe('cancelled');
     expect((await start()).status).toBe(200);
+  });
+
+  it('shows a timetable only for a finished run', async () => {
+    await fresh('base', 'officer');
+    const [run] = await db.query("INSERT INTO generation_run (requested_name, created_at) VALUES ('test', UTC_TIMESTAMP())");
+    await db.query('INSERT INTO timetable_entry SET ?', [{ run_id: run.insertId, period: 2, course_code: 'ABC101', venue_code: 'V1' }]);
+    const read = async () => JSON.parse((await request('GET', `/runs/${run.insertId}/timetable`, { as: 'officer' })).text);
+    expect((await read()).entries).toEqual([]);
+    await db.query("UPDATE generation_run SET status = 'done'");
+    expect((await read()).entries).toMatchObject([{ period: 2, course: 'ABC101', venue: 'V1' }]);
+    expect((await request('GET', '/runs/999999/timetable', { as: 'officer' })).status).toBe(404);
   });
 
   it('slows down password guessing', async () => {

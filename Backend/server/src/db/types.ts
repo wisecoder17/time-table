@@ -46,6 +46,10 @@ export interface Database {
     optimization_id: number | null; requested_name: string; created_at: string; started_at: string | null;
     finished_at: string | null; heartbeat_at: string | null; message: string | null;
   };
+  timetable_entry: {
+    id: Generated<number>; run_id: number; period: number; course_code: string; venue_code: string;
+    students: number | null;
+  };
   data_lock: { id: Generated<number>; locked: number; changed_name: string; changed_at: string };
   change_request: {
     id: Generated<number>; type: string; category: string | null; kind: string | null; action: string | null;

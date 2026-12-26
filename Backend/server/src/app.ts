@@ -13,6 +13,7 @@ import { studentRoutes } from './modules/students/routes.js';
 import { venueRoutes } from './modules/venues/routes.js';
 import { requestRoutes } from './modules/requests/routes.js';
 import { lockRoutes } from './modules/lock/routes.js';
+import { timetableRoutes } from './modules/timetable/routes.js';
 import { auditRoutes } from './modules/audit/routes.js';
 import { constraintRoutes } from './modules/constraints/routes.js';
 import { periodRoutes } from './modules/periods/routes.js';
@@ -56,7 +57,7 @@ export function buildApp(
 
   for (const routes of [
     collegeRoutes, departmentRoutes, programRoutes, courseRoutes, studentRoutes, staffRoutes,
-    venueRoutes, requestRoutes, lockRoutes, auditRoutes, registrationRoutes, constraintRoutes, settingsRoutes, periodRoutes, algorithmRoutes,
+    venueRoutes, requestRoutes, lockRoutes, auditRoutes, timetableRoutes, registrationRoutes, constraintRoutes, settingsRoutes, periodRoutes, algorithmRoutes,
   ]) routes(app, db);
   userRoutes(app, db, config.frontendOrigin.startsWith('https:'));
 
