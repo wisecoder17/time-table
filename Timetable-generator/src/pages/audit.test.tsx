@@ -30,3 +30,13 @@ it("shows only the fields that changed, and loads older entries", async () => {
   expect(screen.getByText("Changed Student M1")).toBeTruthy();
   await waitFor(() => expect(get).toHaveBeenLastCalledWith("/audit?before=9"));
 });
+
+it("does not say a failed sign-in was done by the account named", async () => {
+  const failed = event(5, { action: "signin", type: "sign_in", outcome: "failed", reason: "Wrong credentials", by: "rep", before: null, after: null });
+  jest.spyOn(apiClient, "get").mockResolvedValue({ events: [failed], more: false, types: ["sign_in"] } as any);
+  render(<AuditPage />);
+
+  expect(await screen.findByText("Sign-in failed")).toBeTruthy();
+  expect(screen.getByText(/for rep$/)).toBeTruthy();
+  expect(screen.queryByText(/by rep$/)).toBeNull();
+});

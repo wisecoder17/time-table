@@ -36,6 +36,7 @@ const NAMES: Record<string, string> = {
   period_exclusion_snapshots: "Excluded periods",
   program: "Programme",
   registration: "Course registration",
+  sign_in: "Sign-ins",
   staffmc: "Staff",
   student: "Student",
   student_semester_registration: "Semester enrolment",
@@ -54,8 +55,16 @@ const DONE: Record<string, string> = {
 
 const titleOf = (e: AuditEvent) => {
   // A refused or failed attempt is stored under the route that was tried.
+  if (e.action === "signout") return "Signed out";
+  if (e.action === "signin") return e.outcome === "allowed" ? "Signed in" : "Sign-in failed";
   if (e.action === "request") return `${e.outcome === "denied" ? "Refused" : "Failed"}: ${e.type}`;
   return `${DONE[e.action] ?? e.action} ${NAMES[e.type] ?? e.type}${e.key ? ` ${e.key}` : ""}`;
+};
+
+const whoOf = (e: AuditEvent) => {
+  // A failed sign-in proves nothing about who tried it: name the account aimed at.
+  if (e.action === "signin" && e.outcome !== "allowed") return e.by ? `for ${e.by}` : "for an unknown name";
+  return `by ${e.by ?? "someone not signed in"}`;
 };
 
 const shown = (value: unknown) =>
@@ -165,7 +174,7 @@ const AuditPage: React.FC = () => {
                 {titleOf(e)}
               </h2>
               <p className="text-xs text-institutional-muted">
-                {new Date(e.at).toLocaleString()} by {e.by ?? "someone not signed in"}
+                {new Date(e.at).toLocaleString()} {whoOf(e)}
               </p>
               {e.reason && <p className="text-sm text-institutional-primary">{e.reason}</p>}
               {fields.length > 0 && (
