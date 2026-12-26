@@ -4,6 +4,13 @@ import RunStatus from "./RunStatus";
 import { apiClient } from "../../services/api/apiClient";
 import { useAuthStore } from "../../services/state/authStore";
 
+// Jest 27 cannot load react-router 7.
+jest.mock(
+  "react-router-dom",
+  () => ({ Link: ({ children }: any) => <a href="/">{children}</a>, useParams: () => ({ id: "3" }) }),
+  { virtual: true },
+);
+
 const as = (roleCode: string) => useAuthStore.setState({ user: { username: "a", roleCode } } as any);
 const run = (status: string) => ({
   id: 4, status, requestedBy: "officer", createdAt: "2030-01-01T10:00:00Z",

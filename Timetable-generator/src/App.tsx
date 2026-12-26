@@ -6,6 +6,7 @@ import StructurePage from "./pages/StructurePage";
 import RegistrationsPage from "./pages/RegistrationsPage";
 import RequestsPage from "./pages/RequestsPage";
 import AuditPage from "./pages/AuditPage";
+import TimetableResultPage from "./pages/TimetableResultPage";
 import { hasRole } from "./utils/roles";
 import { NoAccess, NotFound } from "./pages/NoAccessPage";
 import { authService } from "./services/api/authService";
@@ -224,6 +225,21 @@ export default function App() {
                 <MainLayout>
                   <RoleGate roles={["AD", "EO"]}>
                     <SettingsPage />
+                  </RoleGate>
+                </MainLayout>
+              }
+            />
+          }
+        />
+
+        <Route
+          path="/runs/:id"
+          element={
+            <ProtectedRoute
+              element={
+                <MainLayout>
+                  <RoleGate roles={["AD", "EO"]}>
+                    <TimetableResultPage />
                   </RoleGate>
                 </MainLayout>
               }

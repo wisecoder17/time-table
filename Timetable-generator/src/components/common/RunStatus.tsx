@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { apiClient } from "../../services/api/apiClient";
 import { useAuthStore } from "../../services/state/authStore";
@@ -67,6 +68,9 @@ const RunStatus: React.FC<{ version?: number }> = ({ version = 0 }) => {
           {latest ? `Run ${latest.id}: ${LABEL[latest.status]}` : "No timetable has been requested yet."}
         </h2>
         <div className="flex gap-2">
+          {latest?.status === "done" && (
+            <Link className={button} to={`/runs/${latest.id}`}>View timetable</Link>
+          )}
           {open && hasRole(user, "EO") && (
             <button type="button" className={button} disabled={busy} onClick={() => cancel(latest.id)}>
               Cancel run
@@ -89,6 +93,9 @@ const RunStatus: React.FC<{ version?: number }> = ({ version = 0 }) => {
             {earlier.map((run) => (
               <li key={run.id}>
                 Run {run.id}: {LABEL[run.status]}, {when(run.createdAt)} by {run.requestedBy}
+                {run.status === "done" && (
+                  <> <Link className="text-brick underline" to={`/runs/${run.id}`}>View timetable {run.id}</Link></>
+                )}
               </li>
             ))}
           </ul>
