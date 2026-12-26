@@ -17,6 +17,7 @@ import { courseService } from "../services/api/courseService";
 import { algorithmService } from "../services/api/algorithmService";
 import { GeneralSettings } from "../types/institutional";
 import { periodExclusionService } from "../services/api/periodExclusionService";
+import RunStatus from "../components/common/RunStatus";
 import { CalendarGrid } from "../components/CalendarPeriodSelector/CalendarGrid";
 import { useAuthStore } from "../services/state/authStore";
 import { useInstitutionalStore } from "../services/state/institutionalStore";
@@ -43,6 +44,8 @@ const TimetablePage: React.FC = () => {
   } = useInstitutionalStore();
 
   const [courseCount, setCourseCount] = useState<number>(0);
+  // Bumped after a request so the run panel reads again.
+  const [runVersion, setRunVersion] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [generalHistory, setGeneralHistory] = useState<GeneralSettings[]>([]);
   const [constraintHistory, setConstraintHistory] = useState<any[]>([]);
@@ -167,7 +170,7 @@ const TimetablePage: React.FC = () => {
       if (response.status === "QUEUED") {
         // The endpoint only acknowledges the request; nothing runs yet (audit C5).
         toast.warn(
-          "Request received, but no timetable is produced: the generator is not connected yet.",
+          "Run recorded. No timetable is produced yet: the generator is not connected.",
         );
       }
     } catch (error: any) {
@@ -175,6 +178,8 @@ const TimetablePage: React.FC = () => {
         "Failed to trigger generation engine: " +
           (error.message || "Server Error"),
       );
+    } finally {
+      setRunVersion((n) => n + 1);
     }
   };
 
@@ -210,6 +215,8 @@ const TimetablePage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {isAdmin && <RunStatus version={runVersion} />}
 
       {showConfigSelector && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm p-4">
