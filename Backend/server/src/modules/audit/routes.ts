@@ -7,14 +7,14 @@ import { allow } from '../../plugins/permissions.js';
 
 /** What an exam officer who is not an administrator sees: the timetable setup. */
 const CYCLE_RECORDS = [
-  'algorithm', 'constraint_table', 'data_lock', 'examtab', 'general_settings', 'optimization_settings',
+  'algorithm', 'constraint_table', 'data_lock', 'examtab', 'general_settings', 'generation_run', 'optimization_settings',
   'output_tab', 'period_exclusion_snapshots',
 ];
 /** Refused or failed attempts are recorded under the route tried. */
 const CYCLE_ATTEMPTS = [
   'POST /algorithm/trigger', 'POST /constraint/add', 'POST /data-lock', 'POST /api/periods/exclusions',
   'PUT /api/periods/exclusions/:id/activate', 'POST /settings/general', 'POST /output/save', 'POST /examtab/post',
-  'POST /optimization/save',
+  'POST /optimization/save', 'POST /runs/:id/cancel',
 ];
 
 const PAGE = 50;

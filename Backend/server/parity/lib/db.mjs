@@ -55,6 +55,7 @@ export async function createDatabase() {
     await db.query(readFileSync(new URL('../../../../Database/access.sql', import.meta.url), 'utf8'));
     await db.query(readFileSync(new URL('../../../../Database/change_request.sql', import.meta.url), 'utf8'));
     await db.query(readFileSync(new URL('../../../../Database/data_lock.sql', import.meta.url), 'utf8'));
+    await db.query(readFileSync(new URL('../../../../Database/generation_run.sql', import.meta.url), 'utf8'));
     if (process.env.PARITY_TARGET === 'ts') {
       // The administrator in the seed (user 1) is also the exam officer.
       await db.query('SET FOREIGN_KEY_CHECKS = 0');
@@ -68,7 +69,7 @@ export async function createDatabase() {
 }
 
 // Added for sign-in and extra roles; the previous API has neither.
-const SIGN_IN_TABLES = ['user_session', 'user_role', 'user_disabled', 'change_request', 'data_lock'];
+const SIGN_IN_TABLES = ['user_session', 'user_role', 'user_disabled', 'change_request', 'data_lock', 'generation_run'];
 
 // Not part of schema3.sql. Built from the Java entity, only for the cases that ask for it.
 const SEMESTER_TABLE = `CREATE TABLE student_semester_registration (
@@ -109,6 +110,9 @@ export async function reset(db, fixture = 'base') {
   await db.query('SET FOREIGN_KEY_CHECKS = 0');
   await db.query('DROP TABLE IF EXISTS student_semester_registration');
   if (fixture === 'semtable') await db.query(SEMESTER_TABLE);
+
+  // Only one run may be open at a time, so none is carried between cases.
+  await db.query('DELETE FROM generation_run');
 
   const wanted = pristine.get(fixture);
   const current = wanted ? await state(db) : null;

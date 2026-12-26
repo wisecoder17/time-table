@@ -40,6 +40,12 @@ export interface Database {
     action: string; record_type: string; record_id: string | null; before_value: string | null;
     after_value: string | null; reason: string | null; outcome: string;
   };
+  generation_run: {
+    id: Generated<number>; status: Generated<string>; general_settings_id: number | null; constraint_id: number | null;
+    exclusion_snapshot_id: number | null; output_id: number | null; exam_id: number | null;
+    optimization_id: number | null; requested_name: string; created_at: string; started_at: string | null;
+    finished_at: string | null; heartbeat_at: string | null; message: string | null;
+  };
   data_lock: { id: Generated<number>; locked: number; changed_name: string; changed_at: string };
   change_request: {
     id: Generated<number>; type: string; category: string | null; kind: string | null; action: string | null;

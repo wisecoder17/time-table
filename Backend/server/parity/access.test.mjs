@@ -36,6 +36,8 @@ const BODIES = {
 // Routes the recorded Java system never had.
 const NEW_ROUTES = {
   'GET /audit': { path: '/audit', fixture: 'base' },
+  'GET /runs': { path: '/runs', fixture: 'base' },
+  'POST /runs/{id}/cancel': { path: '/runs/{id}/cancel', body: {}, fixture: 'base' },
   'GET /data-lock': { path: '/data-lock', fixture: 'base' },
   'POST /data-lock': { path: '/data-lock', body: { locked: true }, fixture: 'base' },
   'GET /requests': { path: '/requests', fixture: 'base' },
@@ -150,6 +152,10 @@ describe.each(ROUTES)('%s', (route, roles) => {
     const held = PEOPLE[name][4];
     await fresh(sample.fixture, name);
     let path = sample.path;
+    if (route === 'POST /runs/{id}/cancel') {
+      const [run] = await db.query("INSERT INTO generation_run (requested_name, created_at) VALUES ('test', UTC_TIMESTAMP())");
+      path = path.replace('{id}', run.insertId);
+    }
     if (path.includes('{id}')) {
       const askedBy = route.endsWith('withdraw') ? name : 'lecturer';
       path = path.replace('{id}', await openRequest(route.endsWith('resolve') ? 'report' : 'change', askedBy));
@@ -494,6 +500,29 @@ describe('sessions', () => {
     expect((await rows()).filter((row) => row.reason?.startsWith('Too many')).length).toBe(1);
     expect((await attempt('parity_cr', 'wrong-guess')).status).toBe(429);
     expect((await rows()).length).toBe(atLimit);
+  });
+
+  it('keeps one run open at a time, and gives up on a silent generator', async () => {
+    await fresh('base', 'officer');
+    const start = () => request('POST', '/algorithm/trigger', { as: 'officer', body: {} });
+    const runs = async () => JSON.parse((await request('GET', '/runs', { as: 'officer' })).text);
+    const both = await Promise.all([start(), start()]);
+    expect(both.map((answer) => answer.status).sort()).toEqual([200, 409]);
+    const [first] = await runs();
+    expect([first.status, first.requestedBy]).toEqual(['queued', 'officer']);
+    expect(Math.abs(Date.now() - Date.parse(first.createdAt))).toBeLessThan(60_000);
+
+    // A generator that goes quiet does not leave the run open for good.
+    await db.query("UPDATE generation_run SET status = 'running', heartbeat_at = UTC_TIMESTAMP() - INTERVAL 5 MINUTE");
+    expect((await runs())[0].status).toBe('failed');
+    expect((await start()).status).toBe(200);
+
+    const [second] = await runs();
+    const cancel = (id) => request('POST', `/runs/${id}/cancel`, { as: 'officer', body: {} });
+    expect((await cancel(second.id)).status).toBe(200);
+    expect((await cancel(second.id)).status).toBe(409);
+    expect((await runs())[0].status).toBe('cancelled');
+    expect((await start()).status).toBe(200);
   });
 
   it('slows down password guessing', async () => {

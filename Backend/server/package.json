@@ -9,6 +9,7 @@
   "scripts": {
     "start": "tsx src/main.ts",
     "start:parity": "tsx src/parity-main.ts",
+    "stand-in": "tsx src/stand-in.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir src"
   },
