@@ -54,15 +54,47 @@ calendar, `course_code`, `venue_code`, `students`). It has no invigilators. See
 The generator needs its own database account able to update `generation_run` and
 insert into `timetable_entry`; `deploy/database.ps1` does not create one.
 
-## Older open questions, not caused by version 4
+## All questions for the generator owner
 
-From reading `generation-logic/` on 25 Dec; the running generator may differ.
+From reading the copy of the generator in `generation-logic/`; the one actually
+running may differ.
 
-- Are `DbConfigLoader` and `ConstraintMapper` in the running generator?
-- The session is read from the settings description, not the `session` field, and
-  `semester`, `start_date`, `end_date` and `exam_category` are not read.
-- Global excluded periods are printed but not applied.
-- Venue rules are stored venue first, for example `ELT(CHM102)`. Is that expected?
-- Only the period include and exclude rules are read.
-- Venue ordering and scheduling policy numbers mean different things on the
-  portal screens and in the generator.
+**Connecting to the portal** (needed for the Generate button)
+
+1. Can it follow the four steps above?
+2. Does the `timetable_entry` shape fit its output? Should invigilators be in it?
+3. Which database does it read? The copy here points to `bellsMCDB` on port 3307.
+
+**What it reads from the settings**
+
+4. Are `DbConfigLoader` and `ConstraintMapper` in the running generator, and in
+   what version?
+5. The session is read from the settings description, not the `session` field, and
+   `semester`, `start_date`, `end_date` and `exam_category` are not read. Can it
+   take them from `general_settings`?
+6. Global excluded periods are printed but not applied. When will they be?
+7. When no settings record is given, the excluded-periods fallback takes any active
+   snapshot, whatever settings record it belongs to. Is that intended?
+8. Venue ordering and scheduling policy numbers mean different things on the
+   portal screens and in the generator. Which meanings are right?
+9. Which output settings does it actually use?
+10. Is `venue.actual_capacity` the exam capacity it uses?
+
+**Scheduling rules**
+
+11. Only the period include and exclude rules are read. When will the other ten be?
+12. `venue_inc_e` and `venue_exc_e` are stored venue first, for example
+    `ELT(CHM102)`. The original interface document writes the exam first. Which
+    does it expect?
+13. Collective and sequence rules have three written forms: `BIO102,CHM102`,
+    `CHM101(PHY102)` and `(a,b)`. Which one? The portal stores the first.
+14. Will it read combined (slashed) courses from `slashedc`? The portal has no
+    screen for them until it does.
+
+**Registrations**
+
+15. Version 4 adds `student_semester_registration`, which version 3 lacked. Does
+    the generator expect semester enrolment to be kept somewhere else?
+16. What is `registration.ID`? The portal cannot register a course without a value
+    for it.
+17. Can we agree on one schema file and one set of sample data for both systems?
