@@ -36,6 +36,7 @@ const BODIES = {
 // Routes the recorded Java system never had.
 const NEW_ROUTES = {
   'GET /audit': { path: '/audit', fixture: 'base' },
+  'GET /checks': { path: '/checks', fixture: 'base' },
   'GET /runs': { path: '/runs', fixture: 'base' },
   'GET /runs/{id}/timetable': { path: '/runs/{id}/timetable', fixture: 'base' },
   'POST /runs/{id}/cancel': { path: '/runs/{id}/cancel', body: {}, fixture: 'base' },
@@ -535,6 +536,30 @@ describe('sessions', () => {
     await db.query("UPDATE generation_run SET status = 'done'");
     expect((await read()).entries).toMatchObject([{ period: 2, course: 'ABC101', venue: 'V1' }]);
     expect((await request('GET', '/runs/999999/timetable', { as: 'officer' })).status).toBe(404);
+  });
+
+  it('lists the data gaps for a settings record', async () => {
+    await fresh('base', 'officer');
+    const [made] = await db.query('INSERT INTO general_settings SET ?', [{
+      days_per_week: 5, periods_per_day: 2, semester: 1, session: '1999/2000',
+    }]);
+    const read = async (path) => JSON.parse((await request('GET', path, { as: 'officer' })).text);
+    const ids = (await read(`/checks?settingsId=${made.insertId}`)).gaps.map((gap) => gap.id);
+    expect(ids).toEqual(expect.arrayContaining(['no-dates', 'no-registrations']));
+    expect((await request('GET', '/checks?settingsId=999999', { as: 'officer' })).status).toBe(404);
+
+    await db.query('UPDATE venue SET InUse = 1, Capacity = 0, actualcap = 0');
+    const [[student]] = await db.query('SELECT matricNo FROM student LIMIT 1');
+    const [[course]] = await db.query('SELECT code FROM course LIMIT 1');
+    const [[centre]] = await db.query('SELECT id FROM centre LIMIT 1');
+    await db.query('INSERT INTO registration SET ?', [{
+      centreID: centre.id, ID: 1, matricNo: student.matricNo, courseCode: course.code,
+      session: '1999/2000', semester: 1,
+    }]);
+    const gaps = (await read(`/checks?settingsId=${made.insertId}`)).gaps;
+    expect(gaps.map((gap) => gap.id)).toEqual(expect.arrayContaining(['venue-capacity', 'too-big']));
+    expect(gaps.map((gap) => gap.id)).not.toContain('no-registrations');
+    expect(gaps.find((gap) => gap.id === 'too-big').examples).toEqual([course.code]);
   });
 
   it('slows down password guessing', async () => {
